@@ -81,6 +81,7 @@ window.CONFIG = {
     distancia: 3.4,     // metres entre la càmera i la persona
     alcada: 0.3,        // metres que la càmera queda per sobre del cap
     costat: 0.45,       // metres que es desplaça cap a la dreta, perquè la persona no tapi el davant
+    zoom: 3,            // augments mentre s'aguanta el botó dret del ratolí
   },
 
   // Com es mou la persona

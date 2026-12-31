@@ -7,8 +7,9 @@
   "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
   "durable_objects": { "bindings": [
     { "name": "LLISTA", "class_name": "Llista" },
-    { "name": "CURSA", "class_name": "Cursa" }
+    { "name": "CURSA", "class_name": "Cursa" },
+    { "name": "DIA", "class_name": "Dia" }
   ] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Llista", "Cursa"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Llista", "Cursa"] }, { "tag": "v2", "new_sqlite_classes": ["Dia"] }],
   "dev": { "port": 8743, "ip": "127.0.0.1" }
 }
