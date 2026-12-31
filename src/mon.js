@@ -22,7 +22,8 @@ export const SOL={cep:1,reig:1,phalloides:1,apagallums:1,pixaca:1,mataparent:1};
 const NV={p:.70,tox:.22};
 const llocW=k=>{const w=DE[k][0],c=BI[3];return(w[0]*BI[0]+w[1]*BI[1]+w[2]*BI[2])*(1-c)+w[3]*c};
 function tria(i,j,x,z){bio(x,z);let u=h2(i,j,47),t=u<NV.tox;u=t?u/NV.tox:(u-NV.tox)/(1-NV.tox);if(t&&Object.keys(TOX).reduce((a,k)=>a+llocW(k),0)<1.2)t=false;const L=SP.filter(k=>!!TOX[k]==t);let W=L.reduce((a,k)=>a+llocW(k),0)*u;for(const k of L){W-=llocW(k);if(W<0)return k}return L[0]}
-export function setLlavor(s,ll=[]){S=s;llacs=ll.map(fesLlac);erols=new Map();arb=new Map();trets=new Map()}
+let evita=[];// punts on no hi pot anar cap bloc: les fites i la sortida
+export function setLlavor(s,ll=[],ev=[]){S=s;evita=ev;llacs=ll.map(fesLlac);erols=new Map();arb=new Map();trets=new Map()}
 // centre i radi de l'erol d'una cel·la (sense els bolets)
 export function erolC(i,j){const k=i+','+j;let e=erols.get(k);if(e!==undefined)return e;const p=h2(i,j,40);if(p>NV.p)e=null;else{const x=(i+.18+.64*h2(i,j,41))*CC,z=(j+.18+.64*h2(i,j,42))*CC;const sp=tria(i,j,x,z),D=DE[sp],tr=h2(i,j,48)<D[6];e=cami(x,z)>.4||h2(i,j,60)<.62*BI[3]?null:{i,j,x,z,sp,n:p<.10?1+(h2(i,j,43)*3|0):D[1]+(h2(i,j,43)**1.4*(D[2]+1)|0),R:(.45+1.5*h2(i,j,44))*D[3],tr,b0:BI[2]>.5?2:BI[1]>.5?1:0,p:h2(i,j,45)*6.283}}erols.set(k,e);if(erols.size>9000)erols.delete(erols.keys().next().value);return e}
 // --- llacs: un clot ple d'aigua fins a un nivell. Cada llac és [x, z, nivell] (els tria eines/llacs.mjs). Aquí es busca la vora, que és
@@ -52,7 +53,7 @@ export function camp(x,z,fi=true){const c=cami(x,z),va=vora(x,z),pla=va<3?.15+.8
 export const alt=(x,z)=>camp(x,z)[0];
 // --- referències del terreny: roques grosses, barraques de pedra seca i murs, també fets només de la llavor
 let trets=new Map();const deT=(k,f)=>{let v=trets.get(k);if(v===undefined){v=f();trets.set(k,v)}return v};
-export const CR=62,CB=190,CM=135;
+export const CR=62,CB=190,CM=135,CG=46;
 export const roca=(i,j)=>deT('r'+i+','+j,()=>{if(h2(i,j,70)>.52)return null;const x=(i+.12+.76*h2(i,j,71))*CR,z=(j+.12+.76*h2(i,j,72))*CR;if(cami(x,z)>.01)return null;return{x,z,s:2.1+1.3*h2(i,j,73),rot:h2(i,j,74)*6.283,a:h2(i,j,75)*3|0}});
 export const barraca=(i,j)=>deT('b'+i+','+j,()=>{if(h2(i,j,80)>.85)return null;for(let k=0;k<12;k++){const x=(i+.15+.7*h2(i,j,81+k*2))*CB,z=(j+.15+.7*h2(i,j,82+k*2))*CB;if(cami(x,z)>.01||Math.hypot(macro(x+3,z)-macro(x-3,z),macro(x,z+3)-macro(x,z-3))>1.3||roques(x,z,7).length)continue;return{x,z,rot:h2(i,j,79)*6.283}}return null});
 // un mur és una filera de punts cada metre: [x, z, angle]
@@ -60,9 +61,16 @@ export const mur=(i,j)=>deT('m'+i+','+j,()=>{if(h2(i,j,110)>.62)return null;let 
 const prop=(f,c,x,z,m)=>{const L=[];for(let j=Math.floor((z-m)/c);j<=Math.floor((z+m)/c);j++)for(let i=Math.floor((x-m)/c);i<=Math.floor((x+m)/c);i++){const t=f(i,j);t&&L.push(t)}return L};
 export const roques=(x,z,m)=>prop(roca,CR,x,z,m).filter(t=>Math.hypot(t.x-x,t.z-z)<m),barraques=(x,z,m)=>prop(barraca,CB,x,z,m).filter(t=>Math.hypot(t.x-x,t.z-z)<m),murs=(x,z,m)=>prop(mur,CM,x,z,m+45);
 export function distMur(x,z){let d=1e9;for(const P of murs(x,z,4))for(const[a,b]of P){const q=Math.hypot(a-x,b-z);if(q<d)d=q}return d}
+// blocs erràtics: roques molt grosses i deformades, plenes de molsa, com les que va deixar el gel als boscos de Suècia. Una de grossa i,
+// sovint, unes quantes de més petites al voltant. s: mig ample en metres; a: quina de les formes
+export const grup=(i,j)=>deT('g'+i+','+j,()=>{if(h2(i,j,130)>.46)return null;const x=(i+.14+.72*h2(i,j,131))*CG,z=(j+.14+.72*h2(i,j,132))*CG,s=1.9+2.5*h2(i,j,133)**1.5,L=[];if(bio(x,z)[3]>.5&&h2(i,j,134)<.6)return null;
+ const cap=(x,z,s)=>{const R=s*1.45;if(vora(x,z)<R+.8||evita.some(p=>Math.hypot(p[0]-x,p[1]-z)<R+3.5)||distMur(x,z)<R+1||roques(x,z,R+5).length||barraques(x,z,R+5).length)return false;for(let k=0;k<10;k++)if(cami(x+Math.cos(k*.628)*(R+.5),z+Math.sin(k*.628)*(R+.5))>.02)return false;return cami(x,z)<.01};
+ for(let k=0,n=1+(h2(i,j,135)*5.5|0);k<n;k++){const q=k?s*(.28+.34*h2(i*31+k,j,136)):s,w=k*2.4+h2(i,j,137)*6.283,d=k?s*1.35+q*1.3+2.6*h2(i*31+k,j,138):0,a=x+Math.cos(w)*d,b=z+Math.sin(w)*d;if(!cap(a,b,q)){if(!k)return null;continue}
+  if(L.some(t=>Math.hypot(t.x-a,t.z-b)<(t.s+q)*1.05))continue;let y=1e9;for(let e=0;e<6;e++)y=Math.min(y,macro(a+Math.cos(e*1.047)*q*.8,b+Math.sin(e*1.047)*q*.8));L.push({x:a,z:b,s:q,y:Math.min(y+.12,macro(a,b))-q*.16,rot:h2(i*31+k,j,139)*6.283,a:h2(i*31+k,j,140)*4|0,to:.85+.3*h2(i*31+k,j,141)})}return L});
+export const blocs=(x,z,m)=>prop(grup,CG,x,z,m+14).flat().filter(t=>Math.hypot(t.x-x,t.z-z)<m+t.s);
 // arbres, roques, troncs i falgueres d'una cel·la
 let arb=new Map();
-export function cella(i,j){const k=i+','+j;let t=arb.get(k);if(t)return t;const r=rng(i*7349+j*9151+S*77),A=[],Q=[],F=[],T=[];const xx=i*TC,zz=j*TC,mx=xx+TC/2,mz=zz+TC/2,LR=roques(mx,mz,18),LB=barraques(mx,mz,18),LM=murs(mx,mz,14).flat().filter(p=>Math.hypot(p[0]-mx,p[1]-mz)<16),lliure=(x,z,d)=>vora(x,z)>d*.5+.2&&!LR.some(t=>Math.hypot(t.x-x,t.z-z)<t.s*1.25+d)&&!LB.some(t=>Math.hypot(t.x-x,t.z-z)<3.2+d)&&!LM.some(p=>Math.hypot(p[0]-x,p[1]-z)<.5+d);const lluny=(x,z,d)=>{if(!lliure(x,z,d))return false;const e=erolC(Math.floor(x/CC),Math.floor(z/CC));return!e||Math.hypot(x-e.x,z-e.z)>d+(e.tr?.9:0)};
+export function cella(i,j){const k=i+','+j;let t=arb.get(k);if(t)return t;const r=rng(i*7349+j*9151+S*77),A=[],Q=[],F=[],T=[];const xx=i*TC,zz=j*TC,mx=xx+TC/2,mz=zz+TC/2,LR=roques(mx,mz,18),LB=barraques(mx,mz,18),LG=blocs(mx,mz,18),LM=murs(mx,mz,14).flat().filter(p=>Math.hypot(p[0]-mx,p[1]-mz)<16),lliure=(x,z,d)=>vora(x,z)>d*.5+.2&&!LR.some(t=>Math.hypot(t.x-x,t.z-z)<t.s*1.25+d)&&!LB.some(t=>Math.hypot(t.x-x,t.z-z)<3.2+d)&&!LG.some(t=>Math.hypot(t.x-x,t.z-z)<t.s*1.3+d*.8)&&!LM.some(p=>Math.hypot(p[0]-x,p[1]-z)<.5+d);const lluny=(x,z,d)=>{if(!lliure(x,z,d))return false;const e=erolC(Math.floor(x/CC),Math.floor(z/CC));return!e||Math.hypot(x-e.x,z-e.z)>d+(e.tr?.9:0)};
  const B0=bio(xx+TC/2,zz+TC/2),RO=B0[2],CL=B0[3],N=4;for(let a=0;a<N;a++)for(let b=0;b<N;b++){const x=xx+(a+.12+.76*r())*TC/N,z=zz+(b+.12+.76*r())*TC/N,p=r(),u=r(),v=r(),w=r(),q=r(),l=r();const B=bio(x,z),ro=B[2],cl=B[3];if(cl>.35||p>(.40+.42*noise(x/24,z/24,31))*(1-.42*ro)||cami(x,z)>.10||!lluny(x,z,.7))continue;const esR=u<ro,esP=!esR&&u<ro+B[1]*.95+.02;const jove=v<(cl>.05?.45:.13);const s=jove?.75+.6*w:.74+.46*w;
    A.push({x,z,y:macroy(x,z),s,rot:q*6.283,to:.78+.44*l,lx:(u-.5)*.05,lz:(w-.5)*.05,a:jove?(esR?(l<.55?18+(q*2|0):13+(q*3|0)):l<.22?9:esP?16+(q*2|0):7+(q*2|0)):esR?10+(q*3|0):esP?4+(q*3|0):(q*4|0),R:jove?.05:(esR?.30:.17)*s,j:jove})}
  // sotabosc de la roureda: arbres joves i prims amb fulles a totes les alçades

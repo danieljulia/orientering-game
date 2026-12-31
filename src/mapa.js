@@ -1,5 +1,5 @@
 // Mapa d'orientació: es dibuixa sencer un sol cop per escenari. Nord a dalt (-z). No diu mai on ets
-import{macro,camiF,bio,roques,barraques,murs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
+import{macro,camiF,bio,roques,barraques,murs,blocs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
 export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf',aigua:'#6fc3ea'};
 const cam=(x,P,pt)=>{x.moveTo(...pt(P[0]));for(let i=1;i<P.length-1;i++){const a=pt(P[i]),b=pt(P[i+1]);x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.lineTo(...pt(P[P.length-1]))};
 export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),pt=p=>[(p[0]+M)*e,(p[1]+M)*e];
@@ -19,6 +19,7 @@ export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d')
  for(const P of murs(0,0,M)){x.strokeStyle=x.fillStyle=COL.negre;x.lineWidth=.6*e;x.beginPath();let u=null;for(const p of P){const[X,Y]=pt(p);u&&Math.hypot(u[0]-p[0],u[1]-p[1])<2.2?x.lineTo(X,Y):x.moveTo(X,Y);u=p}x.stroke();for(let k=2;k<P.length;k+=9){const[X,Y]=pt(P[k]);x.beginPath();x.arc(X,Y,1.15*e,0,7);x.fill()}}
  // roques grosses i barraques
  x.fillStyle=COL.negre;for(const t of roques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.beginPath();x.arc(X,Y,(1.5+.35*(t.s-2))*e,0,7);x.fill()}
+ for(const t of blocs(0,0,M*1.5))if(t.s>.95){const[X,Y]=pt([t.x,t.z]);x.beginPath();x.arc(X,Y,(.9+.42*t.s)*e,0,7);x.fill()}
  for(const t of barraques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.lineWidth=1.1*e;x.strokeStyle=COL.negre;x.fillStyle='#fff';x.beginPath();x.arc(X,Y,2.7*e,0,7);x.fill();x.stroke();x.beginPath();x.fillStyle=COL.negre;x.arc(X,Y,.8*e,0,7);x.fill()}}
 // sobreimpressió: sortida, fites i, al final, el recorregut
 const GR=Math.min(innerWidth,innerHeight)<600?1.55:1; // al telèfon, números més grossos

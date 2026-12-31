@@ -4,7 +4,7 @@ import'./ajustos.js';import'../src/config.js';
 import{DurableObject}from'cloudflare:workers';
 import{ESCENARIS}from'../src/escenaris.js';import{ABAST,MAXJ,MARGE,PERSONATGES,COLORS,punts,multa,lloc,text,lleig}from'../src/normes.js';
 const CF=globalThis.CONFIG,ESC=Object.fromEntries(ESCENARIS.map(e=>[e.id,e]));
-const VMAX=CF.velocitat.correr*1.25,COMPTE=8000,ABSENT=30000,DEMANDES=12,CADENCA=15000;
+const VMAX=CF.velocitat.correr*1.25,COMPTE=8000,LIM=3000,ABSENT=30000,DEMANDES=12,CADENCA=15000;
 const json=(o,s=200)=>Response.json(o,{status:s,headers:{'cache-control':'no-store'}}),llista=env=>env.LLISTA.get(env.LLISTA.idFromName('unica'));
 const num=(v,m)=>Number.isFinite(v)?Math.max(-m,Math.min(m,v)):null;
 
@@ -95,12 +95,12 @@ export class Cursa extends DurableObject{
  // la posició compta si s'hi pot haver arribat corrent: cada segon dona dret a uns metres, i se'n poden acumular (una connexió que va a batzegades)
  val(j,x,z){const a=Date.now(),p=this.pos[j.id];if(!p||a<this.S.inici-500)return false;const M=Math.min(VMAX*90,p[3]+VMAX*Math.max(0,a-p[2])/1000),d=Math.hypot(x-p[0],z-p[1]);p[2]=a;if(d>M){p[3]=M;return false}p[0]=x;p[1]=z;p[3]=M-d;j.m+=d;const r=this.R[j.id],u=r[r.length-1];if(Math.hypot(u[0]-x,u[1]-z)>5&&r.length<4000)r.push([Math.round(x),Math.round(z)]);return true}
  // [rellotge, x, z, alçada, cos, mirada, velocitat, marques]
- mou(id,m){const S=this.S,j=S?.J[id];if(!j||S.fase!='cursa'||j.estat!='dins'||j.fi||j.plega||m.length!=8)return;const v=[num(m[0],1e5),num(m[1],600),num(m[2],600),num(m[3],5),num(m[4],1e3),num(m[5],1e3),num(m[6],20),num(m[7],7)];if(v.includes(null)||Date.now()<S.inici-500)return;
+ mou(id,m){const S=this.S,j=S?.J[id];if(!j||S.fase!='cursa'||j.estat!='dins'||j.fi||j.plega||m.length!=8)return;const v=[num(m[0],1e5),num(m[1],LIM),num(m[2],LIM),num(m[3],5),num(m[4],1e3),num(m[5],1e3),num(m[6],20),num(m[7],7)];if(v.includes(null)||Date.now()<S.inici-500)return;
   if(!this.val(j,v[1],v[2])){const p=this.pos[id];return this.a(id,{t:'enrere',x:p[0],z:p[1]})}this.tots(['p',id,...v],id);if(Date.now()-this.des>CADENCA)return this.desaR()}
  temps(){return Math.max(0,(Date.now()-this.S.inici)/1000)}
  async fita(j,m){const S=this.S,E=ESC[S.escenari],f=E.fites.find(f=>f[0]===m.c);if(S.fase!='cursa'||!f||j.fi||j.plega)return;if(j.fetes[f[0]]!==undefined)return this.a(j.id,{t:'fita',id:j.id,c:f[0],temps:j.fetes[f[0]]});
-  const x=num(m.x,600),z=num(m.z,600);if(x===null||z===null||!this.val(j,x,z)||Math.hypot(x-f[1],z-f[2])>ABAST+.5)return this.a(j.id,{t:'nofita',c:f[0]});const t=Math.round(this.temps()*10)/10;j.fetes[f[0]]=t;j.ordre.push(f[0]);this.tots({t:'fita',id:j.id,c:f[0],temps:t});await this.desa()}
- async arriba(j,m){const S=this.S,E=ESC[S.escenari];if(S.fase!='cursa'||j.fi||j.plega||!j.ordre.length)return;const x=num(m.x,600),z=num(m.z,600);if(x===null||z===null||!this.val(j,x,z)||Math.hypot(x-E.sortida[0],z-E.sortida[1])>ABAST+1.2)return this.a(j.id,{t:'noarriba'});
+  const x=num(m.x,LIM),z=num(m.z,LIM);if(x===null||z===null||!this.val(j,x,z)||Math.hypot(x-f[1],z-f[2])>ABAST+.5)return this.a(j.id,{t:'nofita',c:f[0]});const t=Math.round(this.temps()*10)/10;j.fetes[f[0]]=t;j.ordre.push(f[0]);this.tots({t:'fita',id:j.id,c:f[0],temps:t});await this.desa()}
+ async arriba(j,m){const S=this.S,E=ESC[S.escenari];if(S.fase!='cursa'||j.fi||j.plega||!j.ordre.length)return;const x=num(m.x,LIM),z=num(m.z,LIM);if(x===null||z===null||!this.val(j,x,z)||Math.hypot(x-E.sortida[0],z-E.sortida[1])>ABAST+1.2)return this.a(j.id,{t:'noarriba'});
   j.fi=Math.round(this.temps()*10)/10;this.tots({t:'arriba',id:j.id,temps:j.fi});await this.desa();return this.mirafi()}
  async mirafi(){if(this.S.fase=='cursa'&&this.dins().every(j=>j.fi||j.plega))return this.acaba();await this.anuncia();await this.rellotge()}
  // primer qui ha tornat, per punts i després per hora d'arribada; després qui no ha tornat

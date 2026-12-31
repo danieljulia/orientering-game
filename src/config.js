@@ -50,6 +50,11 @@ window.CONFIG = {
     maxim: 240,         // i com a màxim
   },
 
+  // Sortir del mapa: el bosc continua, però surt un avís amb una fletxa per tornar-hi
+  limits: {
+    marge: 10,          // metres que te'n pots apartar abans que surti l'avís
+  },
+
   // Saltar (espai). Els troncs caiguts més gruixuts demanen uns 0.6 metres
   salt: {
     alcada: 1,          // metres que puja el salt
