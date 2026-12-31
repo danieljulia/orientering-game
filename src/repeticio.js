@@ -1,5 +1,5 @@
 // Repetició de la cursa: tots els corredors es mouen alhora sobre el mapa. Els recorreguts són punts [x, z, dècimes de segon]
-import{pintaTraç}from'./mapa.js';import{M}from'./terreny.js';
+import{T}from'./t.js';import{pintaTraç}from'./mapa.js';import{M}from'./terreny.js';
 const $=i=>document.getElementById(i),mmss=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`,CUA=45;
 export class Repeticio{
  constructor(){Object.assign(this,{t:0,va:false,vel:30,C:[],fi:0,rf:0});
@@ -13,13 +13,13 @@ export class Repeticio{
   // el fons no canvia: el mapa i les fites, sense cap recorregut. Més petit que el mapa sencer, perquè vagi fi també al telèfon
   const W=this.W=Math.min(1400,mapa.width),b=this.base=document.createElement('canvas'),o=document.createElement('canvas');b.width=b.height=W;pintaTraç(o,W,es,{});const x=b.getContext('2d');x.drawImage(mapa,0,0,W,W);x.drawImage(o,0,0);
   this.F=this.C.flatMap(c=>Object.entries(c.fetes).filter(([k])=>lloc[k]).map(([k,t])=>({t,c,f:lloc[k]}))).sort((a,b)=>a.t-b.t);$('rpt').max=this.fi;this.t=this.fi;this.text()}
- engega(){if(this.t>=this.fi)this.t=0;this.va=true;$('rpb').textContent='Pausa';let a=performance.now();const pas=n=>{if(!this.va)return;this.t=Math.min(this.fi,this.t+Math.min(100,n-a)/1e3*this.vel);a=n;this.pinta();if(this.t>=this.fi)return this.para();this.rf=requestAnimationFrame(pas)};this.rf=requestAnimationFrame(pas)}
- para(){this.va=false;cancelAnimationFrame(this.rf);$('rpb').textContent=this.t>=this.fi?'Torna a veure la cursa':'Continua'}
+ engega(){if(this.t>=this.fi)this.t=0;this.va=true;$('rpb').textContent=T('Pausa');let a=performance.now();const pas=n=>{if(!this.va)return;this.t=Math.min(this.fi,this.t+Math.min(100,n-a)/1e3*this.vel);a=n;this.pinta();if(this.t>=this.fi)return this.para();this.rf=requestAnimationFrame(pas)};this.rf=requestAnimationFrame(pas)}
+ para(){this.va=false;cancelAnimationFrame(this.rf);$('rpb').textContent=this.t>=this.fi?T('Torna a veure la cursa'):T('Continua')}
  tanca(){this.t=this.fi;this.para();this.base=null;this.C=[]}
  // índex de l'últim punt abans de t
  i(P,t){let a=0,b=P.length-1;while(a<b){const m=a+b+1>>1;P[m][2]<=t?a=m:b=m-1}return a}
- text(){$('rpt').value=this.t;$('rph').textContent=`${mmss(this.t)} de ${mmss(this.fi)}`;$('rpt').setAttribute('aria-valuetext',mmss(this.t));const u=this.F.filter(e=>e.t<=this.t).pop(),ar=this.C.filter(c=>c.temps&&c.temps<=this.t).sort((a,b)=>b.temps-a.temps)[0];
-  $('rpq').textContent=ar&&(!u||ar.temps>=u.t)?`${mmss(ar.temps)}  ${ar.nom} ${ar.jo?'arribes':'arriba'} a la sortida`:u?`${mmss(u.t)}  ${u.c.nom} ${u.c.jo?'marques':'marca'} la ${u.f[0]}`:'Sortida'}
+ text(){$('rpt').value=this.t;$('rph').textContent=T`${mmss(this.t)} de ${mmss(this.fi)}`;$('rpt').setAttribute('aria-valuetext',mmss(this.t));const u=this.F.filter(e=>e.t<=this.t).pop(),ar=this.C.filter(c=>c.temps&&c.temps<=this.t).sort((a,b)=>b.temps-a.temps)[0];
+  $('rpq').textContent=ar&&(!u||ar.temps>=u.t)?(ar.jo?T`${mmss(ar.temps)}  Tu arribes a la sortida`:T`${mmss(ar.temps)}  ${ar.nom} arriba a la sortida`):u?(u.c.jo?T`${mmss(u.t)}  Tu marques la ${u.f[0]}`:T`${mmss(u.t)}  ${u.c.nom} marca la ${u.f[0]}`):T('Sortida')}
  pinta(){const f=$('fm'),x=f.getContext('2d');this.text();if(this.t>=this.fi&&!this.va||!this.base){if(f.width!=this.sencer.width)f.width=f.height=this.sencer.width;x.drawImage(this.sencer,0,0);return}
   const W=this.W,e=W/(2*M),X=v=>(v+M)*e,t=this.t,G=innerWidth<760?2:1.35;if(f.width!=W)f.width=f.height=W;x.drawImage(this.base,0,0);x.lineJoin=x.lineCap='round';const N=[];
   for(const{P,c,nom,jo,fetes}of this.C){const i=this.i(P,t),a=P[i],b=P[i+1],k=b&&t>a[2]?(t-a[2])/(b[2]-a[2]||1):0,px=X(a[0]+(b?(b[0]-a[0])*k:0)),pz=X(a[1]+(b?(b[1]-a[1])*k:0));

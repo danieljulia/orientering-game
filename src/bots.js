@@ -1,7 +1,7 @@
 // Rivals virtuals: trien fites, busquen camí, es cansen, xoquen i s'equivoquen. Aquí no hi ha res de gràfics: també corre amb node
 // (eines/bots.mjs) per ajustar els nivells. Les velocitats i l'energia són les mateixes que les de qui juga
-import{macro,cami,bio,camp,vora,fondaria,distMur,roques,blocs,barraques,cella,TC,noise,clamp,lerp,sm,LLACS}from'./mon.js';import{M}from'./terreny.js';import{punts,multa,lloc,ABAST,MARGE}from'./normes.js';
-export const NIVELLS=[['facil','Principiants'],['mitja','Bons'],['dificil','Experts']];
+import{T,GENT}from'./t.js';import{macro,cami,bio,camp,vora,fondaria,distMur,roques,blocs,barraques,cella,TC,noise,clamp,lerp,sm,LLACS}from'./mon.js';import{M}from'./terreny.js';import{punts,multa,lloc,ABAST,MARGE}from'./normes.js';
+export const NIVELLS=[['facil',T('Principiants')],['mitja',T('Bons')],['dificil',T('Experts')]];
 // ritme: part de la velocitat màxima. llegir: segons mirant el mapa a cada fita. perd: probabilitat de no trobar la fita a la primera, i radi: a
 // quants metres va a parar. vista: quant té en compte el terreny en triar camí. marge: part del temps que es guarda. onada: quant es desvia
 const N={facil:{ritme:.56,llegir:[10,19],perd:.5,radi:[18,42],busca:[2,4],vista:.35,marge:.24,onada:.42,baix:.05,alt:.6},
@@ -9,7 +9,6 @@ const N={facil:{ritme:.56,llegir:[10,19],perd:.5,radi:[18,42],busca:[2,4],vista:
  dificil:{ritme:.84,llegir:[3,6],perd:.16,radi:[7,16],busca:[1,1],vista:1,marge:.08,onada:.13,baix:.2,alt:.85}};
 // caràcters: canvien una mica el nivell. valor: quant pesen els punts d'una fita davant de la distància
 const ESTILS=[{ritme:1,marge:0,valor:1},{ritme:1.08,marge:-.05,valor:1,baix:-1},{ritme:.96,marge:.09,valor:.7},{ritme:1,marge:-.02,valor:1.6},{ritme:.94,marge:.02,valor:1,perd:.6}];
-const GENT=[['Nil','corredor'],['Ona','corredora'],['Pol','corredor2'],['Laia','corredora2'],['Jan','corredor'],['Bruna','corredora'],['Arnau','corredor2'],['Mar','corredora2']];
 const P=4,LG=M+40,n=2*LG/P|0,NN=n*n,DI=[1,-1,n,-n,n+1,n-1,-n+1,-n-1];
 const cel=(x,z)=>clamp((z+LG)/P|0,0,n-1)*n+clamp((x+LG)/P|0,0,n-1),cx=k=>(k%n+.5)*P-LG,cz=k=>((k/n|0)+.5)*P-LG;
 const sol=(x,z,her)=>{const B=bio(x,z);return lerp(1-.26*sm(.2,.6,B[2])*(1-B[3])-.12*sm(.3,.8,B[4])-her,1.08,cami(x,z))};

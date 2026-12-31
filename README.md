@@ -25,8 +25,10 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/fites.js`: model de les fites.
 - Fora del mapa el bosc continua: a partir d'un marge (`limits` de `config.js`) surt un avís amb la direcció i els metres per tornar-hi.
 - Els blocs erràtics (roques grans amb molsa) es col·loquen a `src/mon.js` (`blocs`) i es modelen a `src/arbres.js`.
+- `src/textos.txt`: tots els textos, una línia per text en català, castellà, anglès i suec. El català fa de clau. `npm run textos` avisa si en falta cap.
+- `src/idioma.js`: tria l'idioma (`?lang=sv`, el que s'ha triat a l'inici o el del navegador) i tradueix la pàgina. `src/t.js` té el que canvia amb l'idioma: lletres de la brúixola, dates i noms dels rivals virtuals.
 - `src/escola.js`: la partida d'aprenentatge («Aprèn a jugar»), un pas cada vegada.
-- `src/dia.js` i `servidor/dia.js`: la cursa del dia, amb un sol intent que compta, i els reptes d'un enllaç (`?dia=…` o `?escenari=…`, amb `&punts=…&segons=…`).
+- `src/dia.js` i `servidor/dia.js`: la cursa del dia, amb un sol intent que compta, el rànquing sencer de cada dia i els reptes d'un enllaç (`?dia=…` o `?escenari=…`, amb `&punts=…&segons=…`).
 - `servidor/dies.json`: els boscos de la cursa del dia, un any sencer. Es refan amb `npm run dies`; el primer dia és a `PRIMER`, a `servidor/dia.js`.
 - `src/comparteix.js`: la imatge i l'enllaç per compartir el resultat.
 - `src/bots.js`: els rivals virtuals de quan es juga sol (rutes, estratègia, cansament i errors). `npm run bots` en simula curses per ajustar els nivells; els números són a dalt de tot de l'arxiu i a `rivals`, a `config.js`.

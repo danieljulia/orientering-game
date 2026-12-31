@@ -1,6 +1,6 @@
 // Cursa del dia: un bosc per dia, igual per a tothom, amb un sol intent que compta. Cada dia té el seu objecte, que s'esborra al cap d'uns mesos
 import{DurableObject}from'cloudflare:workers';import DIES from'./dies.json';import{ABAST,punts,multa}from'../src/normes.js';
-const PRIMER='2026-12-31',DIAMS=864e5,V=globalThis.CONFIG.velocitat.correr*1.25,CAP=5000,GUARDA=120;
+export const PRIMER='2026-12-31';const DIAMS=864e5,V=globalThis.CONFIG.velocitat.correr*1.25,CAP=5000,GUARDA=120;
 // el dia canvia a mitjanit d'aquí, sigui on sigui el servidor
 const FM=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),ara=()=>Object.fromEntries(FM.formatToParts(new Date()).map(p=>[p.type,p.value]));
 export const avui=()=>{const a=ara();return`${a.year}-${a.month}-${a.day}`};
@@ -13,7 +13,7 @@ export class Dia extends DurableObject{
  constructor(c,e){super(c,e);this.J=new Map();this.ips=new Map();this.L=null;c.blockConcurrencyWhile(async()=>{for(const[k,v]of await c.storage.list({prefix:'j:'}))this.J.set(k.slice(2),v)})}
  // primer més punts, i si empaten, menys temps. Només es classifica qui ha tornat a la sortida
  llista(){if(this.L)return this.L;const L=[...this.J.values()].filter(j=>j.temps>0).sort((a,b)=>b.total-a.total||a.temps-b.temps);let k=0;L.forEach((j,i)=>{const u=L[i-1];j.lloc=u&&u.total===j.total&&u.temps===j.temps?k:k=i+1});return this.L=L}
- taula(id){const f=({id,nom,lloc,total,temps,n})=>({id,nom,lloc,total,temps,n}),L=this.llista(),j=id&&[...this.J.values()].find(j=>j.id===id);return{n:L.length,taula:L.slice(0,10).map(f),jo:j?{...f(j),lloc:j.temps>0?j.lloc:0,fet:j.fet||false}:null}}
+ taula(id,max=10){const f=({id,nom,lloc,total,temps,n})=>({id,nom,lloc,total,temps,n}),L=this.llista(),j=id&&[...this.J.values()].find(j=>j.id===id);return{n:L.length,taula:L.slice(0,max).map(f),jo:j?{...f(j),lloc:j.temps>0?j.lloc:0,fet:j.fet||false}:null}}
  async surt(dia,clau,nom,ip){const v=this.J.get(clau);if(v)return{ja:true,error:'Ja has gastat l’intent d’avui.',id:v.id};const n=this.ips.get(ip)||0;if(this.J.size>=CAP||n>=60)return{error:'Avui ja no hi cap ningú més.'};this.ips.set(ip,n+1);
   const j={id:crypto.randomUUID().slice(0,8),nom,t0:Date.now(),total:0,temps:0,n:0};this.J.set(clau,j);if(this.J.size==1)await this.ctx.storage.setAlarm(Date.now()+GUARDA*DIAMS);await this.ctx.storage.put('j:'+clau,j);return{id:j.id}}
  // els punts els compta el servidor, i els temps han de ser possibles: ni més llargs que el que ha passat ni més ràpids que corrent

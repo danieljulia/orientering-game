@@ -1,0 +1,399 @@
+Orientació al bosc: joc de mapa i brúixola | Orientación en el bosque: juego de mapa y brújula | Forest Orienteering: a map and compass game | Orientering i skogen: ett spel med karta och kompass
+Joc d’orientació en 3D al navegador: troba les fites amb el mapa i la brúixola i torna a la sortida a temps. Sol o amb altres corredors, sense instal·lar res. | Juego de orientación en 3D en el navegador: encuentra las balizas con el mapa y la brújula y vuelve a la salida a tiempo. En solitario o con otros corredores, sin instalar nada. | A 3D orienteering game in your browser: find the controls with map and compass and get back to the start in time. Alone or with other runners, nothing to install. | Ett orienteringsspel i 3D i webbläsaren: hitta kontrollerna med karta och kompass och kom tillbaka till starten i tid. Ensam eller med andra löpare, utan att installera något.
+Orientació al bosc | Orientación en el bosque | Forest Orienteering | Orientering i skogen
+Orientació | Orientación | Orienteering | Orientering
+Idioma | Idioma | Language | Språk
+Bosc en tres dimensions | Bosque en tres dimensiones | Three-dimensional forest | Skog i tre dimensioner
+Troba les fites taronja i blanques amb el mapa i la brúixola, i torna a la sortida abans que s’acabi el temps. | Encuentra las balizas naranjas y blancas con el mapa y la brújula, y vuelve a la salida antes de que se acabe el tiempo. | Find the orange and white controls with map and compass, and get back to the start before time runs out. | Hitta de orange och vita kontrollerna med karta och kompass, och kom tillbaka till starten innan tiden är slut.
+Escenari | Escenario | Forest | Skog
+Rivals virtuals | Rivales virtuales | Virtual rivals | Virtuella motståndare
+Quants rivals | Cuántos rivales | How many rivals | Antal motståndare
+Nivell dels rivals | Nivel de los rivales | Rivals’ level | Motståndarnas nivå
+Cap | Ninguno | None | Inga
+Principiants | Principiantes | Beginners | Nybörjare
+Bons | Buenos | Good | Duktiga
+Experts | Expertos | Experts | Experter
+Plantant el bosc… | Plantando el bosque… | Planting the forest… | Planterar skogen…
+Preparant el bosc… | Preparando el bosque… | Preparing the forest… | Förbereder skogen…
+Preparant… | Preparando… | Preparing… | Förbereder…
+Juga sol | Juega en solitario | Play alone | Spela ensam
+Juga amb altres | Juega con otros | Play with others | Spela med andra
+Aprèn a jugar | Aprende a jugar | Learn to play | Lär dig spela
+So | Sonido | Sound | Ljud
+So (N) | Sonido (N) | Sound (N) | Ljud (N)
+Les fites difícils valen fins a 50 punts, les fàcils 10: ho diu la primera xifra (la 53 en val 50). Tria l’ordre que vulguis: no cal fer-les totes. Cada minut de retard en treu 10. El mapa no diu on ets. | Las balizas difíciles valen hasta 50 puntos y las fáciles, 10: lo dice la primera cifra (la 53 vale 50). Elige el orden que quieras: no hace falta hacerlas todas. Cada minuto de retraso resta 10. El mapa no dice dónde estás. | Hard controls are worth up to 50 points, easy ones 10: the first digit tells you (number 53 is worth 50). Visit them in any order; you don’t need them all. Every minute late costs 10. The map doesn’t show where you are. | Svåra kontroller ger upp till 50 poäng, lätta 10: första siffran visar det (53 ger 50). Ta dem i vilken ordning du vill, du behöver inte ta alla. Varje minut för sent kostar 10. Kartan visar inte var du är.
+Córrer gasta energia. Es recupera de pressa si et pares, i a poc a poc si camines: aprofita les parades per mirar el mapa. | Correr gasta energía. Se recupera deprisa si te paras y despacio si caminas: aprovecha las paradas para mirar el mapa. | Running uses energy. It comes back quickly if you stop and slowly if you walk: use your stops to read the map. | Att springa tar på energin. Den kommer tillbaka snabbt om du stannar och långsamt om du går: passa på att läsa kartan när du stannar.
+Si topes amb un arbre corrent, quedes aturat un moment. Els troncs caiguts s’han de saltar, amb l’espai o el botó «Salta». | Si chocas con un árbol corriendo, te quedas parado un momento. Los troncos caídos hay que saltarlos, con la barra espaciadora o el botón «Salta». | If you run into a tree, you stop for a moment. Fallen logs have to be jumped, with the space bar or the “Jump” button. | Om du springer in i ett träd blir du stående en stund. Omkullfallna stammar måste du hoppa över, med mellanslag eller knappen ”Hoppa”.
+Sense connexió. Hi tornem… Pots continuar corrent. | Sin conexión. Reintentando… Puedes seguir corriendo. | No connection. Retrying… You can keep running. | Ingen anslutning. Försöker igen… Du kan fortsätta springa.
+Torna-hi | Volver | Rejoin | Gå tillbaka
+Curses obertes | Carreras abiertas | Open races | Öppna lopp
+El teu corredor | Tu corredor | Your runner | Din löpare
+Nom | Nombre | Name | Namn
+Personatge | Personaje | Character | Figur
+El color de la dessuadora et tocarà a l’atzar. | El color de la sudadera te tocará al azar. | Your hoodie colour is picked at random. | Färgen på din tröja lottas ut.
+Crea una cursa | Crea una carrera | Create a race | Skapa ett lopp
+Nom de la cursa | Nombre de la carrera | Race name | Loppets namn
+Bosc | Bosque | Forest | Skog
+Privada: només s’hi entra amb l’enllaç | Privada: solo se entra con el enlace | Private: only people with the link can join | Privat: bara den som har länken kan gå med
+Crea la cursa | Crea la carrera | Create race | Skapa lopp
+Torna a l’inici | Vuelve al inicio | Back to the main screen | Till startsidan
+Sol·licituds | Solicitudes | Requests | Förfrågningar
+Comença la cursa | Empieza la carrera | Start the race | Starta loppet
+Xat | Chat | Chat | Chatt
+Missatge | Mensaje | Message | Meddelande
+Escriu un missatge | Escribe un mensaje | Write a message | Skriv ett meddelande
+Envia | Envía | Send | Skicka
+Copia l’enllaç | Copia el enlace | Copy link | Kopiera länken
+Surt | Salir | Leave | Lämna
+Surt sense esperar | Salir sin esperar | Leave without waiting | Lämna utan att vänta
+per tornar | para volver | to get back | kvar
+Energia | Energía | Energy | Energi
+Sense energia | Sin energía | Out of energy | Ingen energi
+Brúixola | Brújula | Compass | Kompass
+Missatge per als altres corredors | Mensaje para los demás corredores | Message to the other runners | Meddelande till de andra löparna
+Digues alguna cosa i prem Retorn | Di algo y pulsa Intro | Say something and press Enter | Säg något och tryck på Retur
+Surt de la pràctica | Salir de la práctica | Leave practice | Avsluta övningen
+Maj | Mayús | Shift | Skift
+o | o | or | eller
+Espai | Espacio | Space | Mellanslag
+Botó dret | Botón derecho | Right button | Högerknapp
+caminar | caminar | walk | gå
+córrer (gasta energia) | correr (gasta energía) | run (uses energy) | springa (tar energi)
+saltar | saltar | jump | hoppa
+mapa | mapa | map | karta
+apropar la vista | acercar la vista | zoom in | zooma in
+canviar la vista | cambiar la vista | change view | byta vy
+marcar la fita | marcar la baliza | mark the control | stämpla kontrollen
+parlar amb els altres | hablar con los demás | talk to the others | prata med de andra
+menú i pausa | menú y pausa | menu and pause | meny och paus
+Amaga l’ajuda (H) | Oculta la ayuda (H) | Hide help (H) | Dölj hjälpen (H)
+Mapa d’orientació amb les fites | Mapa de orientación con las balizas | Orienteering map with the controls | Orienteringskarta med kontrollerna
+Llegenda | Leyenda | Legend | Teckenförklaring
+bosc obert, s’hi corre bé | bosque abierto, se corre bien | open forest, good running | öppen skog, lättlöpt
+roureda espessa, frena | robledal espeso, frena | thick oak wood, slows you down | tät ekskog, bromsar
+clariana | claro | clearing | glänta
+prat d’herba alta, frena una mica | prado de hierba alta, frena un poco | tall grass, slows you a little | äng med högt gräs, bromsar lite
+corbes de nivell: juntes, fa pujada | curvas de nivel: juntas, hay cuesta | contour lines: close together, it’s steep | höjdkurvor: tätt ihop är det brant
+clot (sense ratlletes, turó) | hoyo (sin rayitas, colina) | hollow (without ticks, a hill) | grop (utan streck, höjd)
+llac: només s’hi passa per la vora | lago: solo se pasa por la orilla | lake: you can only wade at the edge | sjö: man kan bara vada vid kanten
+corriol, el més ràpid | sendero, lo más rápido | path, the fastest | stig, snabbast
+mur de pedra, s’hi passa a poc a poc | muro de piedra, se cruza despacio | stone wall, slow to cross | stenmur, tar tid att korsa
+roca grossa | roca grande | boulder | stor sten
+barraca | cabaña de piedra | stone hut | stenkoja
+línies del nord: el nord és a dalt | líneas del norte: el norte está arriba | north lines: north is up | nordlinjer: norr är uppåt
+sortida i arribada | salida y llegada | start and finish | start och mål
+fita: la primera xifra diu els punts | baliza: la primera cifra dice los puntos | control: the first digit tells the points | kontroll: första siffran visar poängen
+fita ja marcada | baliza ya marcada | control already marked | redan stämplad kontroll
+on has assenyalat que ets | donde has señalado que estás | where you have marked yourself | där du har markerat att du är
+640 m de costat, corbes cada 2,5 m. Assenyala-hi on creus que ets. | 640 m de lado, curvas cada 2,5 m. Señala dónde crees que estás. | 640 m across, contours every 2.5 m. Tap where you think you are. | 640 m bred, 2,5 m mellan kurvorna. Markera var du tror att du är.
+Gira amb mi | Gira conmigo | Turn with me | Vrid med mig
+Plega | Cerrar | Close | Stäng
+Pausa | Pausa | Pause | Paus
+Mapa | Mapa | Map | Karta
+Salta | Salta | Jump | Hoppa
+El rellotge està aturat. | El reloj está parado. | The clock is stopped. | Klockan står still.
+La cursa continua: el rellotge no s’atura. | La carrera continúa: el reloj no se para. | The race goes on: the clock doesn’t stop. | Loppet fortsätter: klockan stannar inte.
+Menú | Menú | Menu | Meny
+Continua | Continúa | Continue | Fortsätt
+Plega i mira el resultat | Termina y mira el resultado | Stop and see the result | Sluta och se resultatet
+Abandona la cursa | Abandona la carrera | Abandon the race | Bryt loppet
+Segur? No et classificaràs | ¿Seguro? No te clasificarás | Sure? You won’t be ranked | Säker? Du blir inte placerad
+Vista: primera persona (V) | Vista: primera persona (V) | View: first person (V) | Vy: förstaperson (V)
+Vista: tercera persona (V) | Vista: tercera persona (V) | View: third person (V) | Vy: tredjeperson (V)
+Primera persona | Primera persona | First person | Förstaperson
+Tercera persona | Tercera persona | Third person | Tredjeperson
+Mapa amb el teu recorregut en blau | Mapa con tu recorrido en azul | Map with your route in blue | Karta med din väg i blått
+Torna a veure la cursa | Vuelve a ver la carrera | Watch the race again | Se loppet igen
+Velocitat | Velocidad | Speed | Hastighet
+Moment de la cursa | Momento de la carrera | Moment of the race | Tidpunkt i loppet
+En blau, el teu recorregut. | En azul, tu recorrido. | Your route is in blue. | Din väg är blå.
+Cada recorregut té el color del corredor. El teu és el més gruixut. | Cada recorrido tiene el color del corredor. El tuyo es el más grueso. | Each route has its runner’s colour. Yours is the thickest. | Varje väg har löparens färg. Din är tjockast.
+Lloc | Puesto | Place | Plats
+Corredor | Corredor | Runner | Löpare
+Punts | Puntos | Points | Poäng
+Fites | Balizas | Controls | Kontroller
+Temps | Tiempo | Time | Tid
+Fita | Baliza | Control | Kontroll
+On era | Dónde estaba | Where it was | Var den satt
+Classificació del dia | Clasificación del día | Today’s ranking | Dagens resultatlista
+Classificació d’avui | Clasificación de hoy | Today’s ranking | Dagens resultatlista
+Comparteix el resultat | Comparte el resultado | Share the result | Dela resultatet
+Imatge amb el teu resultat | Imagen con tu resultado | Image with your result | Bild med ditt resultat
+Enllaç | Enlace | Link | Länk
+Comparteix | Comparte | Share | Dela
+Copia el text i l’enllaç | Copia el texto y el enlace | Copy text and link | Kopiera text och länk
+Desa la imatge | Guarda la imagen | Save the image | Spara bilden
+Tanca | Cerrar | Close | Stäng
+Accepta el repte | Acepta el reto | Accept the challenge | Anta utmaningen
+Cursa del dia | Carrera del día | Race of the day | Dagens lopp
+El teu nom | Tu nombre | Your name | Ditt namn
+Corre la cursa del dia | Corre la carrera del día | Run the race of the day | Spring dagens lopp
+Bosc planer | Bosque llano | Gentle forest | Flack skog
+Mosaic | Mosaico | Mosaic | Mosaik
+Turons i clots | Colinas y hoyos | Hills and hollows | Höjder och gropar
+Poc desnivell i clarianes: per començar. | Poco desnivel y claros: para empezar. | Little climbing and some clearings: good to start with. | Små höjdskillnader och gläntor: bra att börja med.
+Pinedes, rouredes i prats barrejats. | Pinares, robledales y prados mezclados. | A mix of pine, oak and meadows. | En blandning av tallskog, ekskog och ängar.
+Molt relleu: aquí manen les corbes de nivell. | Mucho relieve: aquí mandan las curvas de nivel. | Very hilly: here the contour lines rule. | Mycket kuperat: här styr höjdkurvorna.
+Darrere la barraca | Detrás de la cabaña | Behind the stone hut | Bakom stenkojan
+Peu de la roca | Pie de la roca | Foot of the boulder | Vid stenens fot
+Fons del clot | Fondo del hoyo | Bottom of the hollow | I gropens botten
+Cim del turó | Cima de la colina | Top of the hill | På höjdens topp
+Extrem del mur | Extremo del muro | End of the wall | Vid murens ände
+Terreny suau. | Terreno suave. | Gentle terrain. | Lätt terräng.
+Terreny suau, amb rouredes espesses. | Terreno suave, con robledales espesos. | Gentle terrain, with thick oak woods. | Lätt terräng med tät ekskog.
+Terreny suau, amb força clarianes. | Terreno suave, con bastantes claros. | Gentle terrain, with plenty of clearings. | Lätt terräng med många gläntor.
+Relleu mitjà. | Relieve medio. | Moderately hilly. | Måttligt kuperat.
+Relleu mitjà, amb rouredes espesses. | Relieve medio, con robledales espesos. | Moderately hilly, with thick oak woods. | Måttligt kuperat med tät ekskog.
+Relleu mitjà, amb força clarianes. | Relieve medio, con bastantes claros. | Moderately hilly, with plenty of clearings. | Måttligt kuperat med många gläntor.
+Molts turons i clots. | Muchas colinas y hoyos. | Lots of hills and hollows. | Många höjder och gropar.
+Molts turons i clots, amb rouredes espesses. | Muchas colinas y hoyos, con robledales espesos. | Lots of hills and hollows, with thick oak woods. | Många höjder och gropar med tät ekskog.
+Molts turons i clots, amb força clarianes. | Muchas colinas y hoyos, con bastantes claros. | Lots of hills and hollows, with plenty of clearings. | Många höjder och gropar med många gläntor.
+A config.js hi falta un número vàlid a: {0}. | En config.js falta un número válido en: {0}. | config.js is missing a valid number at: {0}. | I config.js saknas ett giltigt tal i: {0}.
+No s’ha pogut llegir config.js: mira que no hi falti cap coma ni cap clau. | No se ha podido leer config.js: comprueba que no falte ninguna coma ni ninguna llave. | config.js could not be read: check for a missing comma or brace. | Det gick inte att läsa config.js: kontrollera att inget komma eller ingen klammer saknas.
+Aquest navegador no pot mostrar gràfics 3D (WebGL 2). | Este navegador no puede mostrar gráficos 3D (WebGL 2). | This browser can’t show 3D graphics (WebGL 2). | Den här webbläsaren kan inte visa 3D-grafik (WebGL 2).
+{0} {1} minuts, 10 fites. | {0} {1} minutos, 10 balizas. | {0} {1} minutes, 10 controls. | {0} {1} minuter, 10 kontroller.
+El teu rècord: {0} de {1} punts. | Tu récord: {0} de {1} puntos. | Your record: {0} of {1} points. | Ditt rekord: {0} av {1} poäng.
+Encara no hi has corregut. | Todavía no has corrido aquí. | You haven’t run here yet. | Du har inte sprungit här än.
+{0} de {1} fites | {0} de {1} balizas | {0} of {1} controls | {0} av {1} kontroller
+−{0} punts | −{0} puntos | −{0} points | −{0} poäng
+Fita {0}: +{1} punts | Baliza {0}: +{1} puntos | Control {0}: +{1} points | Kontroll {0}: +{1} poäng
+Les tens totes! Torna a la sortida | ¡Las tienes todas! Vuelve a la salida | You’ve got them all! Back to the start | Du har alla! Tillbaka till starten
+{0} punts | {0} puntos | {0} points | {0} poäng
+{0} punts.  | {0} puntos.  | {0} points.  | {0} poäng. 
+{0} de les fites menys {1} per arribar tard.  | {0} de las balizas menos {1} por llegar tarde.  | {0} from the controls minus {1} for being late.  | {0} från kontrollerna minus {1} för sen ankomst. 
+Nou rècord! Abans: {0}. | ¡Nuevo récord! Antes: {0}. | New record! Before: {0}. | Nytt rekord! Tidigare: {0}.
+És el teu primer resultat en aquest bosc. | Es tu primer resultado en este bosque. | It’s your first result in this forest. | Det är ditt första resultat i den här skogen.
+El teu rècord: {0}. | Tu récord: {0}. | Your record: {0}. | Ditt rekord: {0}.
+Distància | Distancia | Distance | Sträcka
+Volta sencera més curta | Vuelta completa más corta | Shortest full loop | Kortaste hela varvet
+Ja en saps! | ¡Ya sabes jugar! | You’ve got it! | Nu kan du!
+Has marcat {0} de 3 fites en {1}. Mira el teu recorregut al mapa: has anat per on et pensaves? Ara ja pots jugar sol, contra rivals virtuals o amb altres. | Has marcado {0} de 3 balizas en {1}. Mira tu recorrido en el mapa: ¿has ido por donde creías? Ahora ya puedes jugar en solitario, contra rivales virtuales o con otros. | You marked {0} of 3 controls in {1}. Look at your route on the map: did you go where you thought? Now you can play alone, against virtual rivals or with others. | Du stämplade {0} av 3 kontroller på {1}. Titta på din väg på kartan: sprang du där du trodde? Nu kan du spela ensam, mot virtuella motståndare eller med andra.
+Tu | Tú | You | Du
+Has guanyat! | ¡Has ganado! | You won! | Du vann!
+Has arribat! | ¡Has llegado! | You made it! | Du är i mål!
+Lloc {0} de {1} | Puesto {0} de {1} | Place {0} of {1} | Plats {0} av {1}
+No has tornat a la sortida | No has vuelto a la salida | You didn’t get back to the start | Du kom inte tillbaka till starten
+Tenies {0} punts, però per classificar-se cal tornar a la sortida.  | Tenías {0} puntos, pero para clasificarse hay que volver a la salida.  | You had {0} points, but you must return to the start to be ranked.  | Du hade {0} poäng, men för att bli placerad måste du tillbaka till starten. 
+Tenies {0} punts, però per classificar-se cal tornar a la sortida. | Tenías {0} puntos, pero para clasificarse hay que volver a la salida. | You had {0} points, but you must return to the start to be ranked. | Du hade {0} poäng, men för att bli placerad måste du tillbaka till starten.
+Aquest intent no compta per a la classificació. | Este intento no cuenta para la clasificación. | This attempt doesn’t count for the ranking. | Det här försöket räknas inte i resultatlistan.
+Enviant el resultat… | Enviando el resultado… | Sending the result… | Skickar resultatet…
+Per classificar-se cal tornar a la sortida. | Para clasificarse hay que volver a la salida. | You must return to the start to be ranked. | För att bli placerad måste du tillbaka till starten.
+Ara no hi ha connexió: el resultat s’enviarà quan tornis a l’inici. | Ahora no hay conexión: el resultado se enviará cuando vuelvas al inicio. | No connection right now: the result will be sent when you go back to the main screen. | Ingen anslutning just nu: resultatet skickas när du går till startsidan.
+Ara mateix vas al davant de la cursa del dia! | ¡Ahora mismo vas en cabeza de la carrera del día! | You’re leading the race of the day right now! | Du leder dagens lopp just nu!
+Ets el primer resultat d’avui. | Eres el primer resultado de hoy. | Yours is the first result today. | Du är dagens första resultat.
+Vas en el lloc {0} de {1}. | Vas en el puesto {0} de {1}. | You’re in place {0} of {1}. | Du ligger på plats {0} av {1}.
+no trobada | no encontrada | not found | inte hittad
+ha trobat la {0} | ha encontrado la {0} | found {0} | hittade {0}
+ha arribat | ha llegado | has finished | är i mål
+ha plegat | ha abandonado | has given up | har brutit
+ha perdut la connexió | ha perdido la conexión | lost the connection | tappade anslutningen
+Corres sempre | Corres siempre | Always running | Du springer hela tiden
+Camines | Caminas | Walking | Du går
+Toca «Salta» per passar el tronc | Toca «Salta» para pasar el tronco | Tap “Jump” to clear the log | Tryck på ”Hoppa” för att ta dig över stammen
+Salta el tronc amb l’espai | Salta el tronco con la barra espaciadora | Jump the log with the space bar | Hoppa över stammen med mellanslag
+Has topat amb {0} | Has chocado con {0} | You bumped into {0} | Du krockade med {0}
+Has sortit del mapa | Has salido del mapa | You’ve left the map | Du har lämnat kartan
+Tornes a ser dins del mapa | Vuelves a estar dentro del mapa | You’re back on the map | Du är tillbaka på kartan
+Fora del mapa: {0} m per tornar-hi | Fuera del mapa: {0} m para volver | Off the map: {0} m to get back | Utanför kartan: {0} m tillbaka
+Sense energia: para’t a recuperar | Sin energía: párate a recuperar | Out of energy: stop to recover | Ingen energi: stanna och vila
+Massa fondo: volta el llac | Demasiado hondo: rodea el lago | Too deep: go around the lake | För djupt: gå runt sjön
+Acaba: {0} punts | Termina: {0} puntos | Finish: {0} points | Gå i mål: {0} poäng
+Marca la fita {0} | Marca la baliza {0} | Mark control {0} | Stämpla kontroll {0}
+No s’ha pogut carregar la persona | No se ha podido cargar la persona | The character could not be loaded | Det gick inte att ladda figuren
+No s’han pogut carregar les persones | No se han podido cargar las personas | The characters could not be loaded | Det gick inte att ladda figurerna
+Es posa a ploure | Empieza a llover | It’s starting to rain | Det börjar regna
+Queden {0} minuts | Quedan {0} minutos | {0} minutes left | {0} minuter kvar
+Fora de temps: −{0} punts per minut | Fuera de tiempo: −{0} puntos por minuto | Out of time: −{0} points per minute | Tiden är ute: −{0} poäng per minut
+La fita {0} no ha comptat: torna-la a marcar | La baliza {0} no ha contado: vuelve a marcarla | Control {0} didn’t count: mark it again | Kontroll {0} räknades inte: stämpla den igen
+Som-hi! | ¡Vamos! | Go! | Kör!
+Noi castany de cabell curt | Chico castaño de pelo corto | Young man with short brown hair | Kille med kort brunt hår
+Noia castanya amb trena | Chica castaña con trenza | Young woman with a brown braid | Tjej med brun fläta
+Noi pèl-roig | Chico pelirrojo | Red-haired young man | Rödhårig kille
+Noia rossa amb cua | Chica rubia con coleta | Young woman with a blonde ponytail | Tjej med blond hästsvans
+El creador no ha acceptat la teva sol·licitud. | El creador no ha aceptado tu solicitud. | The creator didn’t accept your request. | Skaparen godkände inte din förfrågan.
+Aquesta cursa ja no existeix. | Esta carrera ya no existe. | This race no longer exists. | Det här loppet finns inte längre.
+Aquesta cursa ja ha començat. | Esta carrera ya ha empezado. | This race has already started. | Det här loppet har redan startat.
+Aquesta cursa és plena. | Esta carrera está llena. | This race is full. | Det här loppet är fullt.
+Has obert la cursa en una altra finestra. | Has abierto la carrera en otra ventana. | You’ve opened the race in another window. | Du har öppnat loppet i ett annat fönster.
+Ja havies sortit d’aquesta cursa. | Ya habías salido de esta carrera. | You had already left this race. | Du hade redan lämnat det här loppet.
+Tria un altre nom de jugador. | Elige otro nombre de jugador. | Choose another player name. | Välj ett annat spelarnamn.
+Falten dades: revisa el nom i el personatge. | Faltan datos: revisa el nombre y el personaje. | Something is missing: check your name and character. | Något saknas: kontrollera namn och figur.
+Cursa de {0} | Carrera de {0} | {0}’s race | Lopp av {0}
+Posa’t un nom per jugar. | Ponte un nombre para jugar. | Enter a name to play. | Skriv ett namn för att spela.
+Posa’t un nom i demana entrar a «{0}». | Ponte un nombre y pide entrar en «{0}». | Enter a name and ask to join “{0}”. | Skriv ett namn och be om att få gå med i ”{0}”.
+{0} curses obertes | {0} carreras abiertas | {0} open races | {0} öppna lopp
+Hi ha una cursa oberta | Hay una carrera abierta | There’s an open race | Det finns ett öppet lopp
+Ara hi ha gent corrent | Ahora hay gente corriendo | People are running right now | Någon springer just nu
+I {0} més, a «Juga amb altres». | Y {0} más, en «Juega con otros». | And {0} more under “Play with others”. | Och {0} till under ”Spela med andra”.
+{0} curses en marxa ara mateix. | {0} carreras en marcha ahora mismo. | {0} races under way right now. | {0} lopp pågår just nu.
+Una cursa en marxa ara mateix. | Una carrera en marcha ahora mismo. | One race under way right now. | Ett lopp pågår just nu.
+{0} · {1} · {2} de {3} | {0} · {1} · {2} de {3} | {0} · {1} · {2} of {3} | {0} · {1} · {2} av {3}
+Demana entrar | Pide entrar | Ask to join | Be om att få gå med
+Buscant curses… | Buscando carreras… | Looking for races… | Letar efter lopp…
+No s’ha pogut connectar amb el servidor de curses. Ho continuem provant. Mentrestant pots jugar sol. | No se ha podido conectar con el servidor de carreras. Seguimos intentándolo. Mientras tanto puedes jugar en solitario. | Couldn’t connect to the race server. We’ll keep trying. Meanwhile you can play alone. | Det gick inte att ansluta till tävlingsservern. Vi fortsätter försöka. Under tiden kan du spela ensam.
+Tens lloc a «{0}». | Tienes sitio en «{0}». | You have a place in “{0}”. | Du har en plats i ”{0}”.
+Plena | Llena | Full | Fullt
+En marxa | En marcha | Under way | Pågår
+T’han convidat a una cursa | Te han invitado a una carrera | You’ve been invited to a race | Du är inbjuden till ett lopp
+Hi has arribat amb un enllaç. | Has llegado con un enlace. | You came here through a link. | Du kom hit via en länk.
+Ara no n’hi ha cap d’oberta. Crea’n una. | Ahora no hay ninguna abierta. Crea una. | There are none open right now. Create one. | Det finns inga öppna just nu. Skapa ett.
+No s’ha pogut crear la cursa. Mira si tens connexió. | No se ha podido crear la carrera. Comprueba tu conexión. | The race couldn’t be created. Check your connection. | Det gick inte att skapa loppet. Kontrollera din anslutning.
+Connectant… | Conectando… | Connecting… | Ansluter…
+S’ha perdut la connexió. Hi tornem… | Se ha perdido la conexión. Reintentando… | Connection lost. Retrying… | Anslutningen bröts. Försöker igen…
+Has sortit de la cursa. | Has salido de la carrera. | You’ve left the race. | Du har lämnat loppet.
+Torna a la sala | Vuelve a la sala | Back to the lobby | Tillbaka till väntrummet
+El creador | El creador | The creator | Skaparen
+el creador | el creador | the creator | skaparen
+creador | creador | creator | skapare
+Has demanat entrar-hi. {0} t’ha d’acceptar. | Has pedido entrar. {0} tiene que aceptarte. | You’ve asked to join. {0} has to accept you. | Du har bett om att få gå med. {0} måste godkänna dig.
+Quan hi sigueu tots, comença tu la cursa. | Cuando estéis todos, empieza tú la carrera. | When everyone is here, you start the race. | När alla är här startar du loppet.
+{0} començarà la cursa quan hi sigueu tots. | {0} empezará la carrera cuando estéis todos. | {0} will start the race when everyone is here. | {0} startar loppet när alla är här.
+{0}: {1} {2} minuts. | {0}: {1} {2} minutos. | {0}: {1} {2} minutes. | {0}: {1} {2} minuter.
+Corredors ({0} de {1}) | Corredores ({0} de {1}) | Runners ({0} of {1}) | Löpare ({0} av {1})
+ (tu) |  (tú) |  (you) |  (du)
+sense connexió | sin conexión | offline | frånkopplad
+Treu | Expulsa | Remove | Ta bort
+vol entrar | quiere entrar | wants to join | vill gå med
+Accepta | Acepta | Accept | Godkänn
+Rebutja | Rechaza | Decline | Avböj
+Encara no ho ha demanat ningú. Pots passar l’enllaç de la cursa a qui vulguis. | Todavía no lo ha pedido nadie. Puedes pasar el enlace de la carrera a quien quieras. | Nobody has asked yet. You can send the race link to anyone you like. | Ingen har frågat än. Du kan skicka länken till loppet till vem du vill.
+Cal un altre corredor com a mínim. | Hace falta otro corredor como mínimo. | You need at least one more runner. | Det behövs minst en löpare till.
+Qui no hagis acceptat es quedarà fora. | Quien no hayas aceptado se quedará fuera. | Anyone you haven’t accepted will be left out. | De du inte har godkänt får inte vara med.
+Enllaç copiat | Enlace copiado | Link copied | Länken är kopierad
+Copia aquest enllaç: | Copia este enlace: | Copy this link: | Kopiera den här länken:
+Has arribat amb {0} punts | Has llegado con {0} puntos | You finished with {0} points | Du gick i mål med {0} poäng
+Has plegat | Has abandonado | You gave up | Du bröt loppet
+Temps: {0}. La classificació surt quan tothom ha acabat. | Tiempo: {0}. La clasificación sale cuando todos han terminado. | Time: {0}. The ranking appears when everyone has finished. | Tid: {0}. Resultatlistan visas när alla är klara.
+La classificació surt quan tothom ha acabat. | La clasificación sale cuando todos han terminado. | The ranking appears when everyone has finished. | Resultatlistan visas när alla är klara.
+ha acabat | ha terminado | has finished | är klar
+encara corre | sigue corriendo | still running | springer fortfarande
+no ha tornat | no ha vuelto | didn’t return | kom inte tillbaka
+, {0} menys per arribar tard | , {0} menos por llegar tarde | , {0} deducted for being late | , {0} avdrag för sen ankomst
+{0} punts{1}. | {0} puntos{1}. | {0} points{1}. | {0} poäng{1}.
+Una altra cursa amb els mateixos | Otra carrera con los mismos | Another race with the same people | Ett lopp till med samma löpare
+Obrint la sala… | Abriendo la sala… | Opening the lobby… | Öppnar väntrummet…
+Esperant que {0} obri la sala per a una altra cursa. | Esperando a que {0} abra la sala para otra carrera. | Waiting for {0} to open the lobby for another race. | Väntar på att {0} öppnar väntrummet för ett nytt lopp.
+La cursa és plena: hi caben 8 jugadors. | La carrera está llena: caben 8 jugadores. | The race is full: it holds 8 players. | Loppet är fullt: det rymmer 8 spelare.
+Cal que hi hagi algú més connectat per començar. | Tiene que haber alguien más conectado para empezar. | Someone else must be connected before you can start. | Någon mer måste vara ansluten för att du ska kunna starta.
+Posa un nom a la cursa. | Ponle un nombre a la carrera. | Give the race a name. | Ge loppet ett namn.
+Tria un altre nom per a la cursa. | Elige otro nombre para la carrera. | Choose another name for the race. | Välj ett annat namn på loppet.
+Ara mateix hi ha massa curses. Prova-ho d’aquí a una estona. | Ahora mismo hay demasiadas carreras. Prueba dentro de un rato. | There are too many races right now. Try again in a while. | Det är för många lopp just nu. Försök igen om en stund.
+Aquesta cursa no existeix. | Esta carrera no existe. | This race doesn’t exist. | Det här loppet finns inte.
+Aquesta cursa ja s’ha tancat: n’hi ha una de nova. | Esta carrera ya se ha cerrado: hay una nueva. | This race has closed: there’s a new one. | Det här loppet är stängt: det finns ett nytt.
+Posa’t un nom per sortir a la classificació. | Ponte un nombre para salir en la clasificación. | Enter a name to appear in the ranking. | Skriv ett namn för att synas i resultatlistan.
+Tria un altre nom. | Elige otro nombre. | Choose another name. | Välj ett annat namn.
+Ja has gastat l’intent d’avui. | Ya has gastado el intento de hoy. | You’ve already used today’s attempt. | Du har redan använt dagens försök.
+Avui ja no hi cap ningú més. | Hoy ya no cabe nadie más. | There’s no room for anyone else today. | Det finns inte plats för fler i dag.
+Aquest resultat no quadra. | Este resultado no cuadra. | This result doesn’t add up. | Det här resultatet stämmer inte.
+al nord | al norte | north | norrut
+al nord-est | al nordeste | north-east | åt nordost
+a l’est | al este | east | österut
+al sud-est | al sudeste | south-east | åt sydost
+al sud | al sur | south | söderut
+al sud-oest | al suroeste | south-west | åt sydväst
+a l’oest | al oeste | west | västerut
+al nord-oest | al noroeste | north-west | åt nordväst
+amunt | arriba | up | uppåt
+amunt a l’esquerra | arriba a la izquierda | up and to the left | snett uppåt vänster
+a l’esquerra | a la izquierda | to the left | åt vänster
+avall a l’esquerra | abajo a la izquierda | down and to the left | snett nedåt vänster
+avall | abajo | down | nedåt
+avall a la dreta | abajo a la derecha | down and to the right | snett nedåt höger
+a la dreta | a la derecha | to the right | åt höger
+amunt a la dreta | arriba a la derecha | up and to the right | snett uppåt höger
+Camina i mira | Camina y mira | Walk and look | Gå och titta
+Arrossega un dit per l’esquerra de la pantalla per caminar, i un altre per la dreta per mirar al voltant. | Arrastra un dedo por la izquierda de la pantalla para caminar y otro por la derecha para mirar alrededor. | Drag a finger on the left of the screen to walk, and another on the right to look around. | Dra ett finger till vänster på skärmen för att gå och ett till höger för att se dig omkring.
+Mou-te amb W, A, S i D, i mira al voltant amb el ratolí. Si el ratolí no respon, clica la pantalla. | Muévete con W, A, S y D, y mira alrededor con el ratón. Si el ratón no responde, haz clic en la pantalla. | Move with W, A, S and D, and look around with the mouse. If the mouse doesn’t respond, click the screen. | Rör dig med W, A, S och D och se dig omkring med musen. Om musen inte svarar, klicka på skärmen.
+Obre el mapa | Abre el mapa | Open the map | Öppna kartan
+Toca el botó «Mapa». | Toca el botón «Mapa». | Tap the “Map” button. | Tryck på knappen ”Karta”.
+Prem M. El rellotge no s’atura mai, però pots caminar amb el mapa obert. | Pulsa M. El reloj no se para nunca, pero puedes caminar con el mapa abierto. | Press M. The clock never stops, but you can walk with the map open. | Tryck på M. Klockan stannar aldrig, men du kan gå med kartan öppen.
+Llegeix el mapa | Lee el mapa | Read the map | Läs kartan
+ amb «Plega». |  con «Cerrar». |  with “Close”. |  med ”Stäng”.
+El triangle és la sortida. Els cercles són les fites. El nord és a dalt. El mapa no diu mai on ets! Busca la fita 11 i tanca el mapa{0} | El triángulo es la salida. Los círculos son las balizas. El norte está arriba. ¡El mapa nunca dice dónde estás! Busca la baliza 11 y cierra el mapa{0} | The triangle is the start. The circles are the controls. North is up. The map never shows where you are! Find control 11 and close the map{0} | Triangeln är starten. Ringarna är kontrollerna. Norr är uppåt. Kartan visar aldrig var du är! Leta upp kontroll 11 och stäng kartan{0}
+Orienta’t amb la brúixola | Oriéntate con la brújula | Use the compass | Använd kompassen
+La punta vermella marca el nord, i les lletres del centre, cap on mires. La fita 11 és cap {0}: gira fins que hi digui {1}, amb la punta vermella {2}. | La punta roja marca el norte, y las letras del centro, hacia dónde miras. La baliza 11 está hacia {0}: gira hasta que ponga {1}, con la punta roja {2}. | The red tip points north, and the letters in the middle show where you’re facing. Control 11 is {0}: turn until it says {1}, with the red tip {2}. | Den röda spetsen pekar mot norr och bokstäverna i mitten visar vart du tittar. Kontroll 11 ligger {0}: vrid dig tills det står {1}, med den röda spetsen {2}.
+Corre | Corre | Run | Spring
+Empeny la palanca fins al final per córrer. | Empuja la palanca hasta el final para correr. | Push the stick all the way to run. | För spaken hela vägen ut för att springa.
+Aguanta Maj mentre camines. Amb R corres sempre. | Mantén pulsada Mayús mientras caminas. Con R corres siempre. | Hold Shift while you walk. Press R to always run. | Håll ned Skift medan du går. Med R springer du hela tiden.
+Troba la fita 11 | Encuentra la baliza 11 | Find control 11 | Hitta kontroll 11
+És al peu d’una roca, que al mapa és un punt negre. Busca la llanterna taronja i blanca. Aquesta vegada la fletxa t’hi porta. | Está al pie de una roca, que en el mapa es un punto negro. Busca la baliza naranja y blanca. Esta vez la flecha te lleva. | It’s at the foot of a boulder, a black dot on the map. Look for the orange and white flag. This time the arrow takes you there. | Den sitter vid foten av en stor sten, en svart prick på kartan. Leta efter den orange och vita skärmen. Den här gången visar pilen vägen.
+Marca-la | Márcala | Mark it | Stämpla
+Toca el botó «Marca la fita». | Toca el botón «Marca la baliza». | Tap the “Mark control” button. | Tryck på knappen ”Stämpla kontroll”.
+Prem E quan la tinguis a tocar. | Pulsa E cuando la tengas al alcance. | Press E when it’s within reach. | Tryck på E när du når den.
+toca «Salta» | toca «Salta» | tap “Jump” | tryck på ”Hoppa”
+prem l’espai | pulsa la barra espaciadora | press the space bar | tryck på mellanslag
+Si topes amb un arbre corrent, quedes aturat. Els troncs caiguts s’han de saltar: {0}. Prova-ho ara. | Si chocas con un árbol corriendo, te quedas parado. Los troncos caídos hay que saltarlos: {0}. Pruébalo ahora. | If you run into a tree, you stop. Fallen logs have to be jumped: {0}. Try it now. | Om du springer in i ett träd blir du stående. Omkullfallna stammar måste du hoppa över: {0}. Prova nu.
+Vigila l’energia | Vigila la energía | Watch your energy | Håll koll på energin
+Córrer la gasta. Si s’acaba, només pots caminar. Es recupera de pressa si et pares: és un bon moment per mirar el mapa. | Correr la gasta. Si se acaba, solo puedes caminar. Se recupera deprisa si te paras: es un buen momento para mirar el mapa. | Running uses it up. When it’s gone, you can only walk. It comes back quickly if you stop: a good moment to read the map. | Den går åt när du springer. När den är slut kan du bara gå. Den kommer snabbt tillbaka om du stannar: ett bra tillfälle att läsa kartan.
+Troba la fita 22 | Encuentra la baliza 22 | Find control 22 | Hitta kontroll 22
+Ara sense fletxa. Des d’aquí és cap {0}: la punta vermella ha de quedar {1}. Val 20 punts, perquè comença per 2. | Ahora sin flecha. Desde aquí está hacia {0}: la punta roja tiene que quedar {1}. Vale 20 puntos, porque empieza por 2. | Now without the arrow. From here it’s {0}: the red tip should point {1}. It’s worth 20 points, because it starts with a 2. | Nu utan pil. Härifrån ligger den {0}: den röda spetsen ska peka {1}. Den ger 20 poäng, eftersom den börjar på 2.
+Troba la fita 33 | Encuentra la baliza 33 | Find control 33 | Hitta kontroll 33
+Aquesta, amb el mapa i la brúixola. És darrere d’una barraca de pedra: un cercle negre amb un punt al mig. Els corriols són el camí més ràpid. | Esta, con el mapa y la brújula. Está detrás de una cabaña de piedra: un círculo negro con un punto en medio. Los senderos son el camino más rápido. | This one with map and compass. It’s behind a stone hut: a black circle with a dot in the middle. Paths are the fastest way. | Den här tar du med karta och kompass. Den sitter bakom en stenkoja: en svart ring med en prick i mitten. Stigarna är snabbaste vägen.
+Torna a la sortida | Vuelve a la salida | Back to the start | Tillbaka till starten
+toca «Acaba» | toca «Termina» | tap “Finish” | tryck på ”Gå i mål”
+prem E | pulsa E | press E | tryck på E
+Ja les tens totes. Torna al triangle i {0}. En una cursa, cada minut de retard resta 10 punts, i si no tornes no et classifiques. | Ya las tienes todas. Vuelve al triángulo y {0}. En una carrera, cada minuto de retraso resta 10 puntos, y si no vuelves no te clasificas. | You’ve got them all. Go back to the triangle and {0}. In a race, every minute late costs 10 points, and if you don’t return you aren’t ranked. | Nu har du alla. Gå tillbaka till triangeln och {0}. I ett lopp kostar varje minut för sent 10 poäng, och om du inte kommer tillbaka blir du inte placerad.
+Pas {0} de {1} | Paso {0} de {1} | Step {0} of {1} | Steg {0} av {1}
+Ajuda:  | Ayuda:  | Help:  | Hjälp: 
+{0}. {1} {2} minuts. | {0}. {1} {2} minutos. | {0}. {1} {2} minutes. | {0}. {1} {2} minuter.
+El mateix bosc per a tothom. Només compta el primer intent. | El mismo bosque para todos. Solo cuenta el primer intento. | The same forest for everyone. Only your first attempt counts. | Samma skog för alla. Bara första försöket räknas.
+vas al davant | vas en cabeza | you’re in the lead | du leder
+lloc {0} de {1} | puesto {0} de {1} | place {0} of {1} | plats {0} av {1}
+Has fet {0} punts: {1}. La pròxima, d’aquí a {2}. | Has hecho {0} puntos: {1}. La próxima, dentro de {2}. | You scored {0} points: {1}. The next one is in {2}. | Du fick {0} poäng: {1}. Nästa kommer om {2}.
+El teu resultat encara no s’ha pogut enviar. | Tu resultado todavía no se ha podido enviar. | Your result hasn’t been sent yet. | Ditt resultat har inte kunnat skickas än.
+Avui no t’has classificat. N’hi haurà una altra d’aquí a {0}. | Hoy no te has clasificado. Habrá otra dentro de {0}. | You weren’t ranked today. There’ll be another one in {0}. | Du blev inte placerad i dag. Nästa kommer om {0}.
+Torna-hi, sense comptar | Repítela, sin que cuente | Run it again, just for practice | Spring igen, utan att det räknas
+{0} hores | {0} horas | {0} hours | {0} timmar
+una hora | una hora | an hour | en timme
+un minut | un minuto | a minute | en minut
+{0} minuts | {0} minutos | {0} minutes | {0} minuter
+a la cursa d’avui | en la carrera de hoy | in today’s race | i dagens lopp
+a la cursa del {0} | en la carrera del {0} | in the race of {0} | i loppet den {0}
+al bosc «{0}» | en el bosque «{0}» | in the “{0}” forest | i skogen ”{0}”
+T’han desafiat | Te han retado | You’ve been challenged | Du är utmanad
+Una cursa d’un altre dia | Una carrera de otro día | A race from another day | Ett lopp från en annan dag
+ en {0} |  en {0} |  in {0} |  på {0}
+Han fet {0} punts{1} {2}. Els pots superar? | Han hecho {0} puntos{1} {2}. ¿Los puedes superar? | They scored {0} points{1} {2}. Can you beat that? | De fick {0} poäng{1} {2}. Kan du slå det?
+T’han enviat la cursa del {0}. | Te han enviado la carrera del {0}. | You’ve been sent the race of {0}. | Du har fått loppet från den {0}.
+Ara no hi ha connexió. L’intent no s’ha gastat. | Ahora no hay conexión. El intento no se ha gastado. | No connection right now. Your attempt hasn’t been used. | Ingen anslutning just nu. Försöket är inte förbrukat.
+No s’ha pogut començar. L’intent no s’ha gastat. | No se ha podido empezar. El intento no se ha gastado. | Couldn’t start. Your attempt hasn’t been used. | Det gick inte att starta. Försöket är inte förbrukat.
+ Repte superat: n’havien fet {0}. |  Reto superado: habían hecho {0}. |  Challenge beaten: they had {0}. |  Utmaningen klarad: de hade {0}.
+ Has empatat el repte. |  Has empatado el reto. |  You tied the challenge. |  Du nådde samma resultat som utmaningen.
+ No has superat el repte: n’havien fet {0}. |  No has superado el reto: habían hecho {0}. |  You didn’t beat the challenge: they had {0}. |  Du klarade inte utmaningen: de hade {0}.
+No he tornat a temps | No he vuelto a tiempo | I didn’t get back in time | Jag hann inte tillbaka
+Cursa del dia, {0} | Carrera del día, {0} | Race of the day, {0} | Dagens lopp, {0}
+He fet {0} punts | He hecho {0} puntos | I scored {0} points | Jag fick {0} poäng
+He corregut | He corrido | I ran | Jag sprang
+a la cursa del dia | en la carrera del día | in the race of the day | i dagens lopp
+ Em superes? |  ¿Me superas? |  Can you beat me? |  Slår du mig?
+{0} {1} d’Orientació al bosc.{2} | {0} {1} de Orientación en el bosque.{2} | {0} {1} in Forest Orienteering.{2} | {0} {1} i spelet Orientering i skogen.{2}
+Com que és la cursa d’avui, la imatge no ensenya el mapa: així no dones pistes. | Como es la carrera de hoy, la imagen no enseña el mapa: así no das pistas. | As this is today’s race, the image doesn’t show the map, so you give no clues. | Eftersom det är dagens lopp visar bilden inte kartan, så att du inte ger några ledtrådar.
+L’enllaç porta al mateix bosc, amb els teus punts per superar. | El enlace lleva al mismo bosque, con tus puntos por superar. | The link leads to the same forest, with your score to beat. | Länken går till samma skog, med dina poäng att slå.
+No s’ha pogut compartir. Desa la imatge i copia l’enllaç. | No se ha podido compartir. Guarda la imagen y copia el enlace. | Couldn’t share. Save the image and copy the link. | Det gick inte att dela. Spara bilden och kopiera länken.
+Copiat. Ja ho pots enganxar on vulguis. | Copiado. Ya lo puedes pegar donde quieras. | Copied. Paste it wherever you like. | Kopierat. Klistra in det var du vill.
+Copia l’enllaç d’aquí a sobre. | Copia el enlace de aquí arriba. | Copy the link above. | Kopiera länken här ovanför.
+{0} de {1} | {0} de {1} | {0} of {1} | {0} av {1}
+{0}  Tu arribes a la sortida | {0}  Llegas a la salida | {0}  You reach the start | {0}  Du kommer till starten
+{0}  {1} arriba a la sortida | {0}  {1} llega a la salida | {0}  {1} reaches the start | {0}  {1} kommer till starten
+{0}  Tu marques la {1} | {0}  Marcas la {1} | {0}  You mark {1} | {0}  Du stämplar {1}
+{0}  {1} marca la {2} | {0}  {1} marca la {2} | {0}  {1} marks {2} | {0}  {1} stämplar {2}
+Sortida | Salida | Start | Start
+vermell | rojo | red | röd
+blau | azul | blue | blå
+groc | amarillo | yellow | gul
+blanc | blanco | white | vit
+lila | lila | purple | lila
+turquesa | turquesa | turquoise | turkos
+rosa | rosa | pink | rosa
+negre | negro | black | svart
+Una corredora al bosc, el mapa d’orientació i el nom del joc | Una corredora en el bosque, el mapa de orientación y el nombre del juego | A runner in the forest, the orienteering map and the name of the game | En löpare i skogen, orienteringskartan och spelets namn
+Rànquing | Clasificación | Ranking | Resultat
+Rànquing sencer | Clasificación completa | Full ranking | Hela resultatlistan
+Rànquing de la cursa del dia | Clasificación de la carrera del día | Race of the day ranking | Resultat i dagens lopp
+Dia anterior | Día anterior | Previous day | Föregående dag
+Dia següent | Día siguiente | Next day | Nästa dag
+Buscant els resultats… | Buscando los resultados… | Loading results… | Hämtar resultaten…
+No s’han pogut llegir els resultats. Mira si tens connexió. | No se han podido leer los resultados. Comprueba tu conexión. | Couldn’t load the results. Check your connection. | Det gick inte att hämta resultaten. Kontrollera din anslutning.
+{0} corredors classificats. Si hi ha empat a punts, guanya qui ha trigat menys. | {0} corredores clasificados. Si hay empate a puntos, gana quien ha tardado menos. | {0} runners ranked. If points are tied, the faster runner wins. | {0} löpare i listan. Vid lika poäng vinner den som var snabbast.
+Encara no s’ha classificat ningú. Pots ser el primer. | Todavía no se ha clasificado nadie. Puedes ser el primero. | Nobody is ranked yet. You could be the first. | Ingen finns i listan än. Du kan bli först.
+Aquest dia no es va classificar ningú. | Ese día no se clasificó nadie. | Nobody was ranked that day. | Ingen kom med i listan den dagen.

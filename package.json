@@ -12,6 +12,7 @@
     "dies": "node eines/dies.mjs",
     "local": "npm run build && wrangler dev",
     "bots": "node eines/bots.mjs",
+    "textos": "node eines/textos.mjs",
     "prova": "node eines/prova-servidor.mjs",
     "publica": "npm run build && wrangler deploy"
   },

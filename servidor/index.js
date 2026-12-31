@@ -3,7 +3,7 @@
 import'./ajustos.js';import'../src/config.js';
 import{DurableObject}from'cloudflare:workers';
 import{ESCENARIS}from'../src/escenaris.js';import{ABAST,MAXJ,MARGE,PERSONATGES,COLORS,punts,multa,lloc,text,lleig}from'../src/normes.js';
-import{avui,falten,delDia,Dia,valid}from'./dia.js';export{Dia};
+import{avui,falten,delDia,Dia,valid,PRIMER}from'./dia.js';export{Dia};
 const CF=globalThis.CONFIG,ESC=Object.fromEntries(ESCENARIS.map(e=>[e.id,e]));
 const VMAX=CF.velocitat.correr*1.25,COMPTE=8000,LIM=3000,ABSENT=30000,DEMANDES=12,CADENCA=15000;
 const json=(o,s=200)=>Response.json(o,{status:s,headers:{'cache-control':'no-store'}}),llista=env=>env.LLISTA.get(env.LLISTA.idFromName('unica'));
@@ -19,9 +19,9 @@ export default{async fetch(q,env){const u=new URL(q.url),p=u.pathname.split('/')
    if(!await llista(env).lloc(q.headers.get('cf-connecting-ip')||''))return json({error:'Ara mateix hi ha massa curses. Prova-ho d’aquí a una estona.'},429);
    const id=[...crypto.getRandomValues(new Uint8Array(8))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');await env.CURSA.get(env.CURSA.idFromName(id)).crea({id,nom,escenari,privada:!!b.privada});return json({id})}}
  if(p[1]=='curses'&&/^[a-z0-9]{8}$/.test(p[2]||'')&&ws)return env.CURSA.get(env.CURSA.idFromName(p[2])).fetch(q);
- // cursa del dia: /api/dia[/2026-12-31] la llegeix; /surt gasta l'intent i /arriba en desa el resultat
+ // cursa del dia: /api/dia[/2026-12-31] la llegeix (?tots: el rànquing sencer); /surt gasta l'intent i /arriba en desa el resultat
  if(p[1]=='dia'){const ara=avui(),d=p[2]||ara;if(!valid(d))return json({error:'Aquesta cursa no existeix.'},404);const D=env.DIA.get(env.DIA.idFromName(d));
-  if(q.method=='GET'&&!p[3])return json({dia:d,avui:ara,falten:falten(),es:delDia(d),...await D.taula(u.searchParams.get('jo'))});
+  if(q.method=='GET'&&!p[3])return json({dia:d,avui:ara,falten:falten(),es:delDia(d),primer:PRIMER,...await D.taula(u.searchParams.get('jo'),u.searchParams.has('tots')?200:10)});
   if(q.method=='POST'&&['surt','arriba'].includes(p[3])){if(+q.headers.get('content-length')>3000)return json({error:'massa llarg'},413);let b;try{b=await q.json()}catch{return json({error:'dades'},400)}
    const clau=String(b?.clau||'');if(!/^[0-9a-f-]{36}$/.test(clau))return json({error:'dades'},400);
    if(p[3]=='surt'){if(d!=ara)return json({error:'Aquesta cursa ja s’ha tancat: n’hi ha una de nova.',canvi:true},409);const nom=text(b.nom,16);if(!nom)return json({error:'Posa’t un nom per sortir a la classificació.'},400);if(lleig(nom))return json({error:'Tria un altre nom.'},400);
