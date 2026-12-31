@@ -6,15 +6,18 @@ const NG=96;
 export function fesAigua(sc,cel){const uX={value:new THREE.Vector4()};
  const m=mat({uni:{uX,uCel:cel.nuvols,uFons:cel.fons},vs:'attribute vec3 aO;varying vec3 vP,vO;void main(){vP=position;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fs:`varying vec3 vP,vO;uniform sampler2D uCel,uFons;uniform vec4 uX;
 float al(vec2 p){return textureLod(uN,p*.11+vec2(uT*.010,uT*.006),0.).b*.030+textureLod(uN,p*.37+vec2(-uT*.022,uT*.017),0.).a*.0075+textureLod(uN,p*.9+vec2(uT*.03,-uT*.045),0.).g*.0016;}
-vec3 reflex(vec3 v){float y=max(v.y,0.),s=max(dot(v,uSun),0.);vec3 c=mix(vec3(.085,.235,.62),vec3(.30,.56,.98),exp(-y*2.6));c=mix(c,vec3(.78,.92,1.06),exp(-y*8.5)*.85);float r=acos(clamp(v.y,0.,1.))/1.5708;vec4 n=textureLod(uCel,.5+.5*normalize(v.xz+1e-5)*r,0.);c=c*n.a+n.rgb;
+vec3 reflex(vec3 v){float y=max(v.y,0.),s=max(dot(v,uSun),0.);vec3 c=mix(vec3(.085,.235,.62),vec3(.30,.56,.98),exp(-y*2.6));c=mix(c,vec3(.78,.92,1.06),exp(-y*8.5)*.85);float r=acos(clamp(v.y,0.,1.))/1.5708;vec4 n=textureLod(uCel,.5+.5*normalize(v.xz+1e-5)*r,0.);c=c*n.a+n.rgb;c=mix(c,mix(vec3(.60,.65,.68),vec3(.46,.50,.53),smoothstep(0.,.5,y))*(1.-.24*uTe.y),smoothstep(0.,.75,uTe.x));
  // els arbres de la riba: es busca on toca el raig un cercle d'arbres al voltant del llac, i allà s'hi posa la panoràmica. Així surten drets
  float hz=length(v.xz)+1e-4;vec2 o=vP.xz-vO.xy,di=v.xz/hz;float b0=dot(o,di),s0=-b0+sqrt(max(b0*b0-dot(o,o)+vO.z*vO.z,1.)),el=s0*v.y/hz/27.;vec2 w=o+di*s0;float a=abs(atan(w.y,w.x))*vO.z/50.,k=floor(a/.785398),e=a-(k+.5)*.785398;vec2 p=vec2(tan(e)/.414214*.5+.5,(el*.42+.13)/.42);p.x=clamp(p.x,.0007,.9993);
  vec3 b=vec3(.045,.062,.030)*(1.+textureLod(uN,vec2(a*3.,el*.6),0.).a);c=mix(c,b,smoothstep(.34,.12,el-.16*textureLod(uN,vec2(a*2.3,.3),0.).g));
  if(p.y<1.){vec4 t=min(textureLod(uFons,vec2((k+p.x)*.125,max(p.y,.004)),0.),vec4(8.));t.a=sqrt(min(t.a,1.));t.rgb=max((t.rgb-BOSC*.66*t.a)*1.7+BOSC*.10*t.a,0.);c=c*(1.-t.a)+t.rgb;}return c;}
+// cercles que fan les gotes de pluja: a cada quadre del llac n'hi va caient una, cada cop en un lloc diferent
+vec2 cercles(vec2 p){vec2 g=vec2(0.);for(int i=0;i<3;i++){float fi=float(i);vec2 u=p*(1.7+fi*.45)+fi*7.3,c=floor(u);float h=fract(sin(dot(c,vec2(127.1,311.7))+fi)*43758.5),t=uT*1.25+h*9.,k=floor(t),f=t-k;vec2 o=.3+.4*fract(sin(vec2(dot(c,vec2(12.9,78.2)),dot(c,vec2(39.3,11.1)))+k*3.7)*43758.5);vec2 r=u-c-o;float l=length(r)+1e-3,x=(l-f*.30)*34.;g+=r/l*sin(x)*exp(-x*x*.10)*(1.-f)*step(h,uTe.y);}return g;}
 void main(){vec2 q=abs(vP.xz-uCam.xz);if(max(q.x,q.y)>118.)discard;float h=vP.y-mapa(vP.xz).x;if(h<=0.)discard;vec3 V=uCam-vP;float d=length(V);V/=d;
  float e=.05+d*.006,a0=al(vP.xz),f=1./(1.+d*.055);vec2 g=vec2(al(vP.xz+vec2(e,0.))-a0,al(vP.xz+vec2(0.,e))-a0)/e*f*1.3;
  // ones que fa qui hi camina
  vec2 r=vP.xz-uX.xy;float l=length(r)+.01;g+=r/l*sin(l*13.-uT*11.)*exp(-l*.9)*uX.z*.20*smoothstep(0.,.25,l);
+ if(uTe.y>.01&&d<26.)g+=cercles(vP.xz)*.22*smoothstep(26.,8.,d);
  vec3 N=normalize(vec3(-g.x,1.,-g.y));float nv=max(dot(N,V),0.),F=(.025+.975*pow(1.-nv,5.))*smoothstep(0.,.05,h);vec3 R=reflect(-V,N);R.y=abs(R.y)+.01;R=normalize(R);
  float sh=ombra(vP,vec3(0.,1.,0.)),k=1.-exp(-h*2.3/max(V.y,.35));vec3 cos=vec3(.040,.052,.026)*(cel(vec3(0.,1.,0.))+uSunC*sh*.35);
  vec3 H=normalize(V+uSun);vec3 sp=uSunC*sh*pow(max(dot(N,H),0.),700.)*4.*smoothstep(0.,.05,h);

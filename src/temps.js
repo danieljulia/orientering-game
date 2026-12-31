@@ -17,6 +17,12 @@ export function fesTemps(sc){const SOL=U.uSunC.value.clone(),w=U.uTe.value;let f
   fixa(e){fixat=e in PROPER?e:null;this.comenca()},
   posa(){w.set(this.nu,this.pl,this.mu,0);U.uSunC.value.copy(SOL).multiplyScalar(lerp(1,.035,this.nu));gotes.visible=esq.visible=this.pl>.004},
   // falta: 1 si encara no té la salamandra o el gripau, que només surten amb pluja; 2 si ja no li falta res més
+  // el temps d'una partida: quasi sempre fa sol; de tant en tant (P.probabilitat) hi ha una estona de pluja. s: llavor, la mateixa per a tots els d'una cursa
+  tria(s,durada,P){const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};r();const x=r(),a=(.06+.5*r())*durada,b=a+lerp(P.minim,P.maxim,r());this.pla=fixat=='pluja'?[-99,1e9]:!fixat&&x<P.probabilitat?[a,b]:null;this.ara=null;this.avisat=false;this.nu=this.pl=this.mu=0;this.posa()},
+  // t: rellotge de la partida. Es tapa una mica abans de ploure. Torna cert quan comença a ploure
+  segueix(dt,t){const p=this.pla,e=p&&t>p[0]-22&&t<p[1]?t<p[0]?'tapat':'pluja':'sol';this.estat=e;this.seg=1e9;
+   // si s'entra a mitja cursa, es troba el temps tal com està
+   if(this.ara===null||Math.abs(t-this.ara)>8){this.nu=e=='sol'?0:1;this.pl=this.mu=e=='pluja'?1:0}this.ara=t;this.frame(dt);if(this.pl>.08&&!this.avisat)return this.avisat=true;return false},
   frame(dt,falta=0){if(falta>1&&!fixat)this.seg=this.estat=='pluja'?Math.max(this.seg,20):Math.min(this.seg,20);if(!fixat&&(this.seg-=dt)<0)[this.estat,this.seg]=falta&&this.estat=='tapat'?['pluja',R(70,130)]:PROPER[this.estat]();const n=this.estat=='sol'?0:1,p=this.estat=='pluja'?1:0;
    // no plou fins que és ben tapat, i no s'obre fins que ja quasi no plou
    const cap=(a,b,s)=>a+clamp(b-a,-s*dt,s*dt);if(n||this.pl<.25)this.nu=cap(this.nu,n,1/17);this.pl=cap(this.pl,p&&this.nu>.85?1:0,p?1/16:1/12);this.mu=cap(this.mu,this.pl>.1?1:0,this.pl>.1?this.pl/22:this.nu>.5?1/160:1/80);this.posa()}};

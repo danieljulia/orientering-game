@@ -27,13 +27,27 @@ window.CONFIG = {
     entrada: 5,         // rapidesa amb què apareix i desapareix l'efecte (més alt, més sobtat)
   },
 
-  // Topar amb un arbre o una roca, i la veu del corredor
+  // Topar amb un arbre, una roca o un altre corredor, i la veu de cadascú
   xoc: {
     aturada: 0.7,       // segons que quedes aturat si hi topes corrent (0: no t'atures)
+    aturadaCorredor: 0.45, // el mateix, si topes amb un altre corredor
+    descans: 2.5,       // segons que han de passar perquè un corredor et torni a aturar
     cop: 1,             // volum del cop (0: sense)
     queixa: 1,          // volum de la queixa (0: sense)
-    to: 150,            // to de la veu, en hertz: 110 greu, 150 mitjà, 220 agut
+    veus: {             // to de la veu de cada personatge, en hertz: 110 greu, 150 mitjà, 220 agut
+      corredor: 122,
+      corredora: 215,
+      corredor2: 142,
+      corredora2: 192,
+    },
     respiracio: 1,      // volum de la respiració quan et canses (0: sense)
+  },
+
+  // Pluja. En una cursa amb altres, plou a tothom alhora
+  pluja: {
+    probabilitat: 0.1,  // en quantes partides plou: 0 mai, 0.1 una de cada deu, 1 sempre
+    minim: 90,          // segons que dura, com a mínim
+    maxim: 240,         // i com a màxim
   },
 
   // Saltar (espai). Els troncs caiguts més gruixuts demanen uns 0.6 metres

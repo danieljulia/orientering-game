@@ -23,7 +23,8 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/terreny.js`: corbes de nivell, turons, clots i llocs on posar fites. Sense gràfics, també funciona amb Node.
 - `src/mapa.js`: dibuix del mapa i finestra per moure'l.
 - `src/fites.js`: model de les fites.
-- `src/xoc.js`: el cop i la queixa quan es topa amb un arbre o una roca, i la respiració quan es cansa, fets amb codi.
+- `src/temps.js`: la pluja (la mateixa del Caçador de bolets). Plou en una de cada deu partides; es canvia a `pluja` de `config.js`, i `?temps=pluja` a l'adreça la força per provar-la.
+- `src/xoc.js`: el cop i la queixa quan es topa amb un arbre, una roca o un altre corredor (cada queixa es fa nova, amb la veu del personatge), i la respiració quan es cansa, fets amb codi.
 - `src/persona.js`: mostra les persones de `persones/*.glb` amb la llum del joc i barreja quiet, caminar, trotar i córrer segons la velocitat. Els moviments són gravacions reals (`eines/moviments.mjs`, `npm run moviments`); a sobre hi afegeix la inclinació, la mirada, el cansament i una gambada més llarga en córrer de pressa.
 - `src/persona.js` també fa el cos del jugador en tercera persona (tecla V o menú de pausa; ajustos a `camera` i `persona` de `config.js`).
 - `src/main.js`: partida, moviment i pantalles.

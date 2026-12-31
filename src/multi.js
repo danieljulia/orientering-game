@@ -71,7 +71,7 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
   $('nou').textContent=S.creador==S.jo?'Una altra cursa amb els mateixos':'Torna a la sala';mostra('fsurt',true)}
  $('fsurt').onclick=()=>marxa();
  // --- els altres corredors
- class Altre{constructor(j){Object.assign(this,{j,buf:[],p:null,ac:0,viu:true,et:h('p',{textContent:j.nom})});this.et.style.borderColor=COLORS[j.color][1];this.et.hidden=true;et.append(this.et);model(j.pers).then(g=>{if(this.viu){this.p=new Persona(sc,g,COLORS[j.color][1]);this.p.o.visible=false}}).catch(e=>console.error(e))}
+ class Altre{constructor(j){Object.assign(this,{j,buf:[],c:{nom:j.nom,ok:false},xoc:0,p:null,ac:0,viu:true,et:h('p',{textContent:j.nom})});this.et.style.borderColor=COLORS[j.color][1];this.et.hidden=true;et.append(this.et);model(j.pers).then(g=>{if(this.viu){this.p=new Persona(sc,g,COLORS[j.color][1]);this.p.o.visible=false}}).catch(e=>console.error(e))}
   rep(m){const b=this.buf,u=b[b.length-1],s=m.slice(2);if(u&&s[0]<=u[0])return;b.push(s);if(b.length>20)b.shift()}
   amaga(){this.fet=true;if(this.p)this.p.o.visible=false;this.et.hidden=true}
   fora(){this.viu=false;this.et.remove();this.p?.treu();this.p=null}
@@ -79,7 +79,7 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
   on(t){const b=this.buf;if(!b.length)return null;let i=b.length-1;while(i>0&&b[i][0]>t)i--;const a=b[i],c=b[i+1];if(!c||a[0]>t){const d=t-a[0],q=d>0&&d<.35?d:0;return[a[1]-Math.sin(a[4])*a[6]*q,a[2]-Math.cos(a[4])*a[6]*q,a[3],a[4],a[5],d>.5?0:a[6],d>.5?0:a[7]]}const k=(t-a[0])/(c[0]-a[0]);if(Math.hypot(c[1]-a[1],c[2]-a[2])>40)return c.slice(1);
    // qui està quiet només ho diu de tant en tant: no s'ha de moure a poc a poc durant tota l'espera
    const q=c[0]-a[0]>.6?Math.max(0,1-(c[0]-t)/.25):k,m=(u,v)=>u+(v-u)*q;return[m(a[1],c[1]),m(a[2],c[2]),m(a[3],c[3]),a[4]+gir(c[4]-a[4])*q,a[5]+gir(c[5]-a[5])*q,m(a[6],c[6]),a[7]]}
-  frame(dt,t,cam){if(!this.p||this.fet)return false;const s=this.on(t);if(!s)return false;const[X,Z,H,co,mi,ve,fl]=s,d=Math.hypot(X-E.x,Z-E.z),o=this.p.o;if(!(o.visible=d<VEU)){this.et.hidden=true;return false}
+  frame(dt,t,cam){if(!this.p||this.fet)return false;const s=this.on(t);if(!s)return false;const[X,Z,H,co,mi,ve,fl]=s,d=Math.hypot(X-E.x,Z-E.z),o=this.p.o;Object.assign(this.c,{x:X,z:Z,h:H,vx:-Math.sin(co)*ve,vz:-Math.cos(co)*ve,ok:t>-.5});if((fl&4)&&!this.xoc&&d<60)x.gemec(this.j.pers,X,Z);this.xoc=fl&4;if(!(o.visible=d<VEU)){this.et.hidden=true;return false}
    // lluny, amb la meitat dels moviments n'hi ha prou
    this.ac+=dt;if(d<45||this.ac>.03){this.p.mou(this.ac,X,alt(X,Z)+H,Z,co,ve,{gambada:x.gambada,aire:!!(fl&1),mira:[mi,0],cansat:fl&2?1:0});this.ac=0}
    v.set(X,o.position.y+2.08,Z).project(cam);const veu=d<ETI&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;this.et.hidden=!veu;if(veu){this.et.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;this.et.style.opacity=Math.min(1,(ETI-d)/12)}return d<26}}
@@ -88,8 +88,10 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
   // el botó del final: tornar a la sala, on ja hi pot haver els altres
   nou(){if(!S)return false;if(S.fase=='final'&&S.creador==S.jo)C.envia({t:'torna'});x.fase('sala');if(S.fase=='sala')pintaSala(S);else{$('snom').textContent=S.nom;$('sexp').textContent=S.creador==S.jo?'Obrint la sala…':`Esperant que ${altre(S.creador)?.nom||'el creador'} obri la sala per a una altra cursa.`;for(const i of['screa','sjug','sdem','sesc','sav'])mostra(i,false);$('sbosc').textContent=''}return true},
   fita(f){espera.add(f[0]);C.envia({t:'fita',c:f[0],x:E.x,z:E.z})},arriba(){x.cursa().arribant=true;C.envia({t:'arriba',x:E.x,z:E.z})},plega(){C.envia({t:'plega'})},
+  // els que són a prop i es poden tocar
+  cossos(){const l=[];for(const a of A.values())if(a.c.ok&&!a.fet&&a.p&&altre(a.j.id)?.viu!==false&&Math.abs(a.c.x-E.x)<3&&Math.abs(a.c.z-E.z)<3)l.push(a.c);return l},
   frame(dt,cam){const c=x.cursa();if(!c)return false;const t=c.t();let prop=false;for(const a of A.values())if(a.frame(dt,t-RETARD,cam))prop=true;
    const n=Math.ceil(-t);if(n!==nc){nc=n;if(n>0)$('compte').textContent=n;mostra('compte',n>0&&E.fase!='espera');x.tic(n)}
-   if(t>=0&&(E.fase=='joc'||E.fase=='pausa')&&t-ant>.195||t<ant){const V=Math.hypot(E.vx,E.vz),p=x.jo(),fl=(E.terra?0:1)|(p.cansat?2:0),r=k=>Math.round(k*100)/100,s=[r(t),r(E.x),r(E.z),r(E.h+E.salt),r(E.cara),r(E.yaw),r(V),fl];if(t>=0&&(!ul||t<ant||t-ant>3||Math.hypot(s[1]-ul[1],s[2]-ul[2])>.04||s[7]!=ul[7]||Math.abs(s[5]-ul[5])>.12||s[6]!=ul[6])){if(C?.envia(s)){ul=s;ant=t}}else if(t<ant)ant=t}
+   if(t>=0&&(E.fase=='joc'||E.fase=='pausa')&&t-ant>.195||t<ant){const V=Math.hypot(E.vx,E.vz),p=x.jo(),fl=(E.terra?0:1)|(p.cansat?2:0)|(E.cop>.5&&E.t-E.tx<.4?4:0),r=k=>Math.round(k*100)/100,s=[r(t),r(E.x),r(E.z),r(E.h+E.salt),r(E.cara),r(E.yaw),r(V),fl];if(t>=0&&(!ul||t<ant||t-ant>3||Math.hypot(s[1]-ul[1],s[2]-ul[2])>.04||s[7]!=ul[7]||Math.abs(s[5]-ul[5])>.12||s[6]!=ul[6])){if(C?.envia(s)){ul=s;ant=t}}else if(t<ant)ant=t}
    return prop}};
  return api}

@@ -95,7 +95,7 @@ export class Cursa extends DurableObject{
  // la posició compta si s'hi pot haver arribat corrent: cada segon dona dret a uns metres, i se'n poden acumular (una connexió que va a batzegades)
  val(j,x,z){const a=Date.now(),p=this.pos[j.id];if(!p||a<this.S.inici-500)return false;const M=Math.min(VMAX*90,p[3]+VMAX*Math.max(0,a-p[2])/1000),d=Math.hypot(x-p[0],z-p[1]);p[2]=a;if(d>M){p[3]=M;return false}p[0]=x;p[1]=z;p[3]=M-d;j.m+=d;const r=this.R[j.id],u=r[r.length-1];if(Math.hypot(u[0]-x,u[1]-z)>5&&r.length<4000)r.push([Math.round(x),Math.round(z)]);return true}
  // [rellotge, x, z, alçada, cos, mirada, velocitat, marques]
- mou(id,m){const S=this.S,j=S?.J[id];if(!j||S.fase!='cursa'||j.estat!='dins'||j.fi||j.plega||m.length!=8)return;const v=[num(m[0],1e5),num(m[1],600),num(m[2],600),num(m[3],5),num(m[4],1e3),num(m[5],1e3),num(m[6],20),num(m[7],3)];if(v.includes(null)||Date.now()<S.inici-500)return;
+ mou(id,m){const S=this.S,j=S?.J[id];if(!j||S.fase!='cursa'||j.estat!='dins'||j.fi||j.plega||m.length!=8)return;const v=[num(m[0],1e5),num(m[1],600),num(m[2],600),num(m[3],5),num(m[4],1e3),num(m[5],1e3),num(m[6],20),num(m[7],7)];if(v.includes(null)||Date.now()<S.inici-500)return;
   if(!this.val(j,v[1],v[2])){const p=this.pos[id];return this.a(id,{t:'enrere',x:p[0],z:p[1]})}this.tots(['p',id,...v],id);if(Date.now()-this.des>CADENCA)return this.desaR()}
  temps(){return Math.max(0,(Date.now()-this.S.inici)/1000)}
  async fita(j,m){const S=this.S,E=ESC[S.escenari],f=E.fites.find(f=>f[0]===m.c);if(S.fase!='cursa'||!f||j.fi||j.plega)return;if(j.fetes[f[0]]!==undefined)return this.a(j.id,{t:'fita',id:j.id,c:f[0],temps:j.fetes[f[0]]});
