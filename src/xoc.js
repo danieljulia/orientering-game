@@ -42,6 +42,10 @@ export function ale(S,dins,to=150){const T=dins?.46:.56,n=T*S|0,d=new Float32Arr
  return pic(d)}
 
 // peu a l'aigua: el xap i, tot seguit, bombolles i gotes que cauen, cada una amb el to que puja
+// una passa a la neu: molts cruixits petits i seguits, que s'espesseixen quan el peu hi carrega
+export function neu(S,fort){const T=fort?.20:.30,n=T*S|0,d=new Float32Array(n);let a=0,b=0,g=0;for(let i=0;i<n;i++){const t=i/n,e=Math.sin(Math.PI*Math.pow(t,fort?.45:.6));if(Math.random()<(.010+.022*e)*44100/S)g=.35+.65*Math.random();g*=Math.exp(-1/(S*.0011));const w=soroll();a+=(w-a)*.38;b+=(a-b)*.07;d[i]=(a-b)*e*(.22+1.5*g)}pic(d,.8);return d}
+// una passa al gel: un toc sec i dur, amb un ressò curt i agut de la placa
+export function gel(S,fort){const n=S*.26|0,d=new Float32Array(n),f=[620,1130,1890,2960].map(q=>q*(.93+.14*Math.random()));let a=0;for(let i=0;i<n;i++){const t=i/S,w=soroll();a+=(w-a)*.5;let y=a*Math.exp(-t*(fort?70:95))*1.1+(w-a)*.10*Math.exp(-t*22);f.forEach((q,k)=>y+=Math.sin(6.283*q*t)*Math.exp(-t*(28+16*k))*.22/(1+k*.6));d[i]=y*Math.min(1,t/.0012)}pic(d,.8);return d}
 export function xip(S,fort){const T=fort?.75:.5,n=T*S|0,d=new Float32Array(n);let a=0,b=0,c=0;for(let i=0;i<n;i++){const t=i/S,w=soroll(),k=.10+.45*Math.exp(-t*(fort?9:14));a+=(w-a)*k;b+=(a-b)*.03;c+=((a-b)-c)*.6;d[i]=c*Math.min(1,t/.006)*(Math.exp(-t*(fort?8:13))+.10*Math.exp(-t*4))}pic(d,.8);
  for(let g=0,G=fort?26:13;g<G;g++){const t0=(.02+Math.random()**1.4*T*.7)*S|0,f0=420+1500*Math.random()**1.5,q=26+50*Math.random(),v=(.05+.17*Math.random())*(1-t0/n);let p=0;for(let i=t0;i<n;i++){const t=(i-t0)/S,e=Math.exp(-t*q);if(e<.004)break;p+=PI2*f0*(1+t*7)/S;d[i]+=Math.sin(p)*e*v*Math.min(1,t/.002)}}
  for(let i=0;i<n;i++)d[i]*=Math.min(1,(n-i)/(S*.05));return pic(d)}

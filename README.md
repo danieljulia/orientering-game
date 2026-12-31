@@ -39,6 +39,7 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/musica.js`: la música de l'inici, sintetitzada amb codi. El volum i els pips del compte enrere són a `so`, a `config.js`.
 - `src/portada-ca.jpg` (i `-es`, `-en`, `-sv`) i `src/icona.png`: imatges per als enllaços compartits i per a la pantalla d'inici del mòbil.
 - `src/repeticio.js`: la repetició al mapa, amb tots els corredors alhora, a la pantalla de resultats.
+- `src/estacions.js`: primavera, estiu, tardor i hivern. Es tria al menú (o surt a l'atzar); a la cursa del dia i a les curses amb altres surt de la data o de l'hora de sortida, igual per a tothom. A l'hivern els llacs són gelats i s'hi passa per sobre, i neva en lloc de ploure (`neu` de `config.js`). Per provar-les: `?estacio=hivern`, i `&temps=neu` perquè nevi.
 - `src/temps.js`: la pluja (la mateixa del Caçador de bolets). Plou en una de cada deu partides; es canvia a `pluja` de `config.js`, i `?temps=pluja` a l'adreça la força per provar-la.
 - `src/xoc.js`: el cop i la queixa quan es topa amb un arbre, una roca o un altre corredor (cada queixa es fa nova, amb la veu del personatge), i la respiració quan es cansa, fets amb codi.
 - `src/persona.js`: mostra les persones de `persones/*.glb` amb la llum del joc i barreja quiet, caminar, trotar i córrer segons la velocitat. Els moviments són gravacions reals (`eines/moviments.mjs`, `npm run moviments`); a sobre hi afegeix la inclinació, la mirada, el cansament i una gambada més llarga en córrer de pressa.

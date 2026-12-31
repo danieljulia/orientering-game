@@ -399,3 +399,12 @@ Encara no s’ha classificat ningú. Pots ser el primer. | Todavía no se ha cla
 Aquest dia no es va classificar ningú. | Ese día no se clasificó nadie. | Nobody was ranked that day. | Ingen kom med i listan den dagen.
 Fita {0} | Baliza {0} | Control {0} | Kontroll {0}
 Fita {0}, ja marcada | Baliza {0}, ya marcada | Control {0}, already marked | Kontroll {0}, redan stämplad
+Estació | Estación | Season | Årstid
+A l’atzar | Al azar | Random | Slumpad
+Primavera | Primavera | Spring | Vår
+Estiu | Verano | Summer | Sommar
+Tardor | Otoño | Autumn | Höst
+Hivern | Invierno | Winter | Vinter
+Ara ha sortit: {0}. | Ahora ha salido: {0}. | This time: {0}. | Den här gången: {0}.
+Es posa a nevar | Empieza a nevar | It’s starting to snow | Det börjar snöa
+llac gelat: s’hi pot passar per sobre | lago helado: se puede cruzar por encima | frozen lake: you can run across it | frusen sjö: man kan springa över den

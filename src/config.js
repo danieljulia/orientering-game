@@ -52,6 +52,14 @@ window.CONFIG = {
     maxim: 240,         // i com a màxim
   },
 
+  // A l'hivern, en lloc de ploure, neva. En una cursa amb altres, neva a tothom alhora
+  neu: {
+    probabilitat: 0.5,  // en quantes partides d'hivern neva: 0 mai, 0.5 la meitat, 1 sempre
+    minim: 90,          // segons que dura, com a mínim
+    maxim: 240,         // i com a màxim
+    boira: 1,           // boira de l'hivern, més espessa quan neva: 0 sense, 1 una mica, 2 molta
+  },
+
   // Sortir del mapa: el bosc continua, però surt un avís amb una fletxa per tornar-hi
   limits: {
     marge: 10,          // metres que te'n pots apartar abans que surti l'avís

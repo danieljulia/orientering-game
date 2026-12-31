@@ -22,6 +22,8 @@ export const SOL={cep:1,reig:1,phalloides:1,apagallums:1,pixaca:1,mataparent:1};
 const NV={p:.70,tox:.22};
 const llocW=k=>{const w=DE[k][0],c=BI[3];return(w[0]*BI[0]+w[1]*BI[1]+w[2]*BI[2])*(1-c)+w[3]*c};
 function tria(i,j,x,z){bio(x,z);let u=h2(i,j,47),t=u<NV.tox;u=t?u/NV.tox:(u-NV.tox)/(1-NV.tox);if(t&&Object.keys(TOX).reduce((a,k)=>a+llocW(k),0)<1.2)t=false;const L=SP.filter(k=>!!TOX[k]==t);let W=L.reduce((a,k)=>a+llocW(k),0)*u;for(const k of L){W-=llocW(k);if(W<0)return k}return L[0]}
+// a l'hivern la neu arrodoneix el terra, els llacs són gelats (s'hi camina per sobre) i camp() torna la neu en lloc de la molsa
+let HIV=false;export function setHivern(v){HIV=v}
 let evita=[];// punts on no hi pot anar cap bloc: les fites i la sortida
 export function setLlavor(s,ll=[],ev=[]){S=s;evita=ev;llacs=ll.map(fesLlac);erols=new Map();arb=new Map();trets=new Map()}
 // centre i radi de l'erol d'una cel·la (sense els bolets)
@@ -37,18 +39,19 @@ function fesLlac([cx,cz,niv]){const n=LN,H=new Float32Array(n*n),dins=new Uint8A
 export const llacA=(x,z)=>llacs.find(l=>Math.abs(x-l.x)<l.r&&Math.abs(z-l.z)<l.r);
 export function vora(x,z,l=llacA(x,z)){if(!l)return 99;const u=(x-l.x+LM)/LP,v=(z-l.z+LM)/LP,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*LN+i,d=l.d;return(d[k]*(1-a)+d[k+1]*a)*(1-b)+(d[k+LN]*(1-a)+d[k+LN+1]*a)*b}
 // quanta aigua hi ha en un punt, en metres
-export function fondaria(x,z){const l=llacA(x,z);return l&&vora(x,z,l)<0?Math.max(0,l.niv-alt(x,z)):0}
+export function fondaria(x,z){if(HIV)return 0;const l=llacA(x,z);return l&&vora(x,z,l)<0?Math.max(0,l.niv-alt(x,z)):0}
 const O=[0,0,0,0];
 // alçada, molsa, nabiueres, herba
 export function camp(x,z,fi=true){const c=cami(x,z),va=vora(x,z),pla=va<3?.15+.85*sm(.1,2.6,va):1;let m=0;const reg=noise(x/27,z/27,5),i0=Math.floor(x/1.9),j0=Math.floor(z/1.9);
  for(let j=j0-1;j<=j0+1;j++)for(let i=i0-1;i<=i0+1;i++){const p=h2(i,j,10);if(p>.22+.62*reg)continue;const R=.50+1.05*h2(i,j,11)**1.6,dx=x-(i+h2(i,j,12))*1.9,dz=z-(j+h2(i,j,13))*1.9,q=(dx*dx+dz*dz)/(R*R);if(q<1){const b=(.16+.36*h2(i,j,14))*R*(1-q)*(1-q*.55);m=b>m?b+m*.25:m+b*.25}}
- const[,bp,br,bc,bh]=bio(x,z);m*=(1-.75*bc)*(1-.6*br);const mo=m*(1-.9*c);let h=macro(x,z)+mo*pla;if(fi){const i1=Math.floor(x/.55),j1=Math.floor(z/.55);let q0=0;for(let j=j1-1;j<=j1+1;j++)for(let i=i1-1;i<=i1+1;i++){const R=.24+.30*h2(i,j,15),dx=x-(i+h2(i,j,16))*.55,dz=z-(j+h2(i,j,17))*.55,q=(dx*dx+dz*dz)/(R*R);if(q<1){const b=(.05+.11*h2(i,j,18))*(1-q)*(1-q);q0=b>q0?b:q0}}h+=q0*(1-.85*c)*pla}
+ const[,bp,br,bc,bh]=bio(x,z);m*=(1-.75*bc)*(1-.6*br);const mo=m*(1-.9*c);let h=macro(x,z)+mo*pla;if(fi){const i1=Math.floor(x/.55),j1=Math.floor(z/.55);let q0=0;for(let j=j1-1;j<=j1+1;j++)for(let i=i1-1;i<=i1+1;i++){const R=.24+.30*h2(i,j,15),dx=x-(i+h2(i,j,16))*.55,dz=z-(j+h2(i,j,17))*.55,q=(dx*dx+dz*dz)/(R*R);if(q<1){const b=(.05+.11*h2(i,j,18))*(1-q)*(1-q);q0=b>q0?b:q0}}h+=q0*(HIV?.35:1)*(1-.85*c)*pla}
  h-=.10*c;const n1=noise(x/8.5,z/8.5,6),n2=noise(x/2.1,z/2.1,7);
  const mol=sm(.24,.50,n1*.75+n2*.30+m*.9)*(1-c)*(1-.80*br)*(1-.8*bc)*(1-.30*bp);let b=sm(.47,.64,noise(x/15,z/15,20)*.62+noise(x/4.3,z/4.3,21)*.42)*(1-c)*(1-sm(.10,.30,m)*.85)*(1-.92*br)*(1-bc);let g=sm(.60,.74,noise(x/12,z/12,22)*.7+noise(x/2.6,z/2.6,23)*.33)*(1-c*.7);g=Math.max(g*(1-.8*br),bc*(.70+.30*n2)*(1-c*.8))+bh*.6*(1-c);
  const e=erolC(Math.floor(x/CC),Math.floor(z/CC));if(e){const k=sm(e.R*1.25+.5,e.R*1.25+2.0,Math.hypot(x-e.x,z-e.z)),u=x/CC-Math.floor(x/CC),v=z/CC-Math.floor(z/CC),vo=Math.min(u,1-u,v,1-v)*CC,q=Math.max(k,sm(1.6,.1,vo)),t=.15+.5*bc;b*=q;g*=t+(1-t)*q}
  if(va<0)h-=.07*sm(0,.5,-va)+.95*sm(.3,5.5,-va);O[0]=h;O[1]=mol;O[2]=b;const fu=br*(1-bc);O[3]=fu>.03&&g<.45?-fu*(1-g):g;
  // a la vora: fang (molsa negativa), sense nabius, i clapes de joncs que surten de l'aigua
  if(va<3){const s=sm(-.1,1.5,va);O[1]=mol*s-(1-s);O[2]*=sm(.2,1.8,va);const j=1.07*sm(.50,.62,noise(x/6,z/6,90))*sm(-1.4,-.6,va)*sm(2.4,.8,va);O[3]=Math.max(O[3]*sm(-.2,.9,va)-.2*(1-s),j>.2?j:-1)}
+ if(HIV){O[1]=1-c;O[2]*=.6;if(va<0)O[0]=Math.max(O[0],llacA(x,z).niv-.04)}
  return O}
 export const alt=(x,z)=>camp(x,z)[0];
 // --- referències del terreny: roques grosses, barraques de pedra seca i murs, també fets només de la llavor

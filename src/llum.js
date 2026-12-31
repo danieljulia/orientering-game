@@ -1,4 +1,4 @@
-// Llum compartida (uTe: núvols, pluja, terra molla): cel de bosc, sol filtrat amb mapa d'ombres propi, i perspectiva aèria
+// Llum compartida (uTe: núvols, pluja, terra molla, neu que cau; uEs: tardor, primavera, hivern, boira): cel de bosc, sol filtrat amb mapa d'ombres propi, i perspectiva aèria
 import*as THREE from'three';
 const v=(x)=>({value:x});
 // TACT: mòbil o tauleta (bosc més lleuger). LIN: la targeta sap interpolar textures de 32 bits; si no, ho fa el shader
@@ -6,18 +6,20 @@ const PAR=new URLSearchParams(globalThis.location?.search||'');
 export const TACT=matchMedia('(pointer:coarse)').matches;
 export const LIN=(()=>{if(PAR.has('nolin'))return false;try{const g=document.createElement('canvas').getContext('webgl2'),o=!!g.getExtension('OES_texture_float_linear');g.getExtension('WEBGL_lose_context')?.loseContext();return o}catch(e){return true}})();
 const OM=TACT?1024:2048;
-export const U={uT:v(0),uCam:v(new THREE.Vector3()),uSun:v(new THREE.Vector3(.50,.72,.36).normalize()),uSunC:v(new THREE.Color(5.3,4.75,3.8)),uSM:v(new THREE.Matrix4()),uSh:v(null),uN:v(null),uMA:v(null),uMB:v(null),uMol:v(null),uPin:v(null),uEsc:v(null),uFul:v(null),uTr:v(new THREE.Vector4()),uTe:v(new THREE.Vector4())};
-export const GL=`uniform float uT;uniform vec3 uCam,uSun,uSunC;uniform mat4 uSM;uniform sampler2D uN,uMA,uMB,uMol,uPin,uEsc,uFul;uniform vec4 uTr,uTe;
+export const U={uT:v(0),uCam:v(new THREE.Vector3()),uSun:v(new THREE.Vector3(.50,.72,.36).normalize()),uSunC:v(new THREE.Color(5.3,4.75,3.8)),uSM:v(new THREE.Matrix4()),uSh:v(null),uN:v(null),uMA:v(null),uMB:v(null),uMol:v(null),uPin:v(null),uEsc:v(null),uFul:v(null),uTr:v(new THREE.Vector4()),uTe:v(new THREE.Vector4()),uEs:v(new THREE.Vector4())};
+export const GL=`uniform float uT;uniform vec3 uCam,uSun,uSunC;uniform mat4 uSM;uniform sampler2D uN,uMA,uMB,uMol,uPin,uEsc,uFul;uniform vec4 uTr,uTe,uEs;const vec3 NEU=vec3(.74,.785,.85);
 ${LIN?`vec4 mapA(vec2 p){return textureLod(uMA,(p*8.+.5)/512.,0.);}vec4 mapB(vec2 p){return textureLod(uMB,(p+.5)/256.,0.);}`:`vec4 bil(highp sampler2D t,vec2 q,int n){vec2 i=floor(q),f=q-i;ivec2 a=ivec2(i)&(n-1),b=(a+1)&(n-1);return mix(mix(texelFetch(t,a,0),texelFetch(t,ivec2(b.x,a.y),0),f.x),mix(texelFetch(t,ivec2(a.x,b.y),0),texelFetch(t,b,0),f.x),f.y);}vec4 mapA(vec2 p){return bil(uMA,p*8.,512);}vec4 mapB(vec2 p){return bil(uMB,p,256);}`}
 vec4 mapa(vec2 p){vec2 q=abs(p-uCam.xz);float k=smoothstep(29.,25.,max(q.x,q.y));return k<=0.?mapB(p):k>=1.?mapA(p):mix(mapB(p),mapA(p),k);}
 vec2 vent(vec2 p){float a=textureLod(uN,p*.006+uT*.011,0.).r,b=textureLod(uN,p*.045+uT*.05,0.).g;return vec2(a-.35,b-.5)*(.35+a);}`;
 export const FS=GL+`uniform highp sampler2DShadow uSh;
-const vec3 BOSC=vec3(.150,.185,.130);
+const vec3 BOSC=vec3(.150,.185,.130),BOIRA=vec3(.50,.545,.59);
 float ombra(vec3 P,vec3 N){vec3 q=P+N*.05+uSun*.03;vec4 s=uSM*vec4(q,1.);vec3 c=s.xyz*.5+.5;vec2 e=abs(s.xy);float m=max(e.x,e.y);
  vec2 w=(P.xz-uSun.xz/uSun.y*P.y);float far=smoothstep(.56,.70,textureLod(uN,w*.021,0.).r*.55+textureLod(uN,w*.083+.3,0.).g*.45);if(m>=1.)return far;
  float r=1./${OM}.,a=0.;a+=texture(uSh,vec3(c.xy+vec2(-.9,-.35)*r,c.z));a+=texture(uSh,vec3(c.xy+vec2(.35,-.9)*r,c.z));a+=texture(uSh,vec3(c.xy+vec2(.9,.35)*r,c.z));a+=texture(uSh,vec3(c.xy+vec2(-.35,.9)*r,c.z));a+=texture(uSh,vec3(c.xy,c.z));return mix(a*.2,far,smoothstep(.85,1.,m));}
-vec3 cel(vec3 N){float y=N.y*.5+.5;vec3 c=mix(vec3(.125,.135,.070),vec3(.68,.74,.74),y*y*(.35+.65*y))*1.55;return mix(c,mix(vec3(.105,.115,.085),vec3(.74,.80,.84),y*y*(.35+.65*y))*(1.42-.22*uTe.y),uTe.x);}
-vec3 aeri(vec3 c,float d){float k=1.-exp(-d*d*.00011*(1.+.7*uTe.y));return mix(c,mix(BOSC*1.05,vec3(.205,.235,.225),uTe.x*.8),k*.88);}
+vec3 cel(vec3 N){float y=N.y*.5+.5;vec3 c=mix(mix(vec3(.125,.135,.070),vec3(.34,.38,.44),uEs.z),vec3(.68,.74,.74),y*y*(.35+.65*y))*1.55;return mix(c,mix(vec3(.105,.115,.085),vec3(.74,.80,.84),y*y*(.35+.65*y))*(1.42-.22*uTe.y),uTe.x);}
+vec3 aeri(vec3 c,float d){float k=1.-exp(-d*d*.00011*(1.+.7*uTe.y));c=mix(c,mix(mix(BOSC*1.05,BOIRA*.8,uEs.z),vec3(.205,.235,.225),uTe.x*.8*(1.-uEs.z)),k*.88);return uEs.w>0.?mix(c,BOIRA,1.-exp(-pow(d*uEs.w,1.35))):c;}
+// neu posada: q és quanta n'hi cap segons com mira la cara (N.y) i una mica de soroll
+float posada(float ny,float s){return uEs.z*smoothstep(.28,.62,ny+(s-.5)*.75);}
 // a: color, tr: translucidesa, sp: brillantor, ao: oclusió
 vec3 llum(vec3 a,vec3 N,vec3 P,float ao,float tr,float sp,float ro){vec3 V=uCam-P;float d=length(V);V/=d;if(uTe.z>0.){float m=uTe.z*smoothstep(-.5,.5,N.y);a*=1.-.34*m;sp=max(sp,.34*m);ro=mix(ro,max(ro,18.),m);}float sh=ombra(P,normalize(N+vec3(0.,.3,0.)));float nl=dot(N,uSun);vec3 c=a*(cel(N)*ao+uSunC*sh*(max(nl,0.)*.32+tr*(max(-nl,0.)*.22+pow(max(dot(-V,uSun),0.),5.)*.45)));
  if(sp>0.){float f=pow(1.-max(dot(N,V),0.),5.);vec3 H=normalize(V+uSun);vec3 R=reflect(-V,N);c+=sp*(cel(R)*ao*(.03+.32*f)*smoothstep(-.3,.6,R.y)+uSunC*sh*pow(max(dot(N,H),0.),ro)*(ro*.012)*step(0.,nl));}return aeri(c,d);}

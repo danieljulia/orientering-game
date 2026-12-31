@@ -14,6 +14,8 @@ vec3 reflex(vec3 v){float y=max(v.y,0.),s=max(dot(v,uSun),0.);vec3 c=mix(vec3(.0
 // cercles que fan les gotes de pluja: a cada quadre del llac n'hi va caient una, cada cop en un lloc diferent
 vec2 cercles(vec2 p){vec2 g=vec2(0.);for(int i=0;i<3;i++){float fi=float(i);vec2 u=p*(1.7+fi*.45)+fi*7.3,c=floor(u);float h=fract(sin(dot(c,vec2(127.1,311.7))+fi)*43758.5),t=uT*1.25+h*9.,k=floor(t),f=t-k;vec2 o=.3+.4*fract(sin(vec2(dot(c,vec2(12.9,78.2)),dot(c,vec2(39.3,11.1)))+k*3.7)*43758.5);vec2 r=u-c-o;float l=length(r)+1e-3,x=(l-f*.30)*34.;g+=r/l*sin(x)*exp(-x*x*.10)*(1.-f)*step(h,uTe.y);}return g;}
 void main(){vec2 q=abs(vP.xz-uCam.xz);if(max(q.x,q.y)>118.)discard;float h=vP.y-mapa(vP.xz).x;if(h<=0.)discard;vec3 V=uCam-vP;float d=length(V);V/=d;
+ // hivern: gel amb esquerdes clares i clapes de neu
+ if(uEs.z>0.){vec4 a=textureLod(uN,vP.xz*.045,0.),b=texture2D(uN,vP.xz*.21),e=texture2D(uN,vP.xz*.09+.1*b.rg);float s=smoothstep(.47,.60,a.r*.65+b.g*.35),es=smoothstep(.022,.004,abs(e.b-.5))*.55+smoothstep(.012,.002,abs(texture2D(uN,vP.xz*.31+.3).a-.5))*.3;vec3 g=mix(vec3(.10,.17,.21),vec3(.24,.33,.38),b.a)+es*vec3(.42,.47,.50);gl_FragColor=vec4(llum(mix(g,NEU,s),normalize(vec3((b.r-.5)*.05,1.,(b.b-.5)*.05)),vP,1.,0.,.9*(1.-s),90.),1.);return;}
  float e=.05+d*.006,a0=al(vP.xz),f=1./(1.+d*.055);vec2 g=vec2(al(vP.xz+vec2(e,0.))-a0,al(vP.xz+vec2(0.,e))-a0)/e*f*1.3;
  // ones que fa qui hi camina
  vec2 r=vP.xz-uX.xy;float l=length(r)+.01;g+=r/l*sin(l*13.-uT*11.)*exp(-l*.9)*uX.z*.20*smoothstep(0.,.25,l);

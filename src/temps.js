@@ -1,5 +1,5 @@
-// El temps: estones de sol, cel que es tapa i, de vegades, pluja. La terra queda molla i s'eixuga a poc a poc
-import*as THREE from'three';import{U,TACT,mat}from'./llum.js';import{clamp,lerp}from'./mon.js';
+// El temps: estones de sol, cel que es tapa i, de vegades, pluja o, a l'hivern, neu. La terra queda molla i s'eixuga a poc a poc
+import*as THREE from'three';import{U,TACT,mat}from'./llum.js';import{clamp,lerp}from'./mon.js';import{estacio}from'./estacions.js';
 const R=(a,b)=>a+(b-a)*Math.random();
 export const PROPER={sol:()=>['tapat',R(18,28)],tapat:()=>Math.random()<.7?['pluja',R(60,130)]:['sol',R(100,220)],pluja:()=>Math.random()<.35?['tapat',R(20,45)]:['sol',R(130,280)]};
 const VENT='const vec3 CAU=vec3(1.1,-8.6,.6);';
@@ -11,14 +11,18 @@ export function fesTemps(sc){const SOL=U.uSunC.value.clone(),w=U.uTe.value;let f
   p+=s*position.x*am-e*position.y*(.28+.16*fract(aS.w*41.7));gl_Position=al>0.?projectionMatrix*viewMatrix*vec4(p,1.):vec4(2.,2.,2.,1.);}`,fs:`varying vec2 q;varying float al;void main(){float a=(1.-q.x*q.x)*smoothstep(0.,.25,q.y)*smoothstep(1.,.5,q.y);gl_FragColor=vec4(vec3(.74,.80,.84),a*al*.44);}`}));
  // esquitxos on toquen a terra
  const esq=quads(TACT?160:480,mat({vs:`attribute vec4 aS;varying vec2 q;varying float k,al;float h(float n){return fract(sin(n)*43758.5453);}void main(){float t=uT*(2.6+aS.z)+aS.y*7.,i=floor(t);k=fract(t);vec2 b=uCam.xz-5.5,p=mod(vec2(h(i*1.31+aS.w*311.),h(i*2.17+aS.x*157.))*11.-b,vec2(11.))+b;q=position.xy;vec3 P=vec3(p.x,mapa(p).x+.012,p.y);vec3 d=uCam-P;float l=length(d);al=aS.w<uTe.y?smoothstep(5.5,3.5,l)*(1.-k):0.;vec3 s=normalize(cross(vec3(0.,1.,0.),d));float z=.022+.016*aS.x;P+=s*q.x*z*(.4+.8*k)+vec3(0.,q.y*z*1.3,0.);gl_Position=al>0.?projectionMatrix*viewMatrix*vec4(P,1.):vec4(2.,2.,2.,1.);}`,fs:`varying vec2 q;varying float k,al;void main(){float g=0.;for(int i=0;i<5;i++){float f=float(i)-2.,h=.55+.45*fract(f*.37+.2);vec2 c=vec2(f*.36*(.25+.75*k),4.*h*k*(1.-k)*.85+.06);g+=smoothstep(.13,.03,length((q-c)*vec2(1.,1.1)));}g+=.45*smoothstep(.10,.0,abs(q.y-.05))*smoothstep(k+.05,k-.25,abs(q.x));gl_FragColor=vec4(vec3(.74,.80,.82),min(g,1.)*al*.55);}`}));
- const T={estat:'sol',seg:0,nu:0,pl:0,mu:0,
-  comenca(){this.estat=fixat||'sol';this.seg=R(70,170);const n=this.estat!='sol',p=this.estat=='pluja';this.nu=n?1:0;this.pl=this.mu=p?1:0;this.posa()},
-  // per triar-lo: ?temps=sol, ?temps=tapat o ?temps=pluja
-  fixa(e){fixat=e in PROPER?e:null;this.comenca()},
-  posa(){w.set(this.nu,this.pl,this.mu,0);U.uSunC.value.copy(SOL).multiplyScalar(lerp(1,.035,this.nu));gotes.visible=esq.visible=this.pl>.004},
+ // flocs: baixen a poc a poc i de tort. fulles: a la tardor, alguna que cau a les rouredes
+ const CAURE=(L,v,osc)=>`attribute vec4 aS;varying vec2 q;varying float al,k;void main(){const vec3 L=${L};float f=fract(aS.w*97.3),t=uT;vec3 v=${v}*(.75+.5*f),b=uCam-L*vec3(.5,.42,.5);vec3 u=aS.xyz*L+v*t+${osc};vec3 p=mod(u-b,L)+b;q=position.xy*vec2(1.,2.)-vec2(0.,1.);k=f;float d=length(p-uCam);vec3 e=(uCam-p)/max(d,.01),s=normalize(cross(vec3(0.,1.,0.),e)),w=cross(e,s);`;
+ const flocs=quads(TACT?2200:8000,mat({vs:CAURE('vec3(24.,12.,24.)','vec3(.55,-1.25,.30)','vec3(sin(t*(.7+f)+aS.x*40.),0.,cos(t*(.6+f)+aS.z*40.))*.35')+`al=smoothstep(12.,8.,d)*smoothstep(.4,1.2,d);if(aS.w>uTe.w||p.y<mapa(p.xz).x+.02)al=0.;float z=max(.011+.012*f,d*.0021);p+=(s*q.x+w*q.y)*z;gl_Position=al>0.?projectionMatrix*viewMatrix*vec4(p,1.):vec4(2.,2.,2.,1.);}`,fs:`varying vec2 q;varying float al,k;void main(){gl_FragColor=vec4(vec3(1.25,1.28,1.32),smoothstep(1.,.35,length(q))*al);}`}));
+ const fulles=quads(TACT?90:240,mat({vs:CAURE('vec3(26.,13.,26.)','vec3(.35,-.75,.15)','vec3(sin(t*1.3+f*40.),0.,cos(t*1.1+f*70.))*.7')+`vec4 m=mapa(p.xz);al=smoothstep(13.,10.,d)*step(.10,-m.w);if(p.y<m.x+.03)al=0.;float g=t*(1.5+2.*f)+f*50.;vec3 x=normalize(vec3(cos(g),sin(g*1.7)*.6,sin(g))),y=normalize(cross(x,vec3(sin(g*.7),.4,cos(g*.9))));p+=(x*q.x+y*q.y*.6)*.034;gl_Position=al>0.?projectionMatrix*viewMatrix*vec4(p,1.):vec4(2.,2.,2.,1.);}`,fs:`varying vec2 q;varying float al,k;void main(){float a=smoothstep(1.,.85,length(q*vec2(1.,1.+.35*cos(q.x*13.))));vec3 c=mix(vec3(.80,.52,.09),vec3(.62,.24,.05),k)*1.15;gl_FragColor=vec4(c,a*al);}`}));
+ const T={estat:'sol',neva:false,boira:0,get plou(){return this.neva?0:this.pl},seg:0,nu:0,pl:0,mu:0,
+  comenca(){this.estat=fixat||'sol';this.seg=R(70,170);const n=this.estat!='sol',p=this.estat=='pluja'||this.estat=='neu';this.nu=n?1:0;this.pl=this.mu=p?1:0;this.posa()},
+  // per triar-lo: ?temps=sol, ?temps=tapat o ?temps=pluja (a l'hivern, neu)
+  fixa(e){fixat=e=='neu'||e in PROPER?e:null;this.comenca()},
+  posa(){const n=this.neva,p=this.pl;w.set(this.nu,n?0:p,n?0:this.mu,n?p:0);U.uEs.value.w=n?this.boira*(.0052+.0085*p):0;U.uSunC.value.copy(SOL).multiplyScalar(lerp(n?.80:1,.035,this.nu));gotes.visible=esq.visible=!n&&p>.004;flocs.visible=n&&p>.004;fulles.visible=estacio.id=='tardor'},
   // falta: 1 si encara no té la salamandra o el gripau, que només surten amb pluja; 2 si ja no li falta res més
   // el temps d'una partida: quasi sempre fa sol; de tant en tant (P.probabilitat) hi ha una estona de pluja. s: llavor, la mateixa per a tots els d'una cursa
-  tria(s,durada,P){const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};r();const x=r(),a=(.06+.5*r())*durada,b=a+lerp(P.minim,P.maxim,r());this.pla=fixat=='pluja'?[-99,1e9]:!fixat&&x<P.probabilitat?[a,b]:null;this.ara=null;this.avisat=false;this.nu=this.pl=this.mu=0;this.posa()},
+  tria(s,durada,{pluja,neu,boira,mai}){this.neva=estacio.id=='hivern';this.boira=boira;const P=this.neva?neu:pluja,cau=fixat=='pluja'||fixat=='neu',pr=mai?0:P.probabilitat;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};r();const x=r(),a=(.06+.5*r())*durada,b=a+lerp(P.minim,P.maxim,r());this.pla=cau?[-99,1e9]:!fixat&&x<pr?[a,b]:null;this.ara=null;this.avisat=false;this.nu=this.pl=this.mu=0;this.posa()},
   // t: rellotge de la partida. Es tapa una mica abans de ploure. Torna cert quan comença a ploure
   segueix(dt,t){const p=this.pla,e=p&&t>p[0]-22&&t<p[1]?t<p[0]?'tapat':'pluja':'sol';this.estat=e;this.seg=1e9;
    // si s'entra a mitja cursa, es troba el temps tal com està
