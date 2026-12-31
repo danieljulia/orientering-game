@@ -27,3 +27,8 @@ export function ale(S,dins,to=150){const T=dins?.46:.56,n=T*S|0,d=new Float32Arr
  for(let i=0;i<n;i++){const u=i/n,w=soroll();if(i%900==0)ob=soroll()*.12;on+=(ob-on)*.002;l+=(w-l)*.75;const env=(dins?Math.sin(Math.PI*u**.85)**1.3*(.55+.6*u):Math.min(1,u/.10)*(1-u)**1.35)*(1+on);f+=to*.8*(1-.25*u)/S;f%=1;let x=l+(dins?0:.35*(Math.exp(-f*7)-.14)*Math.exp(-u*5)),y=0;
   for(let j=0;j<4;j++){const G=F[j]*de*(dins?1+.12*u:1-.10*u),C=-Math.exp(-PI2*AMP[j]/S),b=2*Math.exp(-PI2*AMP[j]/2/S)*Math.cos(PI2*G/S),q=(1-b-C)*x+b*y1[j]+C*y2[j];y2[j]=y1[j];y1[j]=q;y+=q*[1,.95,.6,.35][j]*(j%2?-1:1)}d[i]=y*env}
  return pic(d)}
+
+// peu a l'aigua: el xap i, tot seguit, bombolles i gotes que cauen, cada una amb el to que puja
+export function xip(S,fort){const T=fort?.75:.5,n=T*S|0,d=new Float32Array(n);let a=0,b=0,c=0;for(let i=0;i<n;i++){const t=i/S,w=soroll(),k=.10+.45*Math.exp(-t*(fort?9:14));a+=(w-a)*k;b+=(a-b)*.03;c+=((a-b)-c)*.6;d[i]=c*Math.min(1,t/.006)*(Math.exp(-t*(fort?8:13))+.10*Math.exp(-t*4))}pic(d,.8);
+ for(let g=0,G=fort?26:13;g<G;g++){const t0=(.02+Math.random()**1.4*T*.7)*S|0,f0=420+1500*Math.random()**1.5,q=26+50*Math.random(),v=(.05+.17*Math.random())*(1-t0/n);let p=0;for(let i=t0;i<n;i++){const t=(i-t0)/S,e=Math.exp(-t*q);if(e<.004)break;p+=PI2*f0*(1+t*7)/S;d[i]+=Math.sin(p)*e*v*Math.min(1,t/.002)}}
+ for(let i=0;i<n;i++)d[i]*=Math.min(1,(n-i)/(S*.05));return pic(d)}

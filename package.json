@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node build.mjs",
     "escenaris": "node eines/tria.mjs",
-    "moviments": "node eines/moviments.mjs"
+    "moviments": "node eines/moviments.mjs",
+    "llacs": "node eines/llacs.mjs"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

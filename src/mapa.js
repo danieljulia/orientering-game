@@ -1,6 +1,6 @@
 // Mapa d'orientació: es dibuixa sencer un sol cop per escenari. Nord a dalt (-z). No diu mai on ets
-import{macro,camiF,bio,roques,barraques,murs}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
-export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf'};
+import{macro,camiF,bio,roques,barraques,murs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
+export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf',aigua:'#6fc3ea'};
 const cam=(x,P,pt)=>{x.moveTo(...pt(P[0]));for(let i=1;i<P.length-1;i++){const a=pt(P[i]),b=pt(P[i+1]);x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.lineTo(...pt(P[P.length-1]))};
 export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),pt=p=>[(p[0]+M)*e,(p[1]+M)*e];
  // vegetació
@@ -11,6 +11,8 @@ export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d')
  // corbes de nivell, amb la mestra cada cinc i una marca cap avall a les tancades que són clots
  const g=graella(macro,3);let a=1e9,b=-1e9;for(const h of g.d){if(h<a)a=h;if(h>b)b=h}x.strokeStyle=COL.corba;for(let h=Math.ceil(a/EQ);h*EQ<b;h++){const L=isolinies(g,h*EQ+.001);x.lineWidth=(h%5?.62:1.15)*e;x.beginPath();for(const P of L)if(!P.tancada||P.length>7)cam(x,P,pt);x.stroke()}
  x.lineWidth=.62*e;for(const c of cims(-1)){let r=1;const h0=Math.ceil(macro(c.x,c.z)/EQ)*EQ;for(const s of[-1,1]){for(r=1;r<40&&macro(c.x+s*r,c.z)<h0;r+=.5);if(r<40){const p=pt([c.x+s*r,c.z]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]-s*3.4*e,p[1]);x.stroke()}}}
+ // llacs: tapen les corbes de dins
+ for(const l of LLACS()){x.fillStyle=COL.aigua;x.strokeStyle=COL.negre;x.lineWidth=.6*e;x.beginPath();const m=l.r-1,g={n:m*2+1,pas:1,m,d:new Float32Array((m*2+1)**2)};for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++)g.d[(j+m)*g.n+i+m]=vora(l.x+i,l.z+j,l);for(const P of isolinies(g,.001))cam(x,P.map(p=>[p[0]+l.x,p[1]+l.z]),pt);x.fill('evenodd');x.stroke()}
  // corriols
  x.strokeStyle=COL.negre;x.lineWidth=1.0*e;x.lineCap='butt';x.setLineDash([5.2*e,1.5*e]);x.beginPath();for(const P of isolinies(graella(camiF,3),0))cam(x,P,pt);x.stroke();x.setLineDash([]);x.lineCap='round';
  // murs

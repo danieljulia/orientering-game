@@ -1,0 +1,33 @@
+// Aigua dels llacs: una superfície amb ones petites que deixa veure el fons a la vora, i els esquitxos de qui hi entra.
+// El reflex no és exacte (caldria dibuixar el bosc dues vegades): és el cel de debò i la panoràmica d'arbres que ja fa servir l'horitzó
+import*as THREE from'three';import{mat,afegeix}from'./llum.js';import{LLACS,vora}from'./mon.js';
+const BARREJA={transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor}; // l'alfa de la imatge es respecta: hi va marcada la persona
+const NG=96;
+export function fesAigua(sc,cel){const uX={value:new THREE.Vector4()};
+ const m=mat({uni:{uX,uCel:cel.nuvols,uFons:cel.fons},vs:'attribute vec3 aO;varying vec3 vP,vO;void main(){vP=position;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fs:`varying vec3 vP,vO;uniform sampler2D uCel,uFons;uniform vec4 uX;
+float al(vec2 p){return textureLod(uN,p*.11+vec2(uT*.010,uT*.006),0.).b*.030+textureLod(uN,p*.37+vec2(-uT*.022,uT*.017),0.).a*.0075+textureLod(uN,p*.9+vec2(uT*.03,-uT*.045),0.).g*.0016;}
+vec3 reflex(vec3 v){float y=max(v.y,0.),s=max(dot(v,uSun),0.);vec3 c=mix(vec3(.085,.235,.62),vec3(.30,.56,.98),exp(-y*2.6));c=mix(c,vec3(.78,.92,1.06),exp(-y*8.5)*.85);float r=acos(clamp(v.y,0.,1.))/1.5708;vec4 n=textureLod(uCel,.5+.5*normalize(v.xz+1e-5)*r,0.);c=c*n.a+n.rgb;
+ // els arbres de la riba: es busca on toca el raig un cercle d'arbres al voltant del llac, i allà s'hi posa la panoràmica. Així surten drets
+ float hz=length(v.xz)+1e-4;vec2 o=vP.xz-vO.xy,di=v.xz/hz;float b0=dot(o,di),s0=-b0+sqrt(max(b0*b0-dot(o,o)+vO.z*vO.z,1.)),el=s0*v.y/hz/27.;vec2 w=o+di*s0;float a=abs(atan(w.y,w.x))*vO.z/50.,k=floor(a/.785398),e=a-(k+.5)*.785398;vec2 p=vec2(tan(e)/.414214*.5+.5,(el*.42+.13)/.42);p.x=clamp(p.x,.0007,.9993);
+ vec3 b=vec3(.045,.062,.030)*(1.+textureLod(uN,vec2(a*3.,el*.6),0.).a);c=mix(c,b,smoothstep(.34,.12,el-.16*textureLod(uN,vec2(a*2.3,.3),0.).g));
+ if(p.y<1.){vec4 t=min(textureLod(uFons,vec2((k+p.x)*.125,max(p.y,.004)),0.),vec4(8.));t.a=sqrt(min(t.a,1.));t.rgb=max((t.rgb-BOSC*.66*t.a)*1.7+BOSC*.10*t.a,0.);c=c*(1.-t.a)+t.rgb;}return c;}
+void main(){vec2 q=abs(vP.xz-uCam.xz);if(max(q.x,q.y)>118.)discard;float h=vP.y-mapa(vP.xz).x;if(h<=0.)discard;vec3 V=uCam-vP;float d=length(V);V/=d;
+ float e=.05+d*.006,a0=al(vP.xz),f=1./(1.+d*.055);vec2 g=vec2(al(vP.xz+vec2(e,0.))-a0,al(vP.xz+vec2(0.,e))-a0)/e*f*1.3;
+ // ones que fa qui hi camina
+ vec2 r=vP.xz-uX.xy;float l=length(r)+.01;g+=r/l*sin(l*13.-uT*11.)*exp(-l*.9)*uX.z*.20*smoothstep(0.,.25,l);
+ vec3 N=normalize(vec3(-g.x,1.,-g.y));float nv=max(dot(N,V),0.),F=(.025+.975*pow(1.-nv,5.))*smoothstep(0.,.05,h);vec3 R=reflect(-V,N);R.y=abs(R.y)+.01;R=normalize(R);
+ float sh=ombra(vP,vec3(0.,1.,0.)),k=1.-exp(-h*2.3/max(V.y,.35));vec3 cos=vec3(.040,.052,.026)*(cel(vec3(0.,1.,0.))+uSunC*sh*.35);
+ vec3 H=normalize(V+uSun);vec3 sp=uSunC*sh*pow(max(dot(N,H),0.),700.)*4.*smoothstep(0.,.05,h);
+ // línia d'aigua clara, molt prima, on toca la riba
+ float ri=smoothstep(.035,.0,h)*.18;vec3 rf=aeri(reflex(R),d);cos=aeri(cos,d);gl_FragColor=vec4(cos*k*(1.-F)+rf*F+sp+ri*cel(vec3(0.,1.,0.))*.35,1.-(1.-k)*(1.-F)*(1.-ri));}`});
+ Object.assign(m,BARREJA);const o=afegeix(sc,new THREE.BufferGeometry(),m);o.renderOrder=20;o.visible=false;
+ // gotes: cada una sap d'on surt, amb quina velocitat i quan; la trajectòria la fa la targeta
+ const A=new Float32Array(NG*4).fill(-99),B=new Float32Array(NG*4),gg=new THREE.BufferGeometry(),pa=new THREE.BufferAttribute(A,4),pb=new THREE.BufferAttribute(B,4);gg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NG*3),3));gg.setAttribute('aA',pa);gg.setAttribute('aB',pb);
+ const uH={value:800},gm=mat({uni:{uH},vs:'attribute vec4 aA,aB;uniform float uH;varying float vA;void main(){float t=uT-aA.w;vec3 p=aA.xyz+aB.xyz*t-vec3(0.,4.9*t*t,0.);vA=t<0.||t>1.||(t>.05&&p.y<aA.y-.02)?0.:.75;vec4 q=viewMatrix*vec4(p,1.);gl_Position=vA>0.?projectionMatrix*q:vec4(0.,0.,9.,1.);gl_PointSize=clamp(aB.w*uH/-q.z,1.,14.);}',fs:'varying float vA;void main(){vec2 u=gl_PointCoord*2.-1.;float a=vA*smoothstep(1.,.3,dot(u,u));vec3 c=cel(vec3(0.,1.,0.))*.75;gl_FragColor=vec4(c*a,a);}'});Object.assign(gm,BARREJA);gm.depthWrite=false;
+ const pt=new THREE.Points(gg,gm);pt.frustumCulled=false;pt.renderOrder=21;sc.add(pt);let ig=0;
+ return{posa(){const P=[],C=[],I=[];for(const L of LLACS()){const id=new Map(),v=(i,j)=>{const k=i*9999+j;if(!id.has(k)){id.set(k,P.length/3);P.push(L.x+i,L.niv,L.z+j);C.push(L.x,L.z,L.r+6)}return id.get(k)};for(let j=1-L.r;j<L.r-1;j++)for(let i=1-L.r;i<L.r-1;i++)if(vora(L.x+i+.5,L.z+j+.5,L)<1.2){const a=v(i,j),b=v(i+1,j),c=v(i,j+1),d=v(i+1,j+1);I.push(a,c,b,b,c,d)}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aO',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);o.geometry.dispose();o.geometry=g;o.visible=!!I.length;A.fill(-99);pa.needsUpdate=true},
+  // força: quant remou l'aigua qui hi és (0 a 1)
+  remou(x,z,f,dt){uX.value.x=x;uX.value.y=z;uX.value.z+=(f-uX.value.z)*Math.min(1,dt*4)},
+  mida(h,fov){uH.value=h/(2*Math.tan(fov*Math.PI/360))},
+  esquitxa(x,y,z,vx,vz,n,f,t){for(let i=0;i<n;i++){const k=ig++%NG*4,a=Math.random()*6.283,s=(.3+.9*Math.random())*f;A.set([x+Math.cos(a)*.12,y+.01,z+Math.sin(a)*.12,t],k);B.set([Math.cos(a)*s+vx*.45,(.9+1.7*Math.random())*f,Math.sin(a)*s+vz*.45,.012+.022*Math.random()],k)}pa.needsUpdate=pb.needsUpdate=true}}}

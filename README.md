@@ -27,3 +27,7 @@ Un escenari és `{llavor, minuts, sortida, fites}`. El servidor només hauria de
 Els altres jugadors es veuran amb els models de `persones/` (decidit el 31-12-2026): `new Persona(escena, await model('corredor'))` i, a cada imatge, `mou(dt, x, y, z, angle, velocitat)`.
 
 Crèdits dels sons a `sons/CREDITS.md` i de les textures a `tex/CREDITS.md`.
+
+## Llacs
+
+Cada escenari té tres llacs, un de gros, un de mitjà i un de petit: `llacs:[[x, z, nivell]]` a `src/escenaris.js`. Són clots naturals plens fins a un nivell, lluny de fites i corriols. `npm run llacs` els torna a triar (les mides són a `MIDES`, a `eines/llacs.mjs`); cal fer-ho després de `npm run escenaris`. La riba i la fondària es calculen a `src/mon.js` i l’aigua es pinta a `src/aigua.js`. El reflex és aproximat: el cel de debò i una panoràmica d’arbres.

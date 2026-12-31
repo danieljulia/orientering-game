@@ -1,5 +1,5 @@
 // Traçador: busca llavors amb bon terreny, hi posa la sortida i 10 fites i ho desa a src/escenaris.js
-//   npm run escenaris
+//   npm run escenaris   (després, npm run llacs per tornar-hi a posar els llacs)
 import fs from'fs';import{setLlavor,cami,camiF,macro,bio,cella,TC,rng}from'../src/mon.js';import{M,llocs,distCami,cims}from'../src/terreny.js';
 const H=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const lliure=(x,z,m)=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const c=cella(Math.floor(x/TC)+i,Math.floor(z/TC)+j);for(const t of c.A)if(Math.hypot(t.x-x,t.z-z)<t.R+m)return false;for(const t of c.Q)if(Math.hypot(t.x-x,t.z-z)<t.R+.12+m*.5)return false;for(const t of c.T){const ca=Math.cos(t.a),sa=Math.sin(t.a),u=Math.max(-t.L/2,Math.min(t.L/2,(x-t.x)*ca+(z-t.z)*sa));if(Math.hypot(t.x+ca*u-x,t.z+sa*u-z)<m+.3)return false}}return true};

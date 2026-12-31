@@ -1,5 +1,5 @@
 // So del bosc: tot són gravacions CC0 o CC BY (vegeu sons/CREDITS.md), situades en l'espai al voltant del caminant
-import EF from'../sons/efectes.mp3';import VE from'../sons/vent.mp3';import OC from'../sons/ocells.mp3';import MAPA from'../sons/mapa.json';import{clamp,lerp,noise,sm}from'./mon.js';import{cop,queixa,ale,FORTES,FLUIXES}from'./xoc.js';
+import EF from'../sons/efectes.mp3';import VE from'../sons/vent.mp3';import OC from'../sons/ocells.mp3';import MAPA from'../sons/mapa.json';import{clamp,lerp,noise,sm}from'./mon.js';import{cop,queixa,ale,xip,FORTES,FLUIXES}from'./xoc.js';
 const r=Math.random,R=(a,b)=>a+(b-a)*r(),bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 // nom: [pes, distància mínima, màxima, alçada, volum, repeticions]
 const FAUNA={cargolet:[2.4,9,24,1,.55,1],pinsa:[3.0,14,38,9,.60,3],picot:[2.2,28,70,9,.9,2],corb:[1.1,50,110,30,1.3,2],gaig:[1.3,25,60,11,.8,1],esquirol:[1.0,12,28,8,.55,1],mallerenga:[1.8,9,22,4,.55,1],petita:[2.0,9,24,6,.5,1],blava:[1.8,9,22,5,.5,1],plomall:[1.8,8,20,3,.5,1],pitroig:[2.0,8,20,2,.5,1],cucut:[1.0,70,130,14,1.5,2],cabirol:[.45,60,110,1,1.4,3],senglar:[1.3,22,50,.5,.95,2],gripau:[1.6,4,12,.1,.6,3],animal:[1.5,11,22,.2,.40,1],branca:[.8,14,32,.3,.35,1],cruix:[1.2,8,25,7,.5,1]};
@@ -42,6 +42,8 @@ export class So{constructor(){const A=this.a=new(window.AudioContext||window.web
   const L=fort?FORTES:FLUIXES;let q;do q=L[r()*L.length|0];while(q==this.dita);this.dita=q;this.mostra(q,()=>queixa(S,q,X.to),(fort?.5:q=='uf'?.26:.2)*X.queixa,fort?.09:.12,0,.12)}
  // respiració: q (0 a 1) és el cansament; com més, més ràpida i més forta
  respira(dt,q,X){this.can=(this.can||0)+(q-(this.can||0))*(1-Math.exp(-dt*1.6));const c=this.can;this.al=(this.al||0)-dt;if(c<.04||this.muted||this.al>0)return;this.fets||={};const S=this.a.sampleRate,D=this.dins=!this.dins,per=lerp(2.5,1.02,c),k=(D?'in':'ex')+(r()*3|0),v=lerp(.05,.6,c**1.3)*(D?.62:1)*R(.88,1.1)*X.respiracio;this.al=per*(D?.46:.54)*R(.95,1.06);if(v>0)this.mostra(k,()=>ale(S,D,X.to),v,0,0,.05)}
+ // f: 0 trepitjar la vora, 1 córrer-hi o caure-hi
+ aigua(f){if(this.muted)return;this.fets||={};const c=this.costat=-(this.costat||1),S=this.a.sampleRate,k='xi'+(f>.6?'f':'s')+(r()*4|0);this.mostra(k,()=>xip(S,f>.6),lerp(.16,.42,f)*R(.8,1.1),0,c*.10,.08)}
  cistell(){this.toca('cistell',.40,1,{pan:.1})}
  fase(f){if(f=='fitxa')this.toca('frec',.10,1.3)}
  mut(m){this.muted=m;this.out.gain.setTargetAtTime(m?0:1,this.a.currentTime,.15)}}
