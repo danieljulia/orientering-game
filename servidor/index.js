@@ -71,6 +71,8 @@ export class Cursa extends DurableObject{
    case'accepta':if(!cap||S.fase!='sala'||altre?.estat!='demana')return;if(this.dins().length>=MAXJ)return this.a(jo.id,{t:'avis',text:`La cursa és plena: hi caben ${MAXJ} jugadors.`});this.entra(altre);return this.canvi();
    case'rebutja':if(!cap||S.fase!='sala'||!altre||altre===jo||altre.estat=='vetat')return;altre.estat='vetat';this.fora(altre.id,'rebutjat');return this.canvi();
    case'escenari':if(!cap||S.fase!='sala'||!Object.hasOwn(ESC,m.escenari))return;S.escenari=m.escenari;return this.canvi();
+   // xat: només entre els que són a dins, i com a molt uns cinc missatges seguits
+   case'xat':{if(jo.estat!='dins')return;const tx=text(m.text,80);if(!tx)return;const a=Date.now(),r=(this.xats||={})[jo.id]||={n:0,t:a};r.n=Math.max(0,r.n-(a-r.t)/2500);r.t=a;if(r.n>4)return;r.n++;return this.tots({t:'xat',id:jo.id,text:lleig(tx)?'…':tx})}
    case'inicia':return cap&&S.fase=='sala'?this.inicia():null;
    case'torna':return cap&&S.fase=='final'?this.tornaSala():null;
    case'fita':return this.fita(jo,m);case'arriba':return this.arriba(jo,m);

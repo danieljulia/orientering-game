@@ -32,10 +32,11 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
  // --- una cursa: C és la connexió, S l'estat que n'ha dit el servidor
  async function entra(id){if(!perfil())return;x.engega();const k=await clau();L?.tanca();L=null;C?.tanca();S=F=null;x.fase('sala');$('snom').textContent='Connectant…';for(const i of['screa','sjug','sdem'])mostra(i,false);$('sav').textContent='';mostra('sav',false);
   C=new Linia('api/curses/'+id,{obre:()=>C.envia({t:'hola',clau:k,nom:desat.nom,pers:desat.pers}),rep,estat:ok=>{mostra('xar',!ok&&!!x.cursa());if(!ok&&!x.cursa()){$('sav').textContent='S’ha perdut la connexió. Hi tornem…';mostra('sav',true)}else if(ok&&$('sav').textContent.startsWith('S’ha'))mostra('sav',false)}})}
- function tancaCursa(o){C?.tanca(o);C=S=F=null;x.cursa(null);for(const a of A.values())a.fora();A.clear();mostra('xar',false);mostra('compte',false);$('feed').replaceChildren();document.title=TIT}
+ function tancaCursa(o){tancaXat();conv.hidden=true;$('xll').replaceChildren();mostra('xll',false);meva?.remove();meva=null;C?.tanca(o);C=S=F=null;x.cursa(null);for(const a of A.values())a.fora();A.clear();mostra('xar',false);mostra('compte',false);$('feed').replaceChildren();document.title=TIT}
  const TIT=document.title,jo=()=>S?.jugadors.find(j=>j.id==S.jo),altre=id=>S?.jugadors.find(j=>j.id==id);
  function rep(m){if(m[0]=='p'){A.get(m[1])?.rep(m);return}switch(m.t){
   case'sala':return sala(m);
+  case'xat':return xat(m);
   case'fora':{if(m.motiu!='altra')oblida();return curses(MOTIU[m.motiu]||'Has sortit de la cursa.')}
   case'avis':$('sav').textContent=m.text;return mostra('sav',true);
   case'enrere':return x.posa(m.x,m.z);
@@ -45,11 +46,24 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
   case'marxa':{const j=altre(m.id);if(j)j.fi=true;A.get(m.id)?.amaga();if(m.id==S?.jo)return fet(0);feed(m.id,'ha plegat');return pintaEspera()}
   case'viu':{const j=altre(m.id);if(j)j.viu=m.viu;if(!m.viu)feed(m.id,'ha perdut la connexió');return}
   case'final':return final(m)}}
- function feed(id,t){const j=altre(id);if(!j)return;const p=h('p',{},h('b',{textContent:j.nom}),' '+t);p.style.borderColor=COLORS[j.color]?.[1];$('feed').append(p);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>p.remove(),6000)}
+ function feed(id,t,j=altre(id),dura=6000){if(!j)return;const p=h('p',{},h('b',{textContent:j.nom}),' '+t);p.style.borderColor=COLORS[j.color]?.[1];$('feed').append(p);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>p.remove(),dura)}
+ // --- xat: a la cursa surt com una bombolla sobre el cap de qui parla i, a més, a la llista d'avisos. A la sala, a l'espera i al final és una conversa
+ const conv=$('conv'),dura=t=>3500+t.length*70;let meva=null;
+ function bombolla(t,color){const b=h('p',{className:'bom',textContent:t});b.style.borderColor=color;b.hidden=true;et.append(b);b.fi=performance.now()+dura(t);return b}
+ const posaBom=(b,vis,X,Y,a=1)=>{if(performance.now()>b.fi){b.remove();return null}b.hidden=!vis;if(vis){b.style.transform=`translate(${X}px,${Y}px) translate(-50%,-100%)`;b.style.opacity=a}return b};
+ function xat(m){const j=altre(m.id);if(!j)return;const c=COLORS[j.color]?.[1],l=h('li',{},h('b',{textContent:j.nom}),' '+m.text);l.style.borderColor=c;$('xll').append(l);while($('xll').children.length>40)$('xll').firstChild.remove();$('xll').scrollTop=1e6;mostra('xll',true);
+  if(E.fase!='joc'&&E.fase!='pausa')return;feed(m.id,m.text,j,dura(m.text)+2500);if(m.id==S.jo){meva?.remove();meva=bombolla(m.text,c)}else{const a=A.get(m.id);if(a&&!a.fet){a.bo?.remove();a.bo=bombolla(m.text,c)}}}
+ const envia=i=>{const t=text(i.value,80);i.value='';if(t)C?.envia({t:'xat',text:t})};
+ $('xfo').onsubmit=e=>{e.preventDefault();envia($('xin'))};$('cfx').onsubmit=e=>{e.preventDefault();envia($('cix'));tancaXat()};$('cix').onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();tancaXat()}};$('cix').onblur=()=>tancaXat();
+ function obreXat(){if(!x.cursa()||E.fase!='joc')return;x.solta();mostra('cfx',true);$('cix').focus({preventScroll:true})}
+ // diu si estava obert
+ function tancaXat(){if($('cfx').hidden)return false;mostra('cfx',false);$('cix').value='';$('c').focus({preventScroll:true});return true}
+ // la conversa és una sola i va a la pantalla que hi hagi oberta
+ const onXat=()=>{const p={sala:'sala',espera:'espera',final:'final'}[E.fase],v=!!C&&S?.estat=='dins'&&!!p;conv.hidden=!v;if(v){const q=$('conv-'+p);if(conv.parentNode!==q)q.append(conv)}};
  // --- sala d'espera
  const pastilla=j=>{const i=h('img',{src:`persones/${j.pers}.webp`,alt:'',width:45,height:60});i.style.borderColor=COLORS[j.color]?.[1]||'#d9d7ca';return i};
  function sala(m){const abans=S;S=m;if(m.estat=='dins')recorda(m.id,m.nom);if(m.fase=='cursa')return comenca(m);if(m.fase=='final')return;
-  if(x.cursa()&&!F){x.cursa(null)}for(const a of A.values())a.fora();A.clear();if(E.fase=='final'){$('nou').textContent='Torna a la sala';return}if(E.fase!='sala')x.fase('sala');pintaSala(m)}
+  if(x.cursa()&&!F){x.cursa(null)}for(const a of A.values())a.fora();A.clear();if(E.fase=='final'){$('nou').textContent='Torna a la sala';return}if(E.fase!='sala')x.fase('sala');pintaSala(m);onXat()}
  function pintaSala(m){const mana=m.creador==m.jo,dins=m.jugadors.filter(j=>j.estat=='dins'),dem=m.jugadors.filter(j=>j.estat=='demana');$('snom').textContent=m.nom;
   const c=altre(m.creador);$('sexp').textContent=m.estat=='demana'?`Has demanat entrar-hi. ${c?.nom||'El creador'} t’ha d’acceptar.`:mana?'Quan hi sigueu tots, comença tu la cursa.':`${c?.nom||'El creador'} començarà la cursa quan hi sigueu tots.`;
   $('sbosc').textContent=`${bosc(m.escenari).nom}: ${bosc(m.escenari).text} ${m.minuts} minuts.`;mostra('sesc',mana);if(mana)triaEsc($('sesc'),m.escenari,id=>C.envia({t:'escenari',escenari:id}));
@@ -66,36 +80,43 @@ export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=
    if(m.fi&&E.fase!='espera')return fet(0);for(const k in m.fetes)x.temps(+k,m.fetes[k]);for(const f of espera||[])if(m.fetes[f]===undefined){const q=x.es().fites.find(q=>q[0]==f);C.envia({t:'fita',c:f,x:q[1],z:q[2]})}if(c.arribant)api.arriba();return}
   F=null;espera=new Set();const t0=performance.now()+m.inici-m.ara,e=bosc(m.escenari);x.cursa({inici:m.inici,t0,t:()=>(performance.now()-t0)/1e3,pers:j.pers,color:COLORS[j.color][1]});document.title=TIT;
   x.carrega(e);const p=m.on||lloc(e,j.lloc);x.posa(p[0],p[1]);for(const k of m.ordre||[])x.temps(k,m.fetes[k],true);if(m.fi)return fet(0);x.comenca();if(m.ara<m.inici)mostra('compte',true)}
- function fet(t){if(E.fase=='espera')return;const s=x.punts();x.fase('espera');$('et').textContent=t?`Has arribat amb ${s} punts`:'Has plegat';$('ep').textContent=t?`Temps: ${quin(t)}. La classificació surt quan tothom ha acabat.`:'La classificació surt quan tothom ha acabat.';pintaEspera()}
+ function fet(t){if(E.fase=='espera')return;const s=x.punts();x.fase('espera');$('et').textContent=t?`Has arribat amb ${s} punts`:'Has plegat';$('ep').textContent=t?`Temps: ${quin(t)}. La classificació surt quan tothom ha acabat.`:'La classificació surt quan tothom ha acabat.';pintaEspera();onXat()}
  function pintaEspera(){if(E.fase!='espera'||!S)return;$('ell').replaceChildren(...S.jugadors.filter(j=>j.estat=='dins').map(j=>h('li',{},pastilla(j),h('div',{},h('h4',{textContent:j.nom+(j.id==S.jo?' (tu)':'')}),h('p',{textContent:j.fi?'ha acabat':'encara corre'})))))}
  $('esurt').onclick=()=>marxa();
+ function taula(L,jo){mostra('fcl',true);$('fcb').replaceChildren(...L.map(l=>{const c=h('i');c.style.background=COLORS[l.color][1];return h('tr',{className:l.id==jo?'jo':''},h('td',{textContent:l.lloc||'–'}),h('td',{},c,l.nom),h('td',{textContent:l.total}),h('td',{textContent:Object.keys(l.fetes).length}),h('td',{textContent:l.lloc?quin(l.temps):'no ha tornat'}))}));}
  function final(m){F=m;const e=bosc(m.escenari),y=m.L.find(l=>l.id==S?.jo),n=m.L.filter(l=>l.lloc).length;if(!y)return;if(x.es().id!=e.id)x.carrega(e);for(const a of A.values())a.fora();A.clear();mostra('xar',false);mostra('compte',false);x.fase('final');x.cursa(null);
   $('fp').textContent=y.lloc==1?(n>1?'Has guanyat!':'Has arribat!'):y.lloc?`Lloc ${y.lloc} de ${m.L.length}`:'No has tornat a la sortida';$('fr').textContent=y.lloc?`${y.total} punts${y.multa?`, ${y.multa} menys per arribar tard`:''}.`:`Tenies ${y.punts} punts, però per classificar-se cal tornar a la sortida.`;
-  mostra('fcl',true);$('fcb').replaceChildren(...m.L.map(l=>{const c=h('i');c.style.background=COLORS[l.color][1];return h('tr',{className:l.id==y.id?'jo':''},h('td',{textContent:l.lloc||'–'}),h('td',{},c,l.nom),h('td',{textContent:l.total}),h('td',{textContent:Object.keys(l.fetes).length}),h('td',{textContent:l.lloc?quin(l.temps):'no ha tornat'}))}));
+  taula(m.L,y.id);
   x.pintaFinal(e,y,m.L.filter(l=>l.id!=y.id).map(l=>({nom:l.nom,c:COLORS[l.color][1],r:l.rastre,fetes:l.fetes,temps:l.temps})),COLORS[y.color][1]);
-  $('nou').textContent=S.creador==S.jo?'Una altra cursa amb els mateixos':'Torna a la sala';mostra('fsurt',true)}
+  $('nou').textContent=S.creador==S.jo?'Una altra cursa amb els mateixos':'Torna a la sala';mostra('fsurt',true);onXat()}
  $('fsurt').onclick=()=>marxa();
  // --- els altres corredors
  class Altre{constructor(j){Object.assign(this,{j,buf:[],c:{nom:j.nom,ok:false},xoc:0,p:null,ac:0,viu:true,et:h('p',{textContent:j.nom})});this.et.style.borderColor=COLORS[j.color][1];this.et.hidden=true;et.append(this.et);model(j.pers).then(g=>{if(this.viu){this.p=new Persona(sc,g,COLORS[j.color][1]);this.p.o.visible=false}}).catch(e=>console.error(e))}
   rep(m){const b=this.buf,u=b[b.length-1],s=m.slice(2);if(u&&s[0]<=u[0])return;b.push(s);if(b.length>20)b.shift()}
-  amaga(){this.fet=true;if(this.p)this.p.o.visible=false;this.et.hidden=true}
-  fora(){this.viu=false;this.et.remove();this.p?.treu();this.p=null}
+  amaga(){this.fet=true;this.bo?.remove();this.bo=null;if(this.p)this.p.o.visible=false;this.et.hidden=true}
+  fora(){this.viu=false;this.bo?.remove();this.bo=null;this.et.remove();this.p?.treu();this.p=null}
   // es dibuixa on era fa un quart de segon, entre les dues posicions rebudes més properes
   on(t){const b=this.buf;if(!b.length)return null;let i=b.length-1;while(i>0&&b[i][0]>t)i--;const a=b[i],c=b[i+1];if(!c||a[0]>t){const d=t-a[0],q=d>0&&d<.35?d:0;return[a[1]-Math.sin(a[4])*a[6]*q,a[2]-Math.cos(a[4])*a[6]*q,a[3],a[4],a[5],d>.5?0:a[6],d>.5?0:a[7]]}const k=(t-a[0])/(c[0]-a[0]);if(Math.hypot(c[1]-a[1],c[2]-a[2])>40)return c.slice(1);
    // qui està quiet només ho diu de tant en tant: no s'ha de moure a poc a poc durant tota l'espera
    const q=c[0]-a[0]>.6?Math.max(0,1-(c[0]-t)/.25):k,m=(u,v)=>u+(v-u)*q;return[m(a[1],c[1]),m(a[2],c[2]),m(a[3],c[3]),a[4]+gir(c[4]-a[4])*q,a[5]+gir(c[5]-a[5])*q,m(a[6],c[6]),a[7]]}
-  frame(dt,t,cam){if(!this.p||this.fet)return false;const s=this.on(t);if(!s)return false;const[X,Z,H,co,mi,ve,fl]=s,d=Math.hypot(X-E.x,Z-E.z),o=this.p.o;Object.assign(this.c,{x:X,z:Z,h:H,vx:-Math.sin(co)*ve,vz:-Math.cos(co)*ve,ok:t>-.5});if((fl&4)&&!this.xoc&&d<60)x.gemec(this.j.pers,X,Z);this.xoc=fl&4;if(!(o.visible=d<VEU)){this.et.hidden=true;return false}
+  frame(dt,t,cam){if(!this.p||this.fet)return false;const s=this.on(t);if(!s)return false;const[X,Z,H,co,mi,ve,fl]=s,d=Math.hypot(X-E.x,Z-E.z),o=this.p.o;Object.assign(this.c,{x:X,z:Z,h:H,vx:-Math.sin(co)*ve,vz:-Math.cos(co)*ve,ok:t>-.5});if((fl&4)&&!this.xoc&&d<60)x.gemec(this.j.pers,X,Z);this.xoc=fl&4;if(!(o.visible=d<VEU)){this.et.hidden=true;if(this.bo)this.bo=posaBom(this.bo,false);return false}
    // lluny, amb la meitat dels moviments n'hi ha prou
    this.ac+=dt;if(d<45||this.ac>.03){this.p.mou(this.ac,X,alt(X,Z)+H,Z,co,ve,{gambada:x.gambada,aire:!!(fl&1),mira:[mi,0],cansat:fl&2?1:0});this.ac=0}
-   v.set(X,o.position.y+2.08,Z).project(cam);const veu=d<ETI&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;this.et.hidden=!veu;if(veu){this.et.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;this.et.style.opacity=Math.min(1,(ETI-d)/12)}return d<26}}
+   v.set(X,o.position.y+2.08,Z).project(cam);const veu=d<ETI&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;this.et.hidden=!veu;if(veu){this.et.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;this.et.style.opacity=Math.min(1,(ETI-d)/12)}if(this.bo)this.bo=posaBom(this.bo,d<ETI*1.6&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.2,(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight-(veu?34:0));return d<26}}
  let ant=0,ul=null,nc=-1;
- const api={curses,vigila,entra,marxa,get S(){return S},get A(){return A},get C(){return C},
+ const api={curses,vigila,taula,obreXat,tancaXat,
+  // --- rivals virtuals (bots.js), quan es juga sol: es dibuixen com els corredors de debò
+  virtuals(L){for(const a of A.values())a.fora();A.clear();$('feed').replaceChildren();nc=-1;for(const b of L){const a=new Altre(b);a.buf.push([-9,b.x,b.z,0,b.cara,b.cara,0,0]);A.set(b.id,a)}},
+  passa(b){A.get(b.id)?.rep(['p',b.id,...b.estat()])},diuVirtual(b,t,fi){feed(b.id,t,b);if(fi)A.get(b.id)?.amaga()},
+  frameV(dt,t,cam){let p=false;for(const a of A.values())if(a.frame(dt,t-RETARD,cam))p=true;return p},
+  compta(t){const n=Math.ceil(-t);if(n===nc)return;nc=n;if(n>0)$('compte').textContent=n;mostra('compte',n>0);x.tic(n)},entra,marxa,get S(){return S},get A(){return A},get C(){return C},
   // el botó del final: tornar a la sala, on ja hi pot haver els altres
   nou(){if(!S)return false;if(S.fase=='final'&&S.creador==S.jo)C.envia({t:'torna'});x.fase('sala');if(S.fase=='sala')pintaSala(S);else{$('snom').textContent=S.nom;$('sexp').textContent=S.creador==S.jo?'Obrint la sala…':`Esperant que ${altre(S.creador)?.nom||'el creador'} obri la sala per a una altra cursa.`;for(const i of['screa','sjug','sdem','sesc','sav'])mostra(i,false);$('sbosc').textContent=''}return true},
   fita(f){espera.add(f[0]);C.envia({t:'fita',c:f[0],x:E.x,z:E.z})},arriba(){x.cursa().arribant=true;C.envia({t:'arriba',x:E.x,z:E.z})},plega(){C.envia({t:'plega'})},
   // els que són a prop i es poden tocar
   cossos(){const l=[];for(const a of A.values())if(a.c.ok&&!a.fet&&a.p&&altre(a.j.id)?.viu!==false&&Math.abs(a.c.x-E.x)<3&&Math.abs(a.c.z-E.z)<3)l.push(a.c);return l},
   frame(dt,cam){const c=x.cursa();if(!c)return false;const t=c.t();let prop=false;for(const a of A.values())if(a.frame(dt,t-RETARD,cam))prop=true;
+   if(meva){v.set(E.x,E.y+E.h+1.84,E.z).project(cam);meva=posaBom(meva,E.fase=='joc'&&x.tercera()&&v.z<1,(v.x+1)/2*innerWidth,Math.max(90,(1-v.y)/2*innerHeight))}
    const n=Math.ceil(-t);if(n!==nc){nc=n;if(n>0)$('compte').textContent=n;mostra('compte',n>0&&E.fase!='espera');x.tic(n)}
    if(t>=0&&(E.fase=='joc'||E.fase=='pausa')&&t-ant>.195||t<ant){const V=Math.hypot(E.vx,E.vz),p=x.jo(),fl=(E.terra?0:1)|(p.cansat?2:0)|(E.cop>.5&&E.t-E.tx<.4?4:0),r=k=>Math.round(k*100)/100,s=[r(t),r(E.x),r(E.z),r(E.h+E.salt),r(E.cara),r(E.yaw),r(V),fl];if(t>=0&&(!ul||t<ant||t-ant>3||Math.hypot(s[1]-ul[1],s[2]-ul[2])>.04||s[7]!=ul[7]||Math.abs(s[5]-ul[5])>.12||s[6]!=ul[6])){if(C?.envia(s)){ul=s;ant=t}}else if(t<ant)ant=t}
    return prop}};

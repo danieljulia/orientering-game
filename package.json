@@ -10,6 +10,7 @@
     "moviments": "node eines/moviments.mjs",
     "llacs": "node eines/llacs.mjs",
     "local": "npm run build && wrangler dev",
+    "bots": "node eines/bots.mjs",
     "prova": "node eines/prova-servidor.mjs",
     "publica": "npm run build && wrangler deploy"
   },

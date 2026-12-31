@@ -57,6 +57,12 @@ window.CONFIG = {
     marge: 10,          // metres que te'n pots apartar abans que surti l'avís
   },
 
+  // Rivals virtuals, quan es juga sol
+  rivals: {
+    velocitat: 1,       // 0.9 una mica més lents, 1.1 més ràpids
+    errors: 1,          // quant es perden buscant les fites: 0 mai, 2 el doble
+  },
+
   // Sons de fora del joc (0: sense)
   so: {
     musica: 0.35,       // volum de la música de l'inici i de la sala
