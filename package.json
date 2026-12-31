@@ -8,10 +8,15 @@
     "build": "node build.mjs",
     "escenaris": "node eines/tria.mjs",
     "moviments": "node eines/moviments.mjs",
-    "llacs": "node eines/llacs.mjs"
+    "llacs": "node eines/llacs.mjs",
+    "local": "npm run build && wrangler dev",
+    "prova": "node eines/prova-servidor.mjs"
   },
   "dependencies": {
     "esbuild": "^0.28.2",
     "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

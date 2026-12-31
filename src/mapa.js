@@ -22,8 +22,9 @@ export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d')
  for(const t of barraques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.lineWidth=1.1*e;x.strokeStyle=COL.negre;x.fillStyle='#fff';x.beginPath();x.arc(X,Y,2.7*e,0,7);x.fill();x.stroke();x.beginPath();x.fillStyle=COL.negre;x.arc(X,Y,.8*e,0,7);x.fill()}}
 // sobreimpressió: sortida, fites i, al final, el recorregut
 const GR=Math.min(innerWidth,innerHeight)<600?1.55:1; // al telèfon, números més grossos
-export function pintaTraç(cv,W,es,fetes,rastre,dit){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),X=v=>(v+M)*e;x.lineJoin='round';x.lineCap='round';
- if(rastre&&rastre.length>1){for(const[c,w]of[['#fff',3.4],['#0b63c4',1.7]]){x.strokeStyle=c;x.lineWidth=w*e;x.beginPath();for(const[a,b]of rastre)x.lineTo(X(a),X(b));x.stroke()}}
+export function pintaTraç(cv,W,es,fetes,rastre,altres=[],meu='#0b63c4'){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),X=v=>(v+M)*e;x.lineJoin='round';x.lineCap='round';
+ for(const{c,r}of altres){if(r.length<2)continue;for(const[k,w]of[['#fff',2.2],[c,1.2]]){x.strokeStyle=k;x.lineWidth=w*e;x.beginPath();for(const[a,b]of r)x.lineTo(X(a),X(b));x.stroke()}}
+ if(rastre&&rastre.length>1){for(const[c,w]of[[altres.length?'#1c1c1c':'#fff',3.4],[meu,2]]){x.strokeStyle=c;x.lineWidth=w*e;x.beginPath();for(const[a,b]of rastre)x.lineTo(X(a),X(b));x.stroke()}}
  x.strokeStyle=x.fillStyle=COL.mag;x.lineWidth=1.25*e;const[a,b]=es.sortida;x.beginPath();for(let k=0;k<3;k++)x.lineTo(X(a)+Math.sin(k*2.0944)*10*e,X(b)-Math.cos(k*2.0944)*10*e);x.closePath();x.stroke();
  x.font=`700 ${11*GR*e}px Figtree,system-ui,sans-serif`;x.textBaseline='middle';for(const[c,u,v,p]of es.fites){const f=fetes&&fetes[c];x.strokeStyle=x.fillStyle=COL.mag;x.beginPath();x.arc(X(u),X(v),9*e,0,7);if(f){x.globalAlpha=.20;x.fill();x.globalAlpha=1}x.stroke();const dr=u>M-52,q=dr?-1:1;x.textAlign=dr?'right':'left';const ty=X(v)+(v<-M+20?9:-8)*e;x.lineWidth=2.6*e;x.strokeStyle='rgba(255,255,255,.85)';x.strokeText(c,X(u)+q*9.5*e,ty);x.fillText(c,X(u)+q*9.5*e,ty);x.lineWidth=1.25*e;if(f){x.strokeStyle=COL.mag;x.lineWidth=2*e;x.beginPath();x.moveTo(X(u)-4.5*e,X(v));x.lineTo(X(u)-1.2*e,X(v)+3.6*e);x.lineTo(X(u)+5*e,X(v)-4.2*e);x.stroke();x.lineWidth=1.25*e}}}
 // finestra del mapa: arrossegar, zoom i posar-hi el dit. El mapa no segueix el corredor

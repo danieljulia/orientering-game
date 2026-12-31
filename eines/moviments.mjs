@@ -35,7 +35,7 @@ function clip(M,P,{cicle:cc,arran}){let O=P.out;const N=O.length-1;let S=O.map(e
  const r=x=>+x.toFixed(4),q={};let ant={};for(const k in PAR)q[k]=O.flatMap(e=>{const a=e.l[k];if(ant[k]&&a.dot(ant[k])<0)a.set(-a.x,-a.y,-a.z,-a.w);ant[k]=a;return a.toArray().map(r)});
  const p=O.flatMap((e,i)=>{const d=new V(e.h.x,Hs[i]-t0,e.h.z);if(Math.min(...S[i].s)+d.y<0)d.y=-Math.min(...S[i].s);e.peu=Math.min(...S[i].s)+d.y;if(arran)d.y=-Math.min(...S[i].s);return d.applyQuaternion(pw).multiplyScalar(ps).add(M.R.pelvis.lp).toArray().map(r)});
  return{d:r(P.T),v:r(P.v),q,p,peu:O.map(e=>e.peu)}}
-for(const nom of['corredor','corredora']){const M=model(ARR+nom+'.glb'),C={};
+for(const nom of['corredor','corredora','corredor2','corredora2']){const M=model(ARR+nom+'.glb'),C={};
  for(const[k,f,a,b,T0,T1]of[['walk','07_01',.2,2.6,.9,1.3],['jog','16_35',.1,1.35,.6,.9],['run','09_01',.1,1.23,.5,.85]]){const g=grava(f),c=cicle(g,a,b,T0,T1),P=passa(M,g,c.t0,c.T,Math.round(c.T*40));C[k]=clip(M,P,{cicle:true});if(DBG)console.log(nom,k,f,'t0',c.t0.toFixed(2),'T',c.T.toFixed(3),'enllaç (cm)',(c.err*5.64).toFixed(1),'v',P.v.toFixed(2),'escala',(P.esc).toFixed(4),'peu',Math.min(...C[k].peu).toFixed(3),Math.max(...C[k].peu).toFixed(3))}
  for(const[k,f,a,b]of[['para','16_57',.95,2.2],['salt','16_05',1.0,2.3]]){const g=grava(f);g.a(k=='para'?2.1:1);const w=rumb(g);const P=passa(M,g,a,b-a,Math.round((b-a)*40),{volta:false,gir:w});C[k]=clip(M,P,{arran:k=='salt'});if(DBG)console.log(nom,k,f,'peu',C[k].peu.map(x=>(x*100).toFixed(0)).join(' '))}
  // el tros a l'aire del salt, per ajustar-lo a la durada del salt del joc

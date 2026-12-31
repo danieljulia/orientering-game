@@ -1,0 +1,33 @@
+// Prova del servidor de curses amb jugadors simulats: npm run prova (amb el servidor engegat: npm run local)
+const B=process.argv[2]||'http://127.0.0.1:8743',W=B.replace('http','ws'),dorm=t=>new Promise(r=>setTimeout(r,t));let be=0,mal=0;
+const ok=(n,v,x='')=>{v?be++:mal++;console.log(v?'  bé ':'  MAL',n,v?'':x)};
+// les dues parts fan servir curses diferents i corren alhora
+const crea=async o=>{const r=await fetch(B+'/api/curses',{method:'POST',body:JSON.stringify(o)});return[r.status,await r.json()]};
+class J{constructor(id,nom,pers='corredor',clau=crypto.randomUUID()){Object.assign(this,{id,nom,pers,clau,M:[]})}
+ async entra(){this.w=new WebSocket(`${W}/api/curses/${this.id}`);this.w.onmessage=e=>{const m=JSON.parse(e.data);this.M.push(m);if(m.t=='sala')this.s=m};this.w.onclose=()=>this.tancat=true;await new Promise((a,b)=>{this.w.onopen=a;this.w.onerror=b});this.tancat=false;this.d({t:'hola',clau:this.clau,nom:this.nom,pers:this.pers});await dorm(150);return this}
+ d(o){this.w.send(JSON.stringify(o))}
+ u(t){return this.M.filter(m=>m.t==t||m[0]==t).at(-1)}
+ async va(x,z){let[a,b]=this.on;for(;;){const d=Math.hypot(x-a,z-b),q=Math.min(1,2.2/d);a+=(x-a)*q;b+=(z-b)*q;this.d([0,a,b,0,0,0,10.5,0]);this.on=[a,b];if(q==1)break;await dorm(200)}await dorm(80)}}
+const llista=new WebSocket(W+'/api/curses');let L;llista.onmessage=e=>L=JSON.parse(e.data).curses;
+async function sala(){ok('nom buit',(await crea({nom:' ',escenari:'planer'}))[0]==400);ok('escenari desconegut',(await crea({nom:'a',escenari:'constructor'}))[0]==400);ok('insult',(await crea({nom:'P.. put4 cursa',escenari:'planer'}))[0]==400);
+const[,{id}]=await crea({nom:'  Prova <b>1</b> ',escenari:'planer'});ok('id',/^[a-z0-9]{8}$/.test(id));
+ok('un altre origen no pot',(await fetch(B+'/api/curses',{method:'POST',headers:{origin:'https://dolent.example'},body:'{}'})).status==403);
+const a=await new J(id,'Anna','corredora').entra();ok('el primer entra i mana',a.s?.estat=='dins'&&a.s.creador==a.s.jo);ok('surt a la llista, sense etiquetes',L?.some(c=>c.id==id&&c.nom=='Prova b1/b'&&c.n==1),JSON.stringify(L));
+const b=await new J(id,'anna','corredor2').entra(),c=await new J(id,'Carles').entra();ok('nom repetit, amb número',b.s.jugadors.some(j=>j.nom=='anna 2'),JSON.stringify(b.s));ok('demana i no veu els altres',b.s.estat=='demana'&&b.s.jugadors.length==2&&!b.s.jugadors.some(j=>j.nom=='Carles'));ok('el creador veu les sol·licituds',a.s.jugadors.filter(j=>j.estat=='demana').length==2);ok('ningú no veu cap clau',!JSON.stringify([a.M,b.M]).includes(a.clau));
+b.d({t:'accepta',id:b.s.jo});b.d({t:'inicia'});await dorm(100);ok('només accepta el creador',b.s.estat=='demana'&&b.s.fase=='sala');
+a.d({t:'inicia'});await dorm(100);ok('sol no es pot començar, i ningú no perd el lloc',a.s.fase=='sala'&&a.u('avis')&&!b.tancat&&!b.u('fora'));
+a.d({t:'rebutja',id:a.s.jugadors.find(j=>j.nom=='Carles').id});await dorm(150);ok('rebutjat',c.u('fora')?.motiu=='rebutjat');await c.entra();ok('no pot tornar a demanar',c.tancat&&c.u('fora').motiu=='rebutjat');
+a.d({t:'accepta',id:b.s.jo});await dorm(150);ok('acceptat',b.s.estat=='dins');const col=b.s.jugadors.map(j=>j.color);ok('colors diferents',new Set(col).size==2&&!col.includes(null));
+const X=[];for(let i=0;i<7;i++){const j=await new J(id,'P'+i).entra();X.push(j);a.d({t:'accepta',id:j.s?.jo});await dorm(60)}const D=a.s.jugadors.filter(j=>j.estat=='dins');ok('hi caben 8, amb 8 colors i 8 llocs',D.length==8&&new Set(D.map(j=>j.color)).size==8&&new Set(D.map(j=>j.lloc)).size==8,D.length);ok('el novè no',X[6].u('fora')?.motiu=='plena');
+for(const j of X)if(!j.tancat)j.d({t:'surt'});await dorm(200);ok('qui surt deixa lloc',a.s.jugadors.length==2,a.s.jugadors.length);
+const q=await new J(id,'Espera').entra();a.d({t:'inicia'});await dorm(150);ok('en començar, qui esperava queda fora',q.u('fora')?.motiu=='comencada');for(const j of[a,b])j.d({t:'surt'});await dorm(300);ok('si marxa tothom, s’acaba',!L.some(x=>x.id==id))}
+async function cursa(){const[,{id}]=await crea({nom:'Cursa de prova',escenari:'planer'});const a=await new J(id,'Anna','corredora').entra(),b=await new J(id,'Biel').entra();a.d({t:'accepta',id:b.s.jo});await dorm(150);
+a.d({t:'inicia'});await dorm(200);ok('compte enrere',a.s.fase=='cursa'&&a.s.inici-a.s.ara>7000);ok('la llista diu que ha començat',L.find(q=>q.id==id)?.fase=='cursa');const t=await new J(id,'Tard').entra();ok('ja no s’hi pot entrar',t.u('fora')?.motiu=='comencada');
+a.on=a.s.on;b.on=b.s.on;ok('sortides separades',Math.hypot(a.on[0]-b.on[0],a.on[1]-b.on[1])>1);a.d([0,300,300,0,0,0,9,0]);await dorm(100);ok('abans d’hora no es mou ningú',!b.u('p'));await dorm(a.s.inici-Date.now()+150);
+a.d({t:'fita',c:14,x:231.76,z:-50.36});await dorm(100);ok('marcar de lluny, no',!!a.u('nofita'));a.d([0,300,300,0,0,0,9,0]);await dorm(100);ok('teletransport, no',!!a.u('enrere')&&!b.u('p'));a.d([0,null,'x',0,0,0,9,0]);a.d({t:'fita',c:'__proto__'});a.w.send('[');a.d({t:'arriba',x:a.on[0],z:a.on[1]});await dorm(100);ok('sense fites no es pot acabar',!!a.w&&a.w.readyState==1&&!a.u('arriba'));
+const va=a.va(231.76,-50.36);await dorm(3000);ok('l’altre el veu moure’s',b.u('p')?.[1]==a.s.jo&&b.u('p').length==10);const clau=b.clau;b.w.close();await dorm(300);ok('desconnectat, es nota',a.s.jugadors.find(j=>j.id==b.s.jo)?.viu===false);await b.entra();ok('torna on era',b.s.fase=='cursa'&&b.s.estat=='dins'&&Math.hypot(b.s.on[0]-b.on[0],b.s.on[1]-b.on[1])<1);await va;
+a.d({t:'fita',c:14,x:231.76,z:-50.36});a.d({t:'fita',c:14,x:231.76,z:-50.36});await dorm(150);ok('fita marcada i anunciada',b.u('fita')?.c==14&&b.M.filter(m=>m.t=='fita').length==1);
+a.w.close();await dorm(200);await a.entra();ok('en tornar conserva les fites',a.s.fetes?.[14]>0);b.d({t:'plega'});await a.va(103.09,76.77);a.d({t:'arriba',x:103.09,z:76.77});await dorm(300);const F=a.u('final');ok('final',F?.L[0].nom=='Anna'&&F.L[0].total==10&&F.L[0].lloc==1&&F.L[1].lloc==0,JSON.stringify(F)?.slice(0,400));ok('amb recorreguts',F?.L[0].rastre.length>30,F?.L[0].rastre.length);ok('fora de la llista',!L.some(q=>q.id==id));
+b.d({t:'torna'});await dorm(100);ok('només el creador',b.s.fase=='final');a.d({t:'torna'});await dorm(100);a.d({t:'escenari',escenari:'turons'});await dorm(150);ok('sala oberta, amb un altre bosc',b.s.fase=='sala'&&b.s.escenari=='turons'&&L.some(q=>q.id==id));a.d({t:'surt'});await dorm(200);ok('si el creador marxa, mana l’altre',b.s.creador==b.s.jo);b.d({t:'surt'});await dorm(200);ok('buida, no surt a la llista',!L.some(q=>q.id==id));
+}
+await dorm(300);await Promise.all([sala(),cursa()]);console.log(`${be} bé, ${mal} malament`);process.exit(mal?1:0);

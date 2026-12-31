@@ -1,0 +1,95 @@
+// Jugar amb altres: perfil, llista de curses, sala d'espera i els altres corredors dins del bosc
+import*as THREE from'three';import{ESCENARIS}from'./escenaris.js';import{alt}from'./mon.js';import{model,Persona}from'./persona.js';
+import{COLORS,PERSONATGES,MAXJ,lloc,punts,text,lleig}from'./normes.js';import{Linia,clau,recorda,oblida,pendent,prenPendent}from'./xarxa.js';
+const $=i=>document.getElementById(i),mostra=(i,v)=>$(i).hidden=!v,gir=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const h=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e&&a!='list'?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
+const NOMS={corredor:'Noi de cabell curt',corredora:'Noia amb cua',corredor2:'Noi amb afro',corredora2:'Noia de mitja melena'},RETARD=.25,VEU=140,ETI=40;
+const MOTIU={rebutjat:'El creador no ha acceptat la teva sol·licitud.',noexisteix:'Aquesta cursa ja no existeix.',comencada:'Aquesta cursa ja ha començat.',plena:'Aquesta cursa és plena.',altra:'Has obert la cursa en una altra finestra.',marxat:'Ja havies sortit d’aquesta cursa.',nom:'Tria un altre nom de jugador.',dades:'Falten dades: revisa el nom i el personatge.'};
+const quin=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
+
+// x: el que el joc deixa fer servir (main.js)
+export function fesMulti(x){const{sc,E,desat,desa}=x;let L=null,S=null,C=null,F=null,espera=null,plegant=0,priv=false,esc=ESCENARIS[0].id;const A=new Map(),et=$('noms'),v=new THREE.Vector3();
+ // --- perfil
+ desat.pers=PERSONATGES.includes(desat.pers)?desat.pers:PERSONATGES[Math.random()*4|0];$('pnom').value=text(desat.nom,16);
+ for(const p of PERSONATGES){const i=h('input',{type:'radio',name:'pers',value:p,checked:p==desat.pers});i.onchange=()=>{desat.pers=p;desa();x.vesteix()};$('ptria').append(h('label',{},i,h('img',{src:`persones/${p}.webp`,alt:NOMS[p],width:120,height:160,draggable:false})))}
+ $('pnom').onchange=()=>{desat.nom=$('pnom').value=text($('pnom').value,16);desa();if(!$('cnom').dataset.toc)$('cnom').value=desat.nom?`Cursa de ${desat.nom}`.slice(0,30):''};$('pnom').onchange();$('cnom').oninput=()=>$('cnom').dataset.toc=1;
+ const diu=(t='')=>{$('cavis').textContent=t;$('cavis').hidden=!t},perfil=()=>{$('pnom').onchange();const t=!desat.nom?'Posa’t un nom per jugar.':lleig(desat.nom)?'Tria un altre nom de jugador.':'';if(t){diu(t);$('pnom').focus()}return!t};
+ const bosc=id=>ESCENARIS.find(e=>e.id==id);const triaEsc=(on,quin,f)=>{on.replaceChildren(...ESCENARIS.map(e=>h('button',{type:'button',textContent:e.nom,'aria-pressed':e.id==quin,onclick:()=>f(e.id)})))};
+ const posaEsc=id=>{esc=id;triaEsc($('cesc'),esc,posaEsc)};posaEsc(esc);
+ // --- llista de curses
+ async function curses(avis=''){tancaCursa();x.fase('curses');diu(avis);$('clli').replaceChildren(h('li',{},h('p',{textContent:'Buscant curses…'})));L?.tanca();L=new Linia('api/curses',{rep:pintaLlista,estat:(ok,n)=>{if(!ok&&n>1)$('clli').replaceChildren(h('li',{},h('p',{textContent:'No s’ha pogut connectar amb el servidor de curses. Ho continuem provant. Mentrestant pots jugar sol.'})))}});
+  const d=await pendent();mostra('ctor',!!d&&E.fase=='curses');if(d){$('ctorn').textContent=`Tens lloc a «${d.nom}».`;$('ctorb').onclick=async()=>{if(!await prenPendent(d))return diu(MOTIU.altra);entra(d.id)}}}
+ function pintaLlista({curses:Q}){const conv=new URLSearchParams(location.search).get('cursa'),li=c=>{const pot=c.fase=='sala'&&c.n<MAXJ;return h('li',{},h('div',{},h('h4',{textContent:c.nom}),h('p',{textContent:`${bosc(c.escenari)?.nom||''} · ${c.creador} · ${c.n} de ${MAXJ}`})),pot?h('button',{type:'button',className:'s',textContent:'Demana entrar',onclick:()=>entra(c.id)}):h('p',{textContent:c.fase=='sala'?'Plena':'En marxa'}))};
+  const K=[];if(conv&&/^[a-z0-9]{8}$/.test(conv)&&!Q.some(c=>c.id==conv))K.push(h('li',{},h('div',{},h('h4',{textContent:'T’han convidat a una cursa'}),h('p',{textContent:'Hi has arribat amb un enllaç.'})),h('button',{type:'button',textContent:'Demana entrar',onclick:()=>entra(conv)})));
+  Q.sort((a,b)=>(b.id==conv)-(a.id==conv));K.push(...Q.map(li));$('clli').replaceChildren(...(K.length?K:[h('li',{},h('p',{textContent:'Ara no n’hi ha cap d’oberta. Crea’n una.'}))]))}
+ $('cfor').onsubmit=async e=>{e.preventDefault();if(!perfil())return;const b=$('cbot');b.disabled=true;try{const r=await fetch('api/curses',{method:'POST',body:JSON.stringify({nom:$('cnom').value||`Cursa de ${desat.nom}`,escenari:esc,privada:$('cpri').checked})}),d=await r.json().catch(()=>({}));if(!r.ok||!d.id)throw Error(d.error||'');await entra(d.id)}catch(e){diu(e.message&&!/fetch/i.test(e.message)?e.message:'No s’ha pogut crear la cursa. Mira si tens connexió.')}b.disabled=false};
+ $('cinici').onclick=()=>{L?.tanca();L=null;x.surt()};
+ // --- una cursa: C és la connexió, S l'estat que n'ha dit el servidor
+ async function entra(id){if(!perfil())return;x.engega();const k=await clau();L?.tanca();L=null;C?.tanca();S=F=null;x.fase('sala');$('snom').textContent='Connectant…';for(const i of['screa','sjug','sdem'])mostra(i,false);$('sav').textContent='';mostra('sav',false);
+  C=new Linia('api/curses/'+id,{obre:()=>C.envia({t:'hola',clau:k,nom:desat.nom,pers:desat.pers}),rep,estat:ok=>{mostra('xar',!ok&&!!x.cursa());if(!ok&&!x.cursa()){$('sav').textContent='S’ha perdut la connexió. Hi tornem…';mostra('sav',true)}else if(ok&&$('sav').textContent.startsWith('S’ha'))mostra('sav',false)}})}
+ function tancaCursa(o){C?.tanca(o);C=S=F=null;x.cursa(null);for(const a of A.values())a.fora();A.clear();mostra('xar',false);mostra('compte',false);$('feed').replaceChildren();document.title=TIT}
+ const TIT=document.title,jo=()=>S?.jugadors.find(j=>j.id==S.jo),altre=id=>S?.jugadors.find(j=>j.id==id);
+ function rep(m){if(m[0]=='p'){A.get(m[1])?.rep(m);return}switch(m.t){
+  case'sala':return sala(m);
+  case'fora':{if(m.motiu!='altra')oblida();return curses(MOTIU[m.motiu]||'Has sortit de la cursa.')}
+  case'avis':$('sav').textContent=m.text;return mostra('sav',true);
+  case'enrere':return x.posa(m.x,m.z);
+  case'fita':if(m.id==S?.jo){espera?.delete(m.c);return x.temps(m.c,m.temps)}return feed(m.id,`ha trobat la ${m.c}`);
+  case'nofita':espera?.delete(m.c);return x.desfes(m.c);
+  case'arriba':{const j=altre(m.id);if(j)j.fi=true;if(m.id==S?.jo)return fet(m.temps);feed(m.id,'ha arribat');return pintaEspera()}
+  case'marxa':{const j=altre(m.id);if(j)j.fi=true;A.get(m.id)?.amaga();if(m.id==S?.jo)return fet(0);feed(m.id,'ha plegat');return pintaEspera()}
+  case'viu':{const j=altre(m.id);if(j)j.viu=m.viu;if(!m.viu)feed(m.id,'ha perdut la connexió');return}
+  case'final':return final(m)}}
+ function feed(id,t){const j=altre(id);if(!j)return;const p=h('p',{},h('b',{textContent:j.nom}),' '+t);p.style.borderColor=COLORS[j.color]?.[1];$('feed').append(p);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>p.remove(),6000)}
+ // --- sala d'espera
+ const pastilla=j=>{const i=h('img',{src:`persones/${j.pers}.webp`,alt:'',width:45,height:60});i.style.borderColor=COLORS[j.color]?.[1]||'#d9d7ca';return i};
+ function sala(m){const abans=S;S=m;if(m.estat=='dins')recorda(m.id,m.nom);if(m.fase=='cursa')return comenca(m);if(m.fase=='final')return;
+  if(x.cursa()&&!F){x.cursa(null)}for(const a of A.values())a.fora();A.clear();if(E.fase=='final'){$('nou').textContent='Torna a la sala';return}if(E.fase!='sala')x.fase('sala');pintaSala(m)}
+ function pintaSala(m){const mana=m.creador==m.jo,dins=m.jugadors.filter(j=>j.estat=='dins'),dem=m.jugadors.filter(j=>j.estat=='demana');$('snom').textContent=m.nom;
+  const c=altre(m.creador);$('sexp').textContent=m.estat=='demana'?`Has demanat entrar-hi. ${c?.nom||'El creador'} t’ha d’acceptar.`:mana?'Quan hi sigueu tots, comença tu la cursa.':`${c?.nom||'El creador'} començarà la cursa quan hi sigueu tots.`;
+  $('sbosc').textContent=`${bosc(m.escenari).nom}: ${bosc(m.escenari).text} ${m.minuts} minuts.`;mostra('sesc',mana);if(mana)triaEsc($('sesc'),m.escenari,id=>C.envia({t:'escenari',escenari:id}));
+  mostra('sjug',m.estat=='dins');$('sjugt').textContent=`Corredors (${dins.length} de ${MAXJ})`;$('sll').replaceChildren(...dins.map(j=>h('li',{},pastilla(j),h('div',{},h('h4',{textContent:j.nom+(j.id==m.jo?' (tu)':'')}),h('p',{textContent:[COLORS[j.color][0],j.id==m.creador&&'creador',!j.viu&&'sense connexió'].filter(Boolean).join(' · ')})),mana&&j.id!=m.jo?h('button',{type:'button',className:'s',textContent:'Treu',onclick:()=>C.envia({t:'rebutja',id:j.id})}):null)));
+  mostra('sdem',mana);$('sdl').replaceChildren(...(dem.length?dem.map(j=>h('li',{},pastilla(j),h('div',{},h('h4',{textContent:j.nom}),h('p',{textContent:'vol entrar'})),h('button',{type:'button',textContent:'Accepta',onclick:()=>C.envia({t:'accepta',id:j.id})}),h('button',{type:'button',className:'s',textContent:'Rebutja',onclick:()=>C.envia({t:'rebutja',id:j.id})}))):[h('li',{},h('p',{textContent:'Encara no ho ha demanat ningú. Pots passar l’enllaç de la cursa a qui vulguis.'}))]));
+  mostra('screa',mana);const n=dins.filter(j=>j.viu).length;$('scom').disabled=n<2;$('scomt').textContent=n<2?'Cal un altre corredor com a mínim.':dem.length?'Qui no hagis acceptat es quedarà fora.':'';mostra('senl',m.estat=='dins');document.title=(mana&&dem.length?`(${dem.length}) `:'')+TIT;
+  if(x.es().id!=m.escenari)setTimeout(()=>S===m&&x.carrega(bosc(m.escenari)),30)}
+ $('scom').onclick=()=>{$('scom').disabled=true;C.envia({t:'inicia'})};$('ssurt').onclick=()=>marxa();
+ $('senl').onclick=async()=>{const u=new URL('?cursa='+S.id,location.href).href;try{await navigator.clipboard.writeText(u);$('senl').textContent='Enllaç copiat'}catch{prompt('Copia aquest enllaç:',u)}setTimeout(()=>$('senl').textContent='Copia l’enllaç',2500)};
+ function marxa(){const s=S;C?.envia({t:'surt'});oblida();tancaCursa();curses(s?'Has sortit de la cursa.':'')}
+ // --- cursa
+ function comenca(m){const j=jo();for(const q of m.jugadors){if(q.id!=m.jo&&!A.has(q.id)&&!q.fi){const a=new Altre(q);A.set(q.id,a);const p=m.pos?.[q.id];if(p)a.buf.push([-1,p[0],p[1],0,0,0,0,0])}if(q.fi)A.get(q.id)?.amaga()}
+  const c=x.cursa();if(c&&c.inici===m.inici){// la connexió ha tornat: el que el servidor no sap encara, se li torna a dir
+   if(m.fi&&E.fase!='espera')return fet(0);for(const k in m.fetes)x.temps(+k,m.fetes[k]);for(const f of espera||[])if(m.fetes[f]===undefined){const q=x.es().fites.find(q=>q[0]==f);C.envia({t:'fita',c:f,x:q[1],z:q[2]})}if(c.arribant)api.arriba();return}
+  F=null;espera=new Set();const t0=performance.now()+m.inici-m.ara,e=bosc(m.escenari);x.cursa({inici:m.inici,t0,t:()=>(performance.now()-t0)/1e3,pers:j.pers,color:COLORS[j.color][1]});document.title=TIT;
+  x.carrega(e);const p=m.on||lloc(e,j.lloc);x.posa(p[0],p[1]);for(const k of m.ordre||[])x.temps(k,m.fetes[k],true);if(m.fi)return fet(0);x.comenca();if(m.ara<m.inici)mostra('compte',true)}
+ function fet(t){if(E.fase=='espera')return;const s=x.punts();x.fase('espera');$('et').textContent=t?`Has arribat amb ${s} punts`:'Has plegat';$('ep').textContent=t?`Temps: ${quin(t)}. La classificació surt quan tothom ha acabat.`:'La classificació surt quan tothom ha acabat.';pintaEspera()}
+ function pintaEspera(){if(E.fase!='espera'||!S)return;$('ell').replaceChildren(...S.jugadors.filter(j=>j.estat=='dins').map(j=>h('li',{},pastilla(j),h('div',{},h('h4',{textContent:j.nom+(j.id==S.jo?' (tu)':'')}),h('p',{textContent:j.fi?'ha acabat':'encara corre'})))))}
+ $('esurt').onclick=()=>marxa();
+ function final(m){F=m;const e=bosc(m.escenari),y=m.L.find(l=>l.id==S?.jo),n=m.L.filter(l=>l.lloc).length;if(!y)return;if(x.es().id!=e.id)x.carrega(e);for(const a of A.values())a.fora();A.clear();mostra('xar',false);mostra('compte',false);x.fase('final');x.cursa(null);
+  $('fp').textContent=y.lloc==1?(n>1?'Has guanyat!':'Has arribat!'):y.lloc?`Lloc ${y.lloc} de ${m.L.length}`:'No has tornat a la sortida';$('fr').textContent=y.lloc?`${y.total} punts${y.multa?`, ${y.multa} menys per arribar tard`:''}.`:`Tenies ${y.punts} punts, però per classificar-se cal tornar a la sortida.`;
+  mostra('fcl',true);$('fcb').replaceChildren(...m.L.map(l=>{const c=h('i');c.style.background=COLORS[l.color][1];return h('tr',{className:l.id==y.id?'jo':''},h('td',{textContent:l.lloc||'–'}),h('td',{},c,l.nom),h('td',{textContent:l.total}),h('td',{textContent:Object.keys(l.fetes).length}),h('td',{textContent:l.lloc?quin(l.temps):'no ha tornat'}))}));
+  x.pintaFinal(e,y,m.L.filter(l=>l.id!=y.id).map(l=>({c:COLORS[l.color][1],r:l.rastre})),COLORS[y.color][1]);
+  $('nou').textContent=S.creador==S.jo?'Una altra cursa amb els mateixos':'Torna a la sala';mostra('fsurt',true)}
+ $('fsurt').onclick=()=>marxa();
+ // --- els altres corredors
+ class Altre{constructor(j){Object.assign(this,{j,buf:[],p:null,ac:0,viu:true,et:h('p',{textContent:j.nom})});this.et.style.borderColor=COLORS[j.color][1];this.et.hidden=true;et.append(this.et);model(j.pers).then(g=>{if(this.viu){this.p=new Persona(sc,g,COLORS[j.color][1]);this.p.o.visible=false}}).catch(e=>console.error(e))}
+  rep(m){const b=this.buf,u=b[b.length-1],s=m.slice(2);if(u&&s[0]<=u[0])return;b.push(s);if(b.length>20)b.shift()}
+  amaga(){this.fet=true;if(this.p)this.p.o.visible=false;this.et.hidden=true}
+  fora(){this.viu=false;this.et.remove();this.p?.treu();this.p=null}
+  // es dibuixa on era fa un quart de segon, entre les dues posicions rebudes més properes
+  on(t){const b=this.buf;if(!b.length)return null;let i=b.length-1;while(i>0&&b[i][0]>t)i--;const a=b[i],c=b[i+1];if(!c||a[0]>t){const d=t-a[0],q=d>0&&d<.35?d:0;return[a[1]-Math.sin(a[4])*a[6]*q,a[2]-Math.cos(a[4])*a[6]*q,a[3],a[4],a[5],d>.5?0:a[6],d>.5?0:a[7]]}const k=(t-a[0])/(c[0]-a[0]);if(Math.hypot(c[1]-a[1],c[2]-a[2])>40)return c.slice(1);
+   // qui està quiet només ho diu de tant en tant: no s'ha de moure a poc a poc durant tota l'espera
+   const q=c[0]-a[0]>.6?Math.max(0,1-(c[0]-t)/.25):k,m=(u,v)=>u+(v-u)*q;return[m(a[1],c[1]),m(a[2],c[2]),m(a[3],c[3]),a[4]+gir(c[4]-a[4])*q,a[5]+gir(c[5]-a[5])*q,m(a[6],c[6]),a[7]]}
+  frame(dt,t,cam){if(!this.p||this.fet)return false;const s=this.on(t);if(!s)return false;const[X,Z,H,co,mi,ve,fl]=s,d=Math.hypot(X-E.x,Z-E.z),o=this.p.o;if(!(o.visible=d<VEU)){this.et.hidden=true;return false}
+   // lluny, amb la meitat dels moviments n'hi ha prou
+   this.ac+=dt;if(d<45||this.ac>.03){this.p.mou(this.ac,X,alt(X,Z)+H,Z,co,ve,{gambada:x.gambada,aire:!!(fl&1),mira:[mi,0],cansat:fl&2?1:0});this.ac=0}
+   v.set(X,o.position.y+2.08,Z).project(cam);const veu=d<ETI&&v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;this.et.hidden=!veu;if(veu){this.et.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;this.et.style.opacity=Math.min(1,(ETI-d)/12)}return d<26}}
+ let ant=0,ul=null,nc=-1;
+ const api={curses,entra,marxa,get S(){return S},get A(){return A},get C(){return C},
+  // el botó del final: tornar a la sala, on ja hi pot haver els altres
+  nou(){if(!S)return false;if(S.fase=='final'&&S.creador==S.jo)C.envia({t:'torna'});x.fase('sala');if(S.fase=='sala')pintaSala(S);else{$('snom').textContent=S.nom;$('sexp').textContent=S.creador==S.jo?'Obrint la sala…':`Esperant que ${altre(S.creador)?.nom||'el creador'} obri la sala per a una altra cursa.`;for(const i of['screa','sjug','sdem','sesc','sav'])mostra(i,false);$('sbosc').textContent=''}return true},
+  fita(f){espera.add(f[0]);C.envia({t:'fita',c:f[0],x:E.x,z:E.z})},arriba(){x.cursa().arribant=true;C.envia({t:'arriba',x:E.x,z:E.z})},plega(){C.envia({t:'plega'})},
+  frame(dt,cam){const c=x.cursa();if(!c)return false;const t=c.t();let prop=false;for(const a of A.values())if(a.frame(dt,t-RETARD,cam))prop=true;
+   const n=Math.ceil(-t);if(n!==nc){nc=n;if(n>0)$('compte').textContent=n;mostra('compte',n>0&&E.fase!='espera');x.tic(n)}
+   if(t>=0&&(E.fase=='joc'||E.fase=='pausa')&&t-ant>.195||t<ant){const V=Math.hypot(E.vx,E.vz),p=x.jo(),fl=(E.terra?0:1)|(p.cansat?2:0),r=k=>Math.round(k*100)/100,s=[r(t),r(E.x),r(E.z),r(E.h+E.salt),r(E.cara),r(E.yaw),r(V),fl];if(t>=0&&(!ul||t<ant||t-ant>3||Math.hypot(s[1]-ul[1],s[2]-ul[2])>.04||s[7]!=ul[7]||Math.abs(s[5]-ul[5])>.12||s[6]!=ul[6])){if(C?.envia(s)){ul=s;ant=t}}else if(t<ant)ant=t}
+   return prop}};
+ return api}

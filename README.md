@@ -1,6 +1,6 @@
 # Orientació al bosc (prototip)
 
-Joc d'orientació d'un sol jugador al navegador: mapa, brúixola, 10 fites amb punts i temps límit. El bosc ve del motor de `~/tmp/cacador-de-bolets/joc` (commit de la v20), copiat aquí; els canvis no tornen enrere.
+Joc d'orientació al navegador, per jugar sol o amb fins a 8 persones: mapa, brúixola, 10 fites amb punts i temps límit. El bosc ve del motor de `~/tmp/cacador-de-bolets/joc` (commit de la v20), copiat aquí; els canvis no tornen enrere.
 
 - `npm run build` crea `dist/` (`index.html` i `joc.js`).
 - `src/config.js` té els ajustos (velocitats, energia, efecte de córrer, xocs, salt i minuts). El joc el llegeix en obrir-se: n'hi ha prou de desar i recarregar. `dist/config.js` hi és un enllaç; per publicar `dist/` cal copiar-hi l'arxiu de debò (`cp -RL` o `tar -h`).
@@ -20,11 +20,18 @@ Joc d'orientació d'un sol jugador al navegador: mapa, brúixola, 10 fites amb p
 - `src/main.js`: partida, moviment i pantalles.
 - `eines/tria.mjs`: prova 260 llavors, hi posa sortida i fites i calcula els punts segons la distància a la sortida, la distància als corriols i el tipus de lloc.
 
-## Per al multijugador
+## Jugar amb altres
 
-Un escenari és `{llavor, minuts, sortida, fites}`. El servidor només hauria de saber l'escenari, el rellotge, la posició i l'angle de cada jugador i les fites marcades.
+`npm run local` construeix el joc i engega el servidor de curses a http://localhost:8743. `npm run prova` el comprova amb jugadors simulats (uns 45 segons, amb el servidor engegat). Per provar-ho a mà n'hi ha prou amb dues pestanyes: cada una és un jugador.
 
-Els altres jugadors es veuran amb els models de `persones/` (decidit el 31-12-2026): `new Persona(escena, await model('corredor'))` i, a cada imatge, `mou(dt, x, y, z, angle, velocitat)`.
+Com va una cursa: algú la crea (nom i bosc) i en queda com a creador; els altres demanen entrar-hi i el creador els accepta o els rebutja; quan vol, la comença. Sortida alhora, amb 8 segons de compte enrere. Tothom pot marcar totes les fites. Guanya qui té més punts i, si hi ha empat, qui torna abans; qui no torna a la sortida queda al final. S'acaba quan tothom ha arribat, o 3 minuts després del temps límit. Jugar sol no fa servir el servidor de curses.
+
+- `servidor/index.js`: Cloudflare Workers amb dos Durable Objects. `Llista` té les curses obertes i `Cursa` és una sala. El servidor porta el rellotge, comprova que ningú corri més del compte ni marqui una fita de lluny, i calcula la classificació.
+- `src/normes.js`: el que comparteixen joc i servidor (punts, colors, màxim de jugadors, noms no permesos).
+- `src/xarxa.js`: la connexió, que es refà sola, i la clau secreta que permet tornar a la cursa.
+- `src/multi.js`: pantalles i els altres corredors. Cada jugador envia la posició 5 cops per segon si es mou; els altres es dibuixen amb un quart de segon de retard perquè el moviment sigui suau.
+- `wrangler.jsonc`: configuració de Cloudflare. Encara no s'ha publicat.
+- `persones/*.webp`: retrats dels quatre personatges. La samarreta es pinta del color de cada jugador.
 
 Crèdits dels sons a `sons/CREDITS.md` i de les textures a `tex/CREDITS.md`.
 

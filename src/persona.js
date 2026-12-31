@@ -14,8 +14,9 @@ void main(){vec4 t=texture2D(tC,vT);if(tall>0.){t.a=(t.a-tall)/max(fwidth(t.a),.
  gl_FragColor=vec4(llum(t.rgb*col,N,vP,.92,pr.x,pr.y,pr.z),tall>0.?t.a:-8.);}`;
 // translucidesa, brillantor i duresa de cada mena de material
 const PROP=n=>/Skin/.test(n)?[.35,.22,14]:/Eye$|Iris/.test(n)?[0,.6,90]:/Hair/.test(n)?[.4,.035,10]:/shoes/.test(n)?[0,.3,18]:[.12,.05,8];
+// color: el de la samarreta, si en porta un de propi
 const fets=new Map();
-function vesteix(m){let q=fets.get(m);if(!q){const tall=m.alphaTest||0;q=mat({vs:VS,fs:FS,side:THREE.DoubleSide,a2c:tall>0,ombra:'void main(){}',uni:{tC:{value:m.map},tN:{value:m.normalMap},col:{value:m.color},tall:{value:tall},pr:{value:new THREE.Vector4(...PROP(m.name),m.normalMap?m.normalScale.x:0)}}});if(m.map)m.map.anisotropy=8;fets.set(m,q)}return q}
+function vesteix(m,color){if(!/tshirt/.test(m.name))color=null;const cl=m.uuid+(color||'');let q=fets.get(cl);if(!q){const tall=m.alphaTest||0;q=mat({vs:VS,fs:FS,side:THREE.DoubleSide,a2c:tall>0,ombra:'void main(){}',uni:{tC:{value:m.map},tN:{value:m.normalMap},col:{value:color?new THREE.Color(color):m.color},tall:{value:tall},pr:{value:new THREE.Vector4(...PROP(m.name),m.normalMap?m.normalScale.x:0)}}});if(m.map)m.map.anisotropy=8;fets.set(cl,q)}return q}
 // moviments gravats d'una persona (persones/<model>.json, fets amb eines/moviments.mjs). De l'editor només queda el de quiet
 function clips(J){return Object.entries(J).map(([n,c])=>{const N=c.p.length/3,t=Float32Array.from({length:N},(_,i)=>i/(N-1)*c.d);return new THREE.AnimationClip(n,c.d,[...Object.entries(c.q).map(([b,q])=>new THREE.QuaternionKeyframeTrack(b+'.quaternion',t,q)),new THREE.VectorKeyframeTrack('pelvis.position',t,c.p)])})}
 const models=new Map();export const model=n=>{if(!models.has(n))models.set(n,Promise.all([new GLTFLoader().loadAsync(`persones/${n}.glb`),fetch(`persones/${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})]).then(([g,m])=>({scene:g.scene,m,animations:[...g.animations.filter(a=>a.name=='idle'),...clips(m)]})));return models.get(n)};
@@ -27,7 +28,7 @@ const az=()=>Math.random()*2-1; // atzar entre -1 i 1
 // atzar: quant canvia cada passa. mirades: cada quant gira el cap (0: mai)
 export const ESTIL={atzar:1,mirades:1};
 export class Persona{
- constructor(sc,g){const o=this.o=clone(g.scene),treu=[];o.rotation.order='YXZ';o.traverse(m=>{if(!m.isMesh)return;if(m.material.transparent)return treu.push(m);m.material=vesteix(m.material);m.frustumCulled=false;m.layers.enable(1);OMBRES.push(m)});for(const m of treu)m.removeFromParent();
+ constructor(sc,g,color){const o=this.o=clone(g.scene),treu=[];o.rotation.order='YXZ';o.traverse(m=>{if(!m.isMesh)return;if(m.material.transparent)return treu.push(m);m.material=vesteix(m.material,color);m.frustumCulled=false;m.layers.enable(1);OMBRES.push(m)});for(const m of treu)m.removeFromParent();
   this.b={};for(const n of OSSOS)this.b[n]=o.getObjectByName(n);this.dits=this.fesDits();this.base=[...new Set([...Object.values(this.b),...this.dits.map(d=>d[0])])].filter(Boolean).map(b=>[b,b.quaternion.clone(),new QT(),b.quaternion.clone()]);sc.add(o);
   this.mx=new THREE.AnimationMixer(o);this.a={};this.m=g.m;for(const c of g.animations){const a=this.a[c.name]=this.mx.clipAction(c);a.play();a.setEffectiveWeight(c.name=='idle'?1:0)}
   // w velocitat suau, ai a l'aire, gi i em inclinació en girar i en accelerar, aj ajupit en caure, cy/cp cap, t rellotge
@@ -45,6 +46,7 @@ export class Persona{
  // gira un os al voltant d'un eix del cos (X: esquerra, Y: amunt, Z: endavant), sigui quina sigui la postura que ja té
  os(n,eix,a){if(Math.abs(a)<1e-4)return;const b=this.b[n];b.parent.getWorldQuaternion(q0);v0.copy(eix).applyQuaternion(this.o.quaternion).applyQuaternion(q0.invert());b.quaternion.premultiply(q1.setFromAxisAngle(v0,a))}
  // angle endavant (+) o enrere (−) d'un segment, vist de costat
+ treu(){const o=this.o;o.removeFromParent();this.mx.stopAllAction();o.traverse(m=>{if(!m.isMesh)return;const i=OMBRES.indexOf(m);if(i>=0)OMBRES.splice(i,1);m.skeleton?.dispose()})}
  cap(a,b){this.b[a].getWorldPosition(v0);this.b[b].getWorldPosition(v1).sub(v0).applyQuaternion(q0.copy(this.o.quaternion).invert());return Math.atan2(v1.z,-v1.y)}
  baix(n){return Math.min(this.b['foot_'+n].getWorldPosition(v0).y-.07,this.b['ball_'+n].getWorldPosition(v1).y)}
  // v: metres per segon. gambada: metres per passa corrent de ple (la mateixa que marca les passes del jugador). aire: mentre salta.

@@ -1,0 +1,14 @@
+{
+  // Servidor de curses: Cloudflare Workers + Durable Objects (pla gratuït). En local: npm run local
+  "name": "orientacio",
+  "main": "servidor/index.js",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [
+    { "name": "LLISTA", "class_name": "Llista" },
+    { "name": "CURSA", "class_name": "Cursa" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Llista", "Cursa"] }],
+  "dev": { "port": 8743, "ip": "127.0.0.1" }
+}
