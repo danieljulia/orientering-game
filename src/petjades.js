@@ -9,16 +9,16 @@ export function fesPetjades(sc,tem,{gambada,tapa}){
  const A=new THREE.InstancedBufferAttribute(new Float32Array(NM*4),4),B=new THREE.InstancedBufferAttribute(new Float32Array(NM*3),3);A.setUsage(THREE.DynamicDrawUsage);B.setUsage(THREE.DynamicDrawUsage);G.setAttribute('aP',A);G.setAttribute('aQ',B);G.instanceCount=0;
  const uCob={value:0},m=mat({uni:{uCob},vs:`attribute vec4 aP;attribute vec3 aQ;uniform float uCob;varying vec3 vP;varying vec2 vU,vD;varying vec3 vQ;varying float vA;void main(){float c=cos(aP.z),s=sin(aP.z);vec2 o=vec2(position.x*c+position.z*s,-position.x*s+position.z*c)+aP.xy;float d=length(o-uCam.xz);vA=(1.-smoothstep(${(LLUNY*.7).toFixed(1)},${LLUNY.toFixed(1)},d))*(1.-smoothstep(0.,${tapa.toFixed(1)},uCob-aQ.x))*aQ.z;
   vU=vec2(position.x*aP.w,-position.z)*.88;vD=vec2(c,s);vQ=vec3(aQ.y,mapa(o).y,aP.w);vP=vec3(o.x,mapa(o).x+aQ.y*.04+.006+d*.0012,o.y);gl_Position=vA>.01?projectionMatrix*viewMatrix*vec4(vP,1.):vec4(2.,2.,2.,1.);}`,
-  // fons(p): 1 al fons de la petjada, 0 a la neu sencera. La sola té puntera, pont estret i taló, i tacs
+  // fons(p): 1 al fons de la petjada, 0 a la neu sencera. La neu és pols: no guarda el dibuix de la sola, les vores s'esllavissen i en queda un clot tou amb una mica de neu escampada al voltant
   fs:`varying vec3 vP;varying vec2 vU,vD;varying vec3 vQ;varying float vA;
   float sola(vec2 p){p.x-=.012*sin((p.y+.14)*11.);float t=clamp((p.y+.14)/.28,0.,1.),a=mix(.036,.050,smoothstep(.30,.75,t))-.009*smoothstep(.22,.38,t)*smoothstep(.62,.45,t);vec2 q=vec2(p.x,p.y-clamp(p.y,-.14+.034,.14-.046));return length(vec2(q.x*(.044/a),q.y))-.044;}
-  float alt_(vec2 p,float r){float d=sola(p)+r;float f=smoothstep(.006,-.010,d);float tac=smoothstep(.25,.6,sin(p.y*210.+abs(p.x)*60.))*smoothstep(-.004,-.014,d);return -f+.22*tac+.32*smoothstep(.0,.012,d)*smoothstep(.042,.012,d);}
-  void main(){float d0=length(uCam-vP),fi=smoothstep(14.,5.,d0);vec4 n=texture2D(uN,vP.xz*2.3);float r=(n.g-.5)*.014,e=.004;float h=alt_(vU,r),hx=alt_(vU+vec2(e,0.),r)-h,hy=alt_(vU+vec2(0.,e),r)-h;
-   vec3 L=normalize(vec3(-hx/e*.026*vQ.z,1.,hy/e*.026));vec3 N=vec3(L.x*vD.x+L.z*vD.y,L.y,-L.x*vD.y+L.z*vD.x);float fo=clamp(-h,0.,1.),vo=clamp(h*3.,0.,1.);
-   float al=max(smoothstep(.02,.35,fo),vo*.75*fi)*vA;
+  float alt_(vec2 p,float r){float d=sola(p)+r;return -smoothstep(.016,-.028,d)+.20*smoothstep(-.004,.016,d)*smoothstep(.050,.016,d);}
+  void main(){float d0=length(uCam-vP),fi=smoothstep(14.,5.,d0);vec4 n=texture2D(uN,vP.xz*2.3);vec4 n2=texture2D(uN,vP.xz*7.);float r=(n.g-.5)*.030+(n2.b-.5)*.016,e=.007;float h=alt_(vU,r),hx=alt_(vU+vec2(e,0.),r)-h,hy=alt_(vU+vec2(0.,e),r)-h;
+   vec3 L=normalize(vec3(-hx/e*.026*vQ.z,1.,hy/e*.026));L=normalize(L+vec3(n2.r-.5,0.,n2.a-.5)*.22*fi);vec3 N=vec3(L.x*vD.x+L.z*vD.y,L.y,-L.x*vD.y+L.z*vD.x);float fo=clamp(-h,0.,1.),vo=clamp(h*3.,0.,1.);
+   float al=max(smoothstep(.0,.40,fo),vo*.6*fi)*vA;
    // als corriols, on la neu ja és trepitjada, i al gel net es marquen menys
    al*=mix(.40,1.,smoothstep(.30,.72,vQ.y));if(vQ.x>.5){vec4 a=textureLod(uN,vP.xz*.045,0.),b=texture2D(uN,vP.xz*.21);al*=.75*smoothstep(.47,.60,a.r*.65+b.g*.35);}
-   vec3 c=mix(NEU,NEU*vec3(.36,.45,.58),fo);gl_FragColor=vec4(llum(c,N,vP,mix(1.,.5,fo),0.,0.,1.),al);}`});
+   vec3 c=mix(NEU,NEU*vec3(.55,.63,.75),fo);gl_FragColor=vec4(llum(c,N,vP,mix(1.,.70,fo),0.,0.,1.),al);}`});
  m.transparent=true;m.depthWrite=false;m.side=THREE.DoubleSide;m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-4;const o=new THREE.Mesh(G,m);o.frustumCulled=false;o.matrixAutoUpdate=false;o.renderOrder=6;o.visible=false;sc.add(o);
  const envia=(i,k)=>{const j=i*7;A.setXYZW(k,H[j],H[j+1],H[j+2],H[j+3]);B.setXYZ(k,H[j+4],H[j+5],H[j+6])};
  // les de prop, de la més nova a la més vella
