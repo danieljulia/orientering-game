@@ -10,7 +10,8 @@
     "moviments": "node eines/moviments.mjs",
     "llacs": "node eines/llacs.mjs",
     "local": "npm run build && wrangler dev",
-    "prova": "node eines/prova-servidor.mjs"
+    "prova": "node eines/prova-servidor.mjs",
+    "publica": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "esbuild": "^0.28.2",
