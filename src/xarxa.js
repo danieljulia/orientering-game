@@ -1,6 +1,6 @@
 // Connexió amb el servidor de curses: si cau, s'hi torna a connectar sola
 export class Linia{
- constructor(cami,{obre,rep,estat}){Object.assign(this,{url:new URL(cami,location.href.replace(/^http/,'ws')).href,obre,rep,estat,viva:true,intents:0,ok:false});this.connecta();
+ constructor(cami,{obre,rep,estat}){Object.assign(this,{url:new URL(cami,document.baseURI).href.replace(/^http/,'ws'),obre,rep,estat,viva:true,intents:0,ok:false});this.connecta();
   // un senyal cada 10 segons. Si l'anterior no ha tingut resposta, la connexió és morta encara que no ho sembli
   this.pols=setInterval(()=>{if(!this.ok)return;if(this.espera){this.w.close();return this.cau(this.w)}this.espera=true;this.w.send('ping')},10000);this.desp=()=>{if(!this.ok&&this.viva){clearTimeout(this.tm);this.connecta()}};addEventListener('online',this.desp)}
  connecta(){const w=this.w=new WebSocket(this.url);this.espera=false;w.onopen=()=>{if(w!==this.w)return w.close();this.ok=true;this.obre?.();};w.onmessage=e=>{if(w!==this.w)return;this.espera=false;if(e.data=='pong')return;this.intents=0;this.estat?.(true);this.rep(JSON.parse(e.data))};w.onclose=()=>this.cau(w)}

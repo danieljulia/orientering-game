@@ -397,3 +397,5 @@ No s’han pogut llegir els resultats. Mira si tens connexió. | No se han podid
 {0} corredors classificats. Si hi ha empat a punts, guanya qui ha trigat menys. | {0} corredores clasificados. Si hay empate a puntos, gana quien ha tardado menos. | {0} runners ranked. If points are tied, the faster runner wins. | {0} löpare i listan. Vid lika poäng vinner den som var snabbast.
 Encara no s’ha classificat ningú. Pots ser el primer. | Todavía no se ha clasificado nadie. Puedes ser el primero. | Nobody is ranked yet. You could be the first. | Ingen finns i listan än. Du kan bli först.
 Aquest dia no es va classificar ningú. | Ese día no se clasificó nadie. | Nobody was ranked that day. | Ingen kom med i listan den dagen.
+Fita {0} | Baliza {0} | Control {0} | Kontroll {0}
+Fita {0}, ja marcada | Baliza {0}, ya marcada | Control {0}, already marked | Kontroll {0}, redan stämplad

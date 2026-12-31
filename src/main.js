@@ -38,6 +38,7 @@ function musica(){so&&so.musica(!document.hidden&&['inici','curses','sala'].incl
 function treuRivals(){if(!riv)return;riv=null;multi.virtuals([]);tercera&&vesteix()}
 // cap on mires, al centre de la brúixola
 // --- partida d'aprenentatge (escola.js)
+const VEU=12; // metres des d'on es llegeix el número d'una fita
 let abans=null;const esco=new Escola({E,P:()=>P,tac:()=>tac,mapa:()=>mapa,caminar:C.velocitat.caminar,abast:ABAST,be:()=>so&&so.pip(C.so.pips*.7,1180,.12),surt:()=>surtEscola()});
 function comencaEscola(){engega();$('apren').textContent=T('Preparant…');setTimeout(()=>{$('apren').textContent=T('Aprèn a jugar');abans=es;carrega(ESCOLA);vis.z=2.4;vis.cx=122;vis.cz=74;lleg(false);esco.comenca();fase('joc');hud();if(!tac)agafa()},30)}
 // torna al bosc que hi havia triat
@@ -133,7 +134,10 @@ function camina(dt){let f=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0),s=(K
  E.salt+=((dm<.55?.72:0)-E.salt)*Math.min(1,dt*7);
  // què hi ha a tocar
  prop=null;const h=(a,b)=>Math.hypot(a-E.x,b-E.z);for(const q of es.fites)if(P.fetes[q[0]]===undefined&&h(q[1],q[2])<ABAST)prop=q;if(!prop&&P.ordre.length&&h(...es.sortida)<ABAST+.6)prop='sortida';
- const t=prop=='sortida'?T`Acaba: ${total()} punts`:prop?T`Marca la fita ${prop[0]}`:'';mostra('eti',!!t&&!tac);mostra('tpi',!!t);if(t){$('etx').textContent=t;$('tpi').textContent=t}}
+ const t=prop=='sortida'?T`Acaba: ${total()} punts`:prop?T`Marca la fita ${prop[0]}`:'';
+ // de prop, però encara no a tocar, es llegeix el número de la fita. Si ja és marcada, també ho diu
+ let fv=null,dv=VEU;if(!t)for(const q of es.fites){const d=h(q[1],q[2]);if(d<dv){dv=d;fv=q}}const num=fv?P.fetes[fv[0]]===undefined?T`Fita ${fv[0]}`:T`Fita ${fv[0]}, ja marcada`:'';
+ mostra('eti',t?!tac:!!num);mostra('etk',!!t);mostra('tpi',!!t);if(t||num)$('etx').textContent=t||num;if(t)$('tpi').textContent=t}
 // --- qualitat automàtica
 const NIV=TACT?[[.6,.05],[.75,.08],[.9,.12],[1.1,.18],[1.35,.25],[1.6,.36]]:[[.55,.30],[.7,.5],[.85,.75],[1,1],[1.35,1],[1.7,1]];let fov0=66,niv=clamp(desat.qual??(TACT?2:3),0,5)|0,sost=5,mt=0,mn=0,be=0,ant=0,pau=1;
 function mida(){const w=innerWidth,h=innerHeight,e=Math.min(NIV[niv][0],Math.max(1,devicePixelRatio)),k=Math.min(1,Math.sqrt(4.2e6/(w*h*e*e)))*e;r.setPixelRatio(1);r.setSize(Math.max(2,w*k|0),Math.max(2,h*k|0),false);cam.aspect=w/h;fov0=w<h?78:66;cam.fov=fov0;cam.updateProjectionMatrix();post.mida(Math.max(2,w*k|0),Math.max(2,h*k|0));aig.mida(h*k,fov0);densitat(NIV[niv][1]);vis.posa()}

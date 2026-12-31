@@ -26,7 +26,8 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - Fora del mapa el bosc continua: a partir d'un marge (`limits` de `config.js`) surt un avís amb la direcció i els metres per tornar-hi.
 - Els blocs erràtics (roques grans amb molsa) es col·loquen a `src/mon.js` (`blocs`) i es modelen a `src/arbres.js`.
 - `src/textos.txt`: tots els textos, una línia per text en català, castellà, anglès i suec. El català fa de clau. `npm run textos` avisa si en falta cap.
-- `src/idioma.js`: tria l'idioma (`?lang=sv`, el que s'ha triat a l'inici o el del navegador) i tradueix la pàgina. `src/t.js` té el que canvia amb l'idioma: lletres de la brúixola, dates i noms dels rivals virtuals.
+- Cada idioma té la seva adreça: `/ca/`, `/es/`, `/en/` i `/sv/`. `build.mjs` en fa les pàgines ja traduïdes a partir de `src/index.html`, amb els metatags. L'arrel (`/`) porta a l'idioma triat o al del navegador i conserva els paràmetres de l'enllaç.
+- `src/idioma.js`: els textos que escriu el joc, en l'idioma de la pàgina, i el selector. `src/t.js` té el que canvia amb l'idioma: lletres de la brúixola, dates i noms dels rivals virtuals.
 - `src/escola.js`: la partida d'aprenentatge («Aprèn a jugar»), un pas cada vegada.
 - `src/dia.js` i `servidor/dia.js`: la cursa del dia, amb un sol intent que compta, el rànquing sencer de cada dia i els reptes d'un enllaç (`?dia=…` o `?escenari=…`, amb `&punts=…&segons=…`).
 - `servidor/dies.json`: els boscos de la cursa del dia, un any sencer. Es refan amb `npm run dies`; el primer dia és a `PRIMER`, a `servidor/dia.js`.
@@ -34,7 +35,7 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/bots.js`: els rivals virtuals de quan es juga sol (rutes, estratègia, cansament i errors). `npm run bots` en simula curses per ajustar els nivells; els números són a dalt de tot de l'arxiu i a `rivals`, a `config.js`.
 - Xat de les curses amb altres: tecla T durant la cursa (bombolla sobre el cap) i conversa a la sala. Passa pel servidor i no es desa.
 - `src/musica.js`: la música de l'inici, sintetitzada amb codi. El volum i els pips del compte enrere són a `so`, a `config.js`.
-- `src/portada.jpg` i `src/icona.png`: imatges per als enllaços compartits i per a la pantalla d'inici del mòbil.
+- `src/portada-ca.jpg` (i `-es`, `-en`, `-sv`) i `src/icona.png`: imatges per als enllaços compartits i per a la pantalla d'inici del mòbil.
 - `src/repeticio.js`: la repetició al mapa, amb tots els corredors alhora, a la pantalla de resultats.
 - `src/temps.js`: la pluja (la mateixa del Caçador de bolets). Plou en una de cada deu partides; es canvia a `pluja` de `config.js`, i `?temps=pluja` a l'adreça la força per provar-la.
 - `src/xoc.js`: el cop i la queixa quan es topa amb un arbre, una roca o un altre corredor (cada queixa es fa nova, amb la veu del personatge), i la respiració quan es cansa, fets amb codi.
