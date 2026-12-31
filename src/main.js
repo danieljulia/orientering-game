@@ -34,7 +34,7 @@ function obreMapa(v,mut){mapa=v;mostra('mapa',v);document.body.classList.toggle(
 const gira=()=>{vis.gira=!vis.gira;$('mgi').setAttribute('aria-pressed',vis.gira);if(!vis.gira)vis.frame(0);vis.posa()};
 function avisa(t,k=''){const m=$('mes');m.textContent=t;m.className=k;void m.offsetWidth;m.classList.add('v')}
 function marca(f){const[c,,,p,d]=f;P.fetes[c]=P.t;P.ordre.push(c);pintaTraç($('mt'),W,es,P.fetes);hud();so&&so.exit(P.ordre.length==es.fites.length);avisa(`Fita ${c}: +${p} punts`,'be');if(cur)multi.fita(f);if(P.ordre.length==es.fites.length)setTimeout(()=>E.fase=='joc'&&avisa('Les tens totes! Torna a la sortida'),2200)}
-function musica(){const v=desat.musica!==false;$('bmu').textContent=v?'Música: engegada':'Música: apagada';so&&so.musica(v&&!document.hidden&&['inici','curses','sala'].includes(E.fase)?C.so.musica:0)}
+function musica(){so&&so.musica(!document.hidden&&['inici','curses','sala'].includes(E.fase)?C.so.musica:0)}
 function treuRivals(){if(!riv)return;riv=null;multi.virtuals([]);tercera&&vesteix()}
 // cap on mires, al centre de la brúixola
 const RUMBS=['N','NE','E','SE','S','SO','O','NO'];
@@ -63,16 +63,16 @@ const LLOC=$('esc');for(const e of ESCENARIS){const b=document.createElement('bu
 // rivals virtuals: quants i de quin nivell
 const quants=()=>clamp(desat.riv??3,0,5)|0;function pintaRiv(){for(const b of document.querySelectorAll('#rvq button'))b.setAttribute('aria-pressed',+b.dataset.q==quants());for(const b of document.querySelectorAll('#rvn button'))b.setAttribute('aria-pressed',b.dataset.n==(desat.niv||'facil'));mostra('rvn',quants()>0)}
 for(let q=0;q<6;q++){const b=document.createElement('button');b.type='button';b.dataset.q=q;b.textContent=q||'Cap';b.onclick=()=>{desat.riv=q;desa();pintaRiv()};$('rvq').append(b)}for(const[n,t]of NIVELLS){const b=document.createElement('button');b.type='button';b.dataset.n=n;b.textContent=t;b.onclick=()=>{desat.niv=n;desa();pintaRiv()};$('rvn').append(b)}pintaRiv();
-const engega=()=>{if(!so){so=new So();so.temps=tem}so.mou();musica()};
+const engega=()=>{if(!so){so=new So();so.temps=tem;if(desat.mut)so.mut(true)}so.mou();musica()};
 // música només abans de jugar. Els navegadors no deixen sonar res fins al primer clic o tecla
 for(const t of['click','keydown'])addEventListener(t,function f(e){if(e.key=='Escape')return;for(const q of['click','keydown'])removeEventListener(q,f,true);if(!so&&!$('entra').hidden)setTimeout(()=>{if(E.fase!='joc')engega()})},true);
 document.addEventListener('visibilitychange',()=>musica());
-$('bmu').onclick=()=>{desat.musica=desat.musica===false;desa();musica()};
 $('apren').onclick=comencaEscola;novell();
 $('entra').onclick=()=>{engega();if(tac&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});P.t=-4.99;if(quants()){riv=new Rivals(quants(),desat.niv||'facil',es,V,EN,XO,C.rivals);multi.virtuals(riv.L);tercera&&vesteix();riv.L.forEach(b=>b.diu=(q,c)=>multi.diuVirtual(b,q=='fita'?`ha trobat la ${c}`:'ha arribat',q!='fita'))}
  fase('joc');so.mou();hud();obreMapa(true);cv.focus({preventScroll:true})};
 $('cont').onclick=juga;$('plega').onclick=()=>acaba(false);$('nou').onclick=()=>{if(es.escola)return surtEscola();if(multi.nou())return;carrega(es);fase('inici')};$('ambal').onclick=()=>multi.curses();let segur=0;$('bplega').onclick=()=>{if($('bplega').textContent=='Abandona la cursa')$('bplega').textContent='Segur? No et classificaràs';else multi.plega()};$('bmap').onclick=()=>obreMapa(!mapa);$('txat').onclick=()=>multi.obreXat();$('mtan').onclick=()=>obreMapa(false);$('mgi').onclick=gira;const lleg=v=>{mostra('lleg',v);$('mll').setAttribute('aria-pressed',v);document.body.classList.toggle('amblleg',v)};const llegIni=()=>lleg(matchMedia('(min-width:1100px) and (min-height:680px)').matches&&!desat.senseLleg);llegIni();$('mll').onclick=()=>{const v=$('lleg').hidden;desat.senseLleg=v?0:1;desa();lleg(v)};$('taj').onclick=()=>{desat.ajuda=1;desa();mostra('ajuda',false);if(!mapa)agafa()};$('tpau').onclick=()=>fase('pausa');
-const fesSo=()=>{if(!so)return;so.mut(!so.muted);$('bso').textContent=so.muted?'So: apagat (N)':'So: engegat (N)'};$('bso').onclick=fesSo;
+// el so general (música inclosa) es recorda d'una vegada a l'altra
+const pintaSo=()=>document.querySelectorAll('.bso').forEach(b=>{b.setAttribute('aria-pressed',!desat.mut);b.onclick=fesSo}),fesSo=()=>{desat.mut=desat.mut?0:1;desa();so&&so.mut(!!desat.mut);pintaSo()};pintaSo();
 let prop=null;function pica(){if(E.fase!='joc'||!prop)return;if(prop=='sortida'){if(P.ordre.length)acaba(true)}else marca(prop)}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.code;if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(E.fase=='joc'&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(e.repeat)return;if(k=='KeyN')return fesSo();
  if(E.fase=='joc'){K[k]=1;if(k=='KeyM')obreMapa(!mapa);else if(k=='KeyV')canviaVista();else if(k=='KeyE')pica();else if(k=='Space')salta();else if(k=='KeyR'){corre=!corre;avisa(corre?'Corres sempre':'Camines')}else if(k=='KeyO'){if(mapa)gira()}else if(k=='KeyH'){desat.ajuda=desat.ajuda?0:1;desa();mostra('ajuda',!desat.ajuda&&!es.escola)}else if(k=='KeyT'&&cur){e.preventDefault();multi.obreXat()}else if(k=='KeyP')fase('pausa');else if(k=='Escape'&&!lock)mapa?obreMapa(false):fase('pausa')}
