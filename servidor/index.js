@@ -90,10 +90,12 @@ export class Cursa extends DurableObject{
  // --- cursa
  async inicia(){const S=this.S;if(this.dins().filter(j=>this.viu(j.id)).length<2)return this.a(S.creador,{t:'avis',text:'Cal que hi hagi algú més connectat per començar.'});
   for(const j of Object.values(S.J))if(j.estat!='dins'){if(j.estat=='demana')this.fora(j.id,'comencada');delete S.J[j.id]}
-  S.fase='cursa';S.inici=Date.now()+COMPTE;this.R={};this.pos={};for(const j of this.dins()){Object.assign(j,{fetes:{},ordre:[],m:0});delete j.fi;delete j.plega;const l=lloc(ESC[S.escenari],j.lloc);this.pos[j.id]=[...l,S.inici,60];this.R[j.id]=[l.map(Math.round)]}
+  S.fase='cursa';S.inici=Date.now()+COMPTE;this.R={};this.pos={};for(const j of this.dins()){Object.assign(j,{fetes:{},ordre:[],m:0});delete j.fi;delete j.plega;const l=lloc(ESC[S.escenari],j.lloc);this.pos[j.id]=[...l,S.inici,60];this.R[j.id]=[[...l.map(Math.round),0]]}
   await this.desaR();await this.canvi()}
  // la posició compta si s'hi pot haver arribat corrent: cada segon dona dret a uns metres, i se'n poden acumular (una connexió que va a batzegades)
- val(j,x,z){const a=Date.now(),p=this.pos[j.id];if(!p||a<this.S.inici-500)return false;const M=Math.min(VMAX*90,p[3]+VMAX*Math.max(0,a-p[2])/1000),d=Math.hypot(x-p[0],z-p[1]);p[2]=a;if(d>M){p[3]=M;return false}p[0]=x;p[1]=z;p[3]=M-d;j.m+=d;const r=this.R[j.id],u=r[r.length-1];if(Math.hypot(u[0]-x,u[1]-z)>5&&r.length<4000)r.push([Math.round(x),Math.round(z)]);return true}
+ // el recorregut porta l'hora de cada punt, en dècimes de segon, per a la repetició. Si algú ha estat quiet, també s'apunta fins quan
+ dec(a){return Math.max(0,Math.round((a-this.S.inici)/100))}
+ val(j,x,z){const a=Date.now(),p=this.pos[j.id];if(!p||a<this.S.inici-500)return false;const M=Math.min(VMAX*90,p[3]+VMAX*Math.max(0,a-p[2])/1000),d=Math.hypot(x-p[0],z-p[1]),ab=[Math.round(p[0]),Math.round(p[1]),this.dec(p[2])];p[2]=a;if(d>M){p[3]=M;return false}p[0]=x;p[1]=z;p[3]=M-d;j.m+=d;const r=this.R[j.id],u=r[r.length-1];if(Math.hypot(u[0]-x,u[1]-z)>5&&r.length<4000){if(ab[2]-u[2]>25)r.push(ab);r.push([Math.round(x),Math.round(z),this.dec(a)])}return true}
  // [rellotge, x, z, alçada, cos, mirada, velocitat, marques]
  mou(id,m){const S=this.S,j=S?.J[id];if(!j||S.fase!='cursa'||j.estat!='dins'||j.fi||j.plega||m.length!=8)return;const v=[num(m[0],1e5),num(m[1],LIM),num(m[2],LIM),num(m[3],5),num(m[4],1e3),num(m[5],1e3),num(m[6],20),num(m[7],7)];if(v.includes(null)||Date.now()<S.inici-500)return;
   if(!this.val(j,v[1],v[2])){const p=this.pos[id];return this.a(id,{t:'enrere',x:p[0],z:p[1]})}this.tots(['p',id,...v],id);if(Date.now()-this.des>CADENCA)return this.desaR()}

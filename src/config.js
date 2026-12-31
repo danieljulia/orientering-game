@@ -32,6 +32,8 @@ window.CONFIG = {
     aturada: 0.7,       // segons que quedes aturat si hi topes corrent (0: no t'atures)
     aturadaCorredor: 0.45, // el mateix, si topes amb un altre corredor
     descans: 2.5,       // segons que han de passar perquè un corredor et torni a aturar
+    frenada: 0.9,       // segons que perds el ritme si fregues un tronc prim (corrent, camines; caminant, t'atures)
+    queixes: 0.4,       // en quants dels xocs es queixa: 0 mai, 0.4 quatre de cada deu, 1 sempre
     cop: 1,             // volum del cop (0: sense)
     queixa: 1,          // volum de la queixa (0: sense)
     veus: {             // to de la veu de cada personatge, en hertz: 110 greu, 150 mitjà, 220 agut
@@ -53,6 +55,12 @@ window.CONFIG = {
   // Sortir del mapa: el bosc continua, però surt un avís amb una fletxa per tornar-hi
   limits: {
     marge: 10,          // metres que te'n pots apartar abans que surti l'avís
+  },
+
+  // Sons de fora del joc (0: sense)
+  so: {
+    musica: 0.35,       // volum de la música de l'inici i de la sala
+    pips: 0.3,          // volum dels pips del compte enrere
   },
 
   // Saltar (espai). Els troncs caiguts més gruixuts demanen uns 0.6 metres

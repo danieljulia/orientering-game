@@ -1,5 +1,5 @@
 // So del bosc: tot són gravacions CC0 o CC BY (vegeu sons/CREDITS.md), situades en l'espai al voltant del caminant
-import EF from'../sons/efectes.mp3';import VE from'../sons/vent.mp3';import OC from'../sons/ocells.mp3';import MAPA from'../sons/mapa.json';import{clamp,lerp,noise,sm}from'./mon.js';import{cop,queixa,ale,xip,gemec}from'./xoc.js';
+import{peca}from'./musica.js';import EF from'../sons/efectes.mp3';import VE from'../sons/vent.mp3';import OC from'../sons/ocells.mp3';import MAPA from'../sons/mapa.json';import{clamp,lerp,noise,sm}from'./mon.js';import{cop,queixa,ale,xip,gemec}from'./xoc.js';
 const r=Math.random,R=(a,b)=>a+(b-a)*r(),bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 // nom: [pes, distància mínima, màxima, alçada, volum, repeticions]
 const FAUNA={cargolet:[2.4,9,24,1,.55,1],pinsa:[3.0,14,38,9,.60,3],picot:[2.2,28,70,9,.9,2],corb:[1.1,50,110,30,1.3,2],gaig:[1.3,25,60,11,.8,1],esquirol:[1.0,12,28,8,.55,1],mallerenga:[1.8,9,22,4,.55,1],petita:[2.0,9,24,6,.5,1],blava:[1.8,9,22,5,.5,1],plomall:[1.8,8,20,3,.5,1],pitroig:[2.0,8,20,2,.5,1],cucut:[1.0,70,130,14,1.5,2],cabirol:[.45,60,110,1,1.4,3],senglar:[1.3,22,50,.5,.95,2],gripau:[1.6,4,12,.1,.6,3],animal:[1.5,11,22,.2,.40,1],branca:[.8,14,32,.3,.35,1],cruix:[1.2,8,25,7,.5,1]};
@@ -41,13 +41,20 @@ export class So{constructor(){const A=this.a=new(window.AudioContext||window.web
  mostra(k,d,v,w,pan,eco,on){const A=this.a,fes=()=>{const x=d(),b=A.createBuffer(1,x.length,A.sampleRate);b.copyToChannel(x,0);return b},b=k?this.fets[k]||=fes():fes(),s=A.createBufferSource(),g=A.createGain(),p=on?A.createPanner():A.createStereoPanner(),e=A.createGain();s.buffer=b;s.playbackRate.value=R(.95,1.06);g.gain.value=v;if(on){p.panningModel='HRTF';p.distanceModel='inverse';p.refDistance=4;p.positionX.value=on[0];p.positionY.value=on[1];p.positionZ.value=on[2]}else p.pan.value=pan;e.gain.value=eco;s.connect(g).connect(p).connect(this.out);p.connect(e).connect(this.eco);s.start(A.currentTime+w);s.onended=()=>setTimeout(()=>{p.disconnect();e.disconnect()},2500)}
  // queixa: cada una es fa nova, i no surten les dues últimes
  diu(fort,cos,v,w,to,on){const q=gemec(fort,cos,this.dites||=[]);if(!q)return;this.dites=[q[0],...this.dites].slice(0,2);const S=this.a.sampleRate;this.mostra(null,()=>queixa(S,q[0],to,q[1]),v*R(.8,1.1)*(q[0]=='uf'||q[0]=='buf'||q[0]=='hng'?1.15:1),w,0,.12,on)}
- altre(x,y,z,to,X){if(this.muted)return;this.fets||={};const S=this.a.sampleRate;this.mostra('cos',()=>cop(S,'cos'),.5*X.cop,0,0,.2,[x,y,z]);this.diu(true,false,.6*X.queixa,R(.05,.14),to,[x,y,z])}
+ altre(x,y,z,to,X){if(this.muted)return;this.fets||={};const S=this.a.sampleRate;this.mostra('cos',()=>cop(S,'cos'),.5*X.cop,0,0,.2,[x,y,z]);if(r()<X.queixes)this.diu(true,false,.6*X.queixa,R(.05,.14),to,[x,y,z])}
+ // tronc prim: es frega i només s'esbufega
+ prim(pan,X,to){if(this.muted)return;this.fets||={};this.al=Math.max(this.al||0,.6);const S=this.a.sampleRate,q=r()<.5?'uf':'buf';this.toca('frec',.34*X.cop,R(1,1.2),{pan:pan*.5});this.mostra(null,()=>queixa(S,q,to,R(.6,.95)),.26*X.queixa*R(.8,1.1),R(.03,.08),0,.08)}
  topa(mat,fort,pan,X,to){if(this.muted)return;this.fets||={};this.al=Math.max(this.al||0,.75);const S=this.a.sampleRate;this.mostra(mat,()=>cop(S,mat),(fort?.85:.28)*X.cop,0,pan*.5,.25);this.toca('frec',(fort?.4:.15)*X.cop,R(.8,.95),{pan:pan*.5});if(fort&&mat=='tronc')this.toca('branca2',.2*X.cop,R(.8,1),{w:.03,pan:pan*.5});
-  this.diu(fort,mat=='cos',(fort?.5:.22)*X.queixa,fort?R(.05,.13):.12,to)}
+  if(r()<X.queixes)this.diu(fort,mat=='cos',(fort?.5:.22)*X.queixa,fort?R(.05,.13):.12,to)}
  // respiració: q (0 a 1) és el cansament; com més, més ràpida i més forta
  respira(dt,q,X,to){this.can=(this.can||0)+(q-(this.can||0))*(1-Math.exp(-dt*1.6));const c=this.can;this.al=(this.al||0)-dt;if(c<.04||this.muted||this.al>0)return;this.fets||={};const S=this.a.sampleRate,D=this.dins=!this.dins,per=lerp(2.5,1.02,c),k=(D?'in':'ex')+(r()*3|0)+to,v=lerp(.05,.6,c**1.3)*(D?.62:1)*R(.88,1.1)*X.respiracio;this.al=per*(D?.46:.54)*R(.95,1.06);if(v>0)this.mostra(k,()=>ale(S,D,to),v,0,0,.05)}
  // f: 0 trepitjar la vora, 1 córrer-hi o caure-hi
  aigua(f){if(this.muted)return;this.fets||={};const c=this.costat=-(this.costat||1),S=this.a.sampleRate,k='xi'+(f>.6?'f':'s')+(r()*4|0);this.mostra(k,()=>xip(S,f>.6),lerp(.16,.42,f)*R(.8,1.1),0,c*.10,.08)}
  cistell(){this.toca('cistell',.40,1,{pan:.1})}
  fase(f){if(f=='fitxa')this.toca('frec',.10,1.3)}
+ // música de l'inici: v és el volum; amb 0 s'apaga de mica en mica. Es calcula el primer cop que cal
+ musica(v){const A=this.a,T=A.currentTime;if(!v){const m=this.mus;this.mus=null;if(m){m.g.gain.setTargetAtTime(0,T,.18);m.s.stop(T+1.2)}return}if(this.mus)return;if(!this.pec){const S=24000,C=peca(S);this.pec=A.createBuffer(2,C[0].length,S);C.forEach((c,i)=>this.pec.copyToChannel(c,i))}
+  const s=A.createBufferSource(),g=A.createGain(),e=A.createGain();s.buffer=this.pec;s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(v,T,.5);e.gain.value=.25;s.connect(g).connect(this.out);g.connect(e).connect(this.eco);s.start();this.mus={s,g}}
+ // pip del compte enrere; l'últim és més agut i més llarg
+ pip(v,f=880,d=.09){if(this.muted||!v)return;const A=this.a,T=A.currentTime+.01,s=A.createOscillator(),g=A.createGain();s.type='triangle';s.frequency.value=f;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.005);g.gain.setValueAtTime(v,T+d);g.gain.exponentialRampToValueAtTime(.0005,T+d+.08);s.connect(g).connect(this.out);s.start(T);s.stop(T+d+.1)}
  mut(m){this.muted=m;this.out.gain.setTargetAtTime(m?0:1,this.a.currentTime,.15)}}
