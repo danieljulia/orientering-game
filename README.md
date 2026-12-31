@@ -1,7 +1,14 @@
-# Orientació al bosc (prototip)
+# Orientering game
 
-Joc d'orientació al navegador, per jugar sol o amb fins a 8 persones: mapa, brúixola, 10 fites amb punts i temps límit. El bosc ve del motor de `~/tmp/cacador-de-bolets/joc` (commit de la v20), copiat aquí; els canvis no tornen enrere.
+Joc d'orientació al navegador, per jugar sol o amb fins a 8 persones: mapa, brúixola, 10 fites amb punts i temps límit.
 
+**Juga-hi: https://orientacio.orientacio.workers.dev**
+
+El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljulia/cacador-de-bolets), copiat aquí.
+
+## Ordres
+
+- `npm install` baixa les dependències i `npm run local` engega el joc a http://localhost:8743.
 - `npm run build` crea `dist/` (`index.html` i `joc.js`).
 - `src/config.js` té els ajustos (velocitats, energia, efecte de córrer, xocs, salt i minuts). El joc el llegeix en obrir-se: n'hi ha prou de desar i recarregar. `dist/config.js` hi és un enllaç; per publicar `dist/` cal copiar-hi l'arxiu de debò (`cp -RL` o `tar -h`).
 - `npm run escenaris` torna a triar els escenaris i sobreescriu `src/escenaris.js`.
@@ -33,8 +40,12 @@ Com va una cursa: algú la crea (nom i bosc) i en queda com a creador; els altre
 - `wrangler.jsonc`: configuració de Cloudflare. `npm run publica` construeix el joc i el publica a https://orientacio.orientacio.workers.dev (cal haver fet `npx wrangler login`). Publicar talla un moment les connexions: millor quan no hi hagi cap cursa.
 - `persones/*.webp`: retrats dels quatre personatges. La samarreta es pinta del color de cada jugador.
 
-Crèdits dels sons a `sons/CREDITS.md` i de les textures a `tex/CREDITS.md`.
-
 ## Llacs
 
 Cada escenari té tres llacs, un de gros, un de mitjà i un de petit: `llacs:[[x, z, nivell]]` a `src/escenaris.js`. Són clots naturals plens fins a un nivell, lluny de fites i corriols. `npm run llacs` els torna a triar (les mides són a `MIDES`, a `eines/llacs.mjs`); cal fer-ho després de `npm run escenaris`. La riba i la fondària es calculen a `src/mon.js` i l’aigua es pinta a `src/aigua.js`. El reflex és aproximat: el cel de debò i una panoràmica d’arbres.
+
+## Crèdits
+
+- Sons: [sons/CREDITS.md](sons/CREDITS.md)
+- Textures: [tex/CREDITS.md](tex/CREDITS.md)
+- Models i moviments de persones: [persones/CREDITS.md](persones/CREDITS.md)
