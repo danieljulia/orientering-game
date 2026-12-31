@@ -3,7 +3,7 @@ import*as THREE from'three';import{ESCENARIS}from'./escenaris.js';import{alt}fro
 import{COLORS,PERSONATGES,MAXJ,lloc,punts,text,lleig}from'./normes.js';import{Linia,clau,recorda,oblida,pendent,prenPendent}from'./xarxa.js';
 const $=i=>document.getElementById(i),mostra=(i,v)=>$(i).hidden=!v,gir=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e&&a!='list'?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
-const NOMS={corredor:'Noi de cabell curt',corredora:'Noia amb cua',corredor2:'Noi amb afro',corredora2:'Noia de mitja melena'},RETARD=.25,VEU=140,ETI=40;
+const NOMS={corredor:'Noi castany de cabell curt',corredora:'Noia castanya amb trena',corredor2:'Noi pèl-roig',corredora2:'Noia rossa amb cua'},RETARD=.25,VEU=140,ETI=40;
 const MOTIU={rebutjat:'El creador no ha acceptat la teva sol·licitud.',noexisteix:'Aquesta cursa ja no existeix.',comencada:'Aquesta cursa ja ha començat.',plena:'Aquesta cursa és plena.',altra:'Has obert la cursa en una altra finestra.',marxat:'Ja havies sortit d’aquesta cursa.',nom:'Tria un altre nom de jugador.',dades:'Falten dades: revisa el nom i el personatge.'};
 const quin=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
 

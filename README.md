@@ -1,5 +1,7 @@
 # Orientering game
 
+<img src="src/logo.svg" alt="Logo: un pi que és també l'agulla d'una brúixola" width="140">
+
 Joc d'orientació al navegador, per jugar sol o amb fins a 8 persones: mapa, brúixola, 10 fites amb punts i temps límit.
 
 **Juga-hi: https://orientacio.orientacio.workers.dev**
@@ -38,7 +40,7 @@ Com va una cursa: algú la crea (nom i bosc) i en queda com a creador; els altre
 - `src/xarxa.js`: la connexió, que es refà sola, i la clau secreta que permet tornar a la cursa.
 - `src/multi.js`: pantalles i els altres corredors. Cada jugador envia la posició 5 cops per segon si es mou; els altres es dibuixen amb un quart de segon de retard perquè el moviment sigui suau.
 - `wrangler.jsonc`: configuració de Cloudflare. `npm run publica` construeix el joc i el publica a https://orientacio.orientacio.workers.dev (cal haver fet `npx wrangler login`). Publicar talla un moment les connexions: millor quan no hi hagi cap cursa.
-- `persones/*.webp`: retrats dels quatre personatges. La samarreta es pinta del color de cada jugador.
+- `persones/*.webp`: retrats dels quatre personatges. La dessuadora es pinta del color de cada jugador, i hi porta el logo del joc (`src/logo.svg`).
 
 ## Llacs
 
