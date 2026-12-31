@@ -58,6 +58,7 @@ window.CONFIG = {
     minim: 90,          // segons que dura, com a mínim
     maxim: 240,         // i com a màxim
     boira: 1,           // boira de l'hivern, més espessa quan neva: 0 sense, 1 una mica, 2 molta
+    tapa: 100,          // segons nevant de ple fins que una petjada queda tapada
   },
 
   // Sortir del mapa: el bosc continua, però surt un avís amb una fletxa per tornar-hi

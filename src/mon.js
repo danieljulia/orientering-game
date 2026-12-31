@@ -53,7 +53,8 @@ export function camp(x,z,fi=true){const c=cami(x,z),va=vora(x,z),pla=va<3?.15+.8
  if(va<3){const s=sm(-.1,1.5,va);O[1]=mol*s-(1-s);O[2]*=sm(.2,1.8,va);const j=1.07*sm(.50,.62,noise(x/6,z/6,90))*sm(-1.4,-.6,va)*sm(2.4,.8,va);O[3]=Math.max(O[3]*sm(-.2,.9,va)-.2*(1-s),j>.2?j:-1)}
  if(HIV){O[1]=1-c;O[2]*=.6;if(va<0)O[0]=Math.max(O[0],llacA(x,z).niv-.04)}
  return O}
-export const alt=(x,z)=>camp(x,z)[0];
+// on es toca de peus: a l'hivern, al damunt del gel
+export const alt=(x,z)=>{const h=camp(x,z)[0];return HIV&&vora(x,z)<0?h+.04:h};
 // --- referències del terreny: roques grosses, barraques de pedra seca i murs, també fets només de la llavor
 let trets=new Map();const deT=(k,f)=>{let v=trets.get(k);if(v===undefined){v=f();trets.set(k,v)}return v};
 export const CR=62,CB=190,CM=135,CG=46;
