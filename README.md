@@ -23,6 +23,7 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/terreny.js`: corbes de nivell, turons, clots i llocs on posar fites. Sense gràfics, també funciona amb Node.
 - `src/mapa.js`: dibuix del mapa i finestra per moure'l.
 - `src/fites.js`: model de les fites.
+- `src/estols.js`: tudons que s'aixequen al teu pas i tudons o grives que creuen el bosc, tots en un sol dibuix.
 - `src/fauna.js` i `src/animals.js`: esquirols, un gaig i mallerengues, del Caçador de bolets. Són només decoració: fugen de qui juga, no passen pel servidor i desapareixen si l'ordinador va just.
 - Fora del mapa el bosc continua: a partir d'un marge (`limits` de `config.js`) surt un avís amb la direcció i els metres per tornar-hi.
 - Els blocs erràtics (roques grans amb molsa) es col·loquen a `src/mon.js` (`blocs`) i es modelen a `src/arbres.js`.

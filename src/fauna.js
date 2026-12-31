@@ -1,6 +1,6 @@
 // Una mica de vida al bosc: esquirols, un gaig i un estol de mallerengues, que fugen quan t'hi acostes. Són els del Caçador de bolets
 // (animals.js és el mateix arxiu), però només aquests i amb menys capes de pèl, perquè costin poc. Cadascú veu els seus: no passen pel servidor
-import*as THREE from'three';import{TACT,U,mat}from'./llum.js';import{nou}from'./animals.js';import{alt,macro,bio,cella,cami,vora,TC,clamp,lerp,sm}from'./mon.js';
+import*as THREE from'three';import{TACT,U,mat}from'./llum.js';import{nou}from'./animals.js';import{fesEstols}from'./estols.js';import{alt,macro,bio,cella,cami,vora,TC,clamp,lerp,sm}from'./mon.js';
 const r=Math.random,R=(a,b)=>a+(b-a)*r(),PI=Math.PI,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),da=(a,b)=>{let d=(b-a)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;return d};
 const s_=Math.sin,c_=Math.cos;
 const X=V(),Y=V(),Z=V(),Mx=new THREE.Matrix4(),Q=new THREE.Quaternion();
@@ -18,12 +18,13 @@ const POS={
   const i=a.ajup||0,b=(g?.42:.50)-i*.75;P(a,0,0,0,b);P(a,8,0,0,-b);P(a,2,0,0,(g?-.10:-.06)+(a.tic>0?s_(a.tic*22)*.16:0));P(a,1,(a.incl||0),a.mira,-b*.75+(a.crit>0?.25:0)+i*-.35);P(a,9,0,0,a.crit>0?-.30-.15*s_(t*26):0)}};
 const MA={mallerenga:{hab:b=>Math.max(b[2],.50*b[1],.36*b[0])*(1-sm(.45,.9,b[3])),arb:'APR',h:[1,3.3],terra:.6,penja:.05,n:[2,4]}};
 const menaArb=t=>t.a<4||t.a==7||t.a==8?'A':t.a<7||t.a==16||t.a==17?'P':t.a==9?'':'R';
-export function fesFauna(sc,arb){let so=null;const L=[],F=arb.forma,N={esquirol:TACT?2:3,gaig:1,mallerenga:MA.mallerenga.n[TACT?0:1]},espera={esquirol:0,gaig:0,mallerenga:0};let ex=1e9,ez=0,per=1,cfx=0,cfz=-1;const calma=0;
+export function fesFauna(sc,arb){let so=null;const L=[],F=arb.forma,N={esquirol:TACT?2:3,gaig:TACT?1:2,mallerenga:MA.mallerenga.n[TACT?0:1]},espera={esquirol:0,gaig:0,mallerenga:0};let ex=1e9,ez=0,per=1,cfx=0,cfz=-1;const calma=0;
  // ombra suau a terra, desplaçada segons el sol
  const og=new THREE.PlaneGeometry(2,2,8,8).rotateX(-PI/2),NO=10,oA=new THREE.InstancedBufferAttribute(new Float32Array(NO*4),4),oB=new THREE.InstancedBufferAttribute(new Float32Array(NO*2),2);oA.setUsage(THREE.DynamicDrawUsage);const oi=new THREE.InstancedBufferGeometry();oi.index=og.index;oi.setAttribute('position',og.attributes.position);oi.setAttribute('iA',oA);oi.setAttribute('iB',oB);
  const om=mat({vs:`attribute vec4 iA;attribute vec2 iB;varying vec2 v;varying float k;varying vec3 vP;void main(){v=position.xz;k=iB.y;vec2 q=position.xz*vec2(iA.w,iB.x);float c=cos(iA.z),s=sin(iA.z);vec2 w=vec2(c*q.x-s*q.y,s*q.x+c*q.y)+iA.xy;vP=vec3(w.x,mapa(w).x+.035,w.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);gl_Position.z-=.0006*gl_Position.w;}`,fs:`varying vec2 v;varying float k;varying vec3 vP;void main(){float a=smoothstep(1.,.15,length(v))*k*exp(-dot(vP-uCam,vP-uCam)*.0006);gl_FragColor=vec4(vec3(1.-a),1.);}`});om.transparent=true;om.depthWrite=false;om.blending=THREE.MultiplyBlending;om.premultipliedAlpha=true;const omO=new THREE.Mesh(oi,om);omO.frustumCulled=false;sc.add(omO);
  // --- arbres: punts del tronc i de les branques, en coordenades del món
  const aprop=(x,z,d,f)=>{const o=[];for(let j=Math.floor((z-d)/TC);j<=Math.floor((z+d)/TC);j++)for(let i=Math.floor((x-d)/TC);i<=Math.floor((x+d)/TC);i++)for(const t of cella(i,j).A){const e=Math.hypot(t.x-x,t.z-z);if(e<d&&(!f||f(t)))o.push([e,t])}return o.sort((a,b)=>a[0]-b[0])};
+ const est=fesEstols(sc,aprop);
  const mon=(t,p,o)=>{const x=p[0]*t.s,y=p[1]*t.s,z=p[2]*t.s,c=c_(t.rot),s=s_(t.rot);return o.set(t.x+c*x-s*z+t.lx*y,t.y+y,t.z+s*x+c*z+t.lz*y)};
  const tronc=(t,h,an,o)=>{const g=F[t.a],u=Math.pow(clamp((h/t.s+.35)/g.H,0,1),1/1.35),c=g.eix(u),l=an-t.rot,q=g.ra(u,l);return mon(t,[c[0]+c_(l)*q,h/t.s,c[2]+s_(l)*q],o)};
  const gros=t=>!t.j&&t.s>.6;
@@ -89,14 +90,14 @@ export function fesFauna(sc,arb){let so=null;const L=[],F=arb.forma,N={esquirol:
    else{a.ajup=a.st=='terra'?(a.ajup||0)+(((a.f+U.uT.value*.9)%1<.4?1:0)-(a.ajup||0))*Math.min(1,dt*12):0;const mou=d<por;if(mou||a.t<0){const G=MA[a.k],gr=O.g[a.k],f=mou?Math.atan2(a.p.z-ez,a.p.x-ex):undefined,lluny=Math.hypot(a.p.x-gr.cx,a.p.z-gr.cz)>5;let b=null;
      if(!mou&&r()<G.terra){const an=r()*6.283,q=R(.3,2.2),x=gr.cx+c_(an)*q,z=gr.cz+s_(an)*q,p=V(x,0,z);if(Math.hypot(x-ex,z-ez)>por*1.2&&bio(x,z)[3]<.35&&vora(x,z)>.6&&!aprop(x,z,.7)[0]&&lliure(a.p,p)){p.y=alt(x,z)+PEU[a.k];vola(a,p,r()*6.283,null);a.vol.terra=1;return}}if(!mou&&!lluny&&r()<.6&&a.arbre){b=branca(a.arbre,...G.h);if(b&&(!lliure(a.p,b.p)||b.p.distanceTo(a.p)>2.2||Math.hypot(b.p.x-ex,b.p.z-ez)<por))b=null;else if(b)posa(a,b)}if(!b)b=lluny&&!mou?lloc(a,gr.cx,gr.cz,0,3.5,...G.h):lloc(a,a.p.x,a.p.z,mou?4:0,mou?10:3.5,...G.h,f);if(b){vola(a,b.p,b.yaw,b.t,b.penja);if(mou&&gust(a.k,b.p.x,b.p.z)>.3){gr.cx=b.p.x;gr.cz=b.p.z}}else a.t=1.5}}},
   estol(k,dt){const G=O.g[k];if(!G||(G.ct-=dt)>0)return;G.ct=R(5,10)*(1-.3*calma);const A=L.filter(a=>a.k==k);if(!A.length)return;if(r()<.6)crida(A[r()*A.length|0],k);for(let n=0;n<14;n++){const an=r()*6.283,ve=calma>.15&&r()<.8,q=ve?R(1.5,7):R(6,12),dv=!ve&&r()<.9&&davant(R(3.5,6),.4),x=dv?dv[0]:(ve?ex:G.cx)+c_(an)*q,z=dv?dv[1]:(ve?ez:G.cz)+s_(an)*q,d=Math.hypot(x-ex,z-ez);if(!ve&&d<5||d>30||gust(k,x,z)<.33||!lloc({k,p:V(x,0,z)},x,z,0,2.5,...MA[k].h))continue;G.cx=x;G.cz=z;break}}};
- const NEIX={esquirol:E.neix,gaig:i=>O.neix('gaig',i),mallerenga:i=>O.neix('mallerenga',i)},LL={esquirol:34,gaig:44,mallerenga:34},TE={esquirol:[3,9],gaig:[8,20],mallerenga:[6,15]},f3=V(),neteja=()=>{while(L.length)treu(L[0]);ex=1e9};
- return{L,neteja,set so(s){so=s},
+ const NEIX={esquirol:E.neix,gaig:i=>O.neix('gaig',i),mallerenga:i=>O.neix('mallerenga',i)},LL={esquirol:34,gaig:44,mallerenga:34},TE={esquirol:[3,9],gaig:[8,20],mallerenga:[6,15]},f3=V(),neteja=()=>{while(L.length)treu(L[0]);ex=1e9;est.neteja()};
+ return{L,est,neteja,set so(s){so=s},
   // viu: fals si l'ordinador va just; aleshores no n'hi ha cap
-  frame(dt,e,cam,viu){omO.visible=false;if(!viu){if(L.length)neteja();return}const salt=Math.hypot(e.x-ex,e.z-ez)>30;ex=e.x;ez=e.z;per=Math.hypot(e.vx,e.vz)>3.2?1.6:1;cam.getWorldDirection(f3);const l=Math.hypot(f3.x,f3.z)||1;cfx=f3.x/l;cfz=f3.z/l;
+  frame(dt,e,cam,viu){omO.visible=false;if(!viu){if(L.length||est.L.length)neteja();return}const salt=Math.hypot(e.x-ex,e.z-ez)>30;ex=e.x;ez=e.z;per=Math.hypot(e.vx,e.vz)>3.2?1.6:1;cam.getWorldDirection(f3);const l=Math.hypot(f3.x,f3.z)||1;cfx=f3.x/l;cfz=f3.z/l;
    // lloc nou: es comença amb uns quants animals ja posats
-   if(salt){while(L.length)treu(L[0]);for(const k in NEIX){for(let i=0;i<(MA[k]?1:N[k]);i++)NEIX[k](true);espera[k]=R(1,4)}}
-   for(const k in NEIX)if(L.reduce((s,a)=>s+(a.k==k),0)<(MA[k]?1:N[k])&&(espera[k]-=dt)<0){NEIX[k](false);espera[k]=R(...TE[k])}
-   O.estol('mallerenga',dt);const T=U.uT.value,px=1/Math.tan(cam.fov*PI/360);let no=0;const OA=oA.array,OB=oB.array,sx=U.uSun.value.x/U.uSun.value.y,sz=U.uSun.value.z/U.uSun.value.y;
+   if(salt){est.neteja();while(L.length)treu(L[0]);for(const k in NEIX){for(let i=0;i<(MA[k]?1:N[k]);i++)NEIX[k](true);espera[k]=R(1,4)}}
+   for(const k in NEIX)if(L.reduce((s,a)=>s+(a.k==k),0)<(MA[k]?1:N[k])&&(espera[k]-=dt*(per>1.3?3:1))<0){NEIX[k](false);espera[k]=R(...TE[k])}
+   est.frame(dt,e,cfx,cfz,so);O.estol('mallerenga',dt);const T=U.uT.value,px=1/Math.tan(cam.fov*PI/360);let no=0;const OA=oA.array,OB=oB.array,sx=U.uSun.value.x/U.uSun.value.y,sz=U.uSun.value.z/U.uSun.value.y;
    for(let i=L.length-1;i>=0;i--){const a=L[i],k=a.k,d=dj(a);if(d>LL[k]||a.mort){treu(a);continue}(k=='esquirol'?E:O).frame(a,dt);
     const dx=a.p.x-cam.position.x,dy=a.p.y-cam.position.y,dz=a.p.z-cam.position.z,b=dx*f3.x+dy*f3.y+dz*f3.z,D=Math.hypot(dx,dy,dz),vis=b>-a.m.r&&b>D*.25-a.m.r*1.5;a.m.o.visible=vis;if(!vis&&!a.nou)continue;
     (POS[k]||POS.ocell)(a,T);a.m.ossos(a.nou?1:Math.min(1,dt*(k=='esquirol'?a.v>.3?45:9:a.st=='vola'?60:16)));a.nou=false;if(!vis)continue;
