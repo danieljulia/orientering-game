@@ -25,6 +25,7 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/fites.js`: model de les fites.
 - Fora del mapa el bosc continua: a partir d'un marge (`limits` de `config.js`) surt un avís amb la direcció i els metres per tornar-hi.
 - Els blocs erràtics (roques grans amb molsa) es col·loquen a `src/mon.js` (`blocs`) i es modelen a `src/arbres.js`.
+- `src/escola.js`: la partida d'aprenentatge («Aprèn a jugar»), un pas cada vegada.
 - `src/bots.js`: els rivals virtuals de quan es juga sol (rutes, estratègia, cansament i errors). `npm run bots` en simula curses per ajustar els nivells; els números són a dalt de tot de l'arxiu i a `rivals`, a `config.js`.
 - Xat de les curses amb altres: tecla T durant la cursa (bombolla sobre el cap) i conversa a la sala. Passa pel servidor i no es desa.
 - `src/musica.js`: la música de l'inici, sintetitzada amb codi. El volum i els pips del compte enrere són a `so`, a `config.js`.

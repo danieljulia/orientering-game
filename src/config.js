@@ -65,7 +65,7 @@ window.CONFIG = {
 
   // Sons de fora del joc (0: sense)
   so: {
-    musica: 0.35,       // volum de la música de l'inici i de la sala
+    musica: 0.8,        // volum de la música de l'inici i de la sala
     pips: 0.3,          // volum dels pips del compte enrere
   },
 
