@@ -9,12 +9,12 @@ export class Escola{constructor(x){this.x=x;this.i=-1;this.on=false;$('ecsurt').
  rumb(a,b){const{E}=this.x;return Math.atan2(a-E.x,-(b-E.z))}
  lluny(a,b){return Math.hypot(a-this.x.E.x,b-this.x.E.z)}
  vuit(w){return(Math.round(w/(Math.PI/4))%8+8)%8}
- passos(){const x=this.x,{E}=x,P=()=>x.P(),f=c=>ESCOLA.fites.find(q=>q[0]==c),te=c=>P().fetes[c]!==undefined,tac=x.tac,m=()=>x.mapa(),[A,Z,D]=[11,22,33].map(f),cap=q=>{const k=this.vuit(this.rumb(q[1],q[2]));return[ON[k],GIR[k]]};
+ passos(){const x=this.x,{E}=x,P=()=>x.P(),f=c=>ESCOLA.fites.find(q=>q[0]==c),te=c=>P().fetes[c]!==undefined,tac=x.tac,m=()=>x.mapa(),[A,Z,D]=[11,22,33].map(f),cap=q=>{const k=this.vuit(this.rumb(q[1],q[2]));return[ON[k],GIR[k],['N','NE','E','SE','S','SO','O','NO'][k]]};
   return[
    {t:'Camina i mira',p:tac()?'Arrossega un dit per l’esquerra de la pantalla per caminar, i un altre per la dreta per mirar al voltant.':'Mou-te amb W, A, S i D, i mira al voltant amb el ratolí. Si el ratolí no respon, clica la pantalla.',fa:()=>{this.y0??=E.yaw;this.gir=Math.max(this.gir||0,Math.abs(E.yaw-this.y0));return P().m>5&&this.gir>.5}},
    {t:'Obre el mapa',p:tac()?'Toca el botó «Mapa».':'Prem M. El rellotge no s’atura mai, però pots caminar amb el mapa obert.',fa:m},
    {t:'Llegeix el mapa',p:`El triangle és la sortida. Els cercles són les fites. El nord és a dalt. El mapa no diu mai on ets! Busca la fita 11 i tanca el mapa${tac()?' amb «Plega».':' (M).'}`,min:2,fa:()=>!m()},
-   {t:'Orienta’t amb la brúixola',p:()=>{const[a,b]=cap(A);return`La punta vermella marca el nord. La fita 11 és cap ${a}: gira fins que la punta vermella quedi ${b}.`},fa:()=>{const g=this.rumb(A[1],A[2])+E.yaw;return Math.abs(Math.atan2(Math.sin(g),Math.cos(g)))<.3},dura:.6},
+   {t:'Orienta’t amb la brúixola',p:()=>{const[a,b,c]=cap(A);return`La punta vermella marca el nord, i les lletres del centre, cap on mires. La fita 11 és cap ${a}: gira fins que hi digui ${c}, amb la punta vermella ${b}.`},fa:()=>{const g=this.rumb(A[1],A[2])+E.yaw;return Math.abs(Math.atan2(Math.sin(g),Math.cos(g)))<.3},dura:.6},
    {t:'Corre',p:tac()?'Empeny la palanca fins al final per córrer.':'Aguanta Maj mentre camines. Amb R corres sempre.',fa:()=>Math.hypot(E.vx,E.vz)>x.caminar*1.5,dura:.7,salta:()=>te(11)},
    {t:'Troba la fita 11',p:'És al peu d’una roca, que al mapa és un punt negre. Busca la llanterna taronja i blanca. Aquesta vegada la fletxa t’hi porta.',q:A,ajuda:0,fa:()=>te(11)||this.lluny(A[1],A[2])<x.abast},
    {t:'Marca-la',p:tac()?'Toca el botó «Marca la fita».':'Prem E quan la tinguis a tocar.',q:A,ajuda:0,fa:()=>te(11)},
