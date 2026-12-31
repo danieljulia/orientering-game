@@ -1,0 +1,65 @@
+// Ajustos del joc. Canvia un valor, desa l'arxiu i recarrega la pàgina: no cal fer «npm run build».
+window.CONFIG = {
+
+  // Velocitats, en metres per segon (el terreny i el pendent les modifiquen una mica)
+  velocitat: {
+    caminar: 2.4,
+    correr: 10.5,
+  },
+
+  // Energia: segons per buidar la barra o per omplir-la del tot
+  energia: {
+    corrent: 22,        // segons corrent fins que s'acaba
+    parat: 10,          // segons parat per omplir-la
+    caminant: 50,       // segons caminant per omplir-la
+    minimPerCorrer: 0.25, // un cop buida, quanta en cal per tornar a córrer (0 a 1)
+  },
+
+  // Efectes quan es corre. Amb 0 queden desactivats
+  efecte: {
+    desenfocament: 0.6,   // desenfocament de moviment: 0.3 suau, 0.6 normal, 1 fort
+    desenfocamentGir: 0.35, // quina part del gir del cap també es desenfoca (0 a 1)
+    obertura: 13,       // graus que s'obre la vista en agafar velocitat
+    sacseig: 1,         // moviment de la càmera a cada gambada
+    inclinacio: 1,      // com s'inclina la vista en girar corrent
+    vora: 0.5,          // enfosquiment de les vores
+    gambada: 2.9,       // metres per gambada: marca el ritme del sacseig i de les passes
+    entrada: 5,         // rapidesa amb què apareix i desapareix l'efecte (més alt, més sobtat)
+  },
+
+  // Topar amb un arbre o una roca, i la veu del corredor
+  xoc: {
+    aturada: 0.7,       // segons que quedes aturat si hi topes corrent (0: no t'atures)
+    cop: 1,             // volum del cop (0: sense)
+    queixa: 1,          // volum de la queixa (0: sense)
+    to: 150,            // to de la veu, en hertz: 110 greu, 150 mitjà, 220 agut
+    respiracio: 1,      // volum de la respiració quan et canses (0: sense)
+  },
+
+  // Saltar (espai). Els troncs caiguts més gruixuts demanen uns 0.6 metres
+  salt: {
+    alcada: 1,          // metres que puja el salt
+    energia: 0.03,      // energia que gasta cada salt (0 a 1)
+  },
+
+  // Vista des de darrere (tecla V per canviar entre primera i tercera persona)
+  camera: {
+    tercera: 1,         // amb quina vista es comença el primer cop: 1 tercera persona, 0 primera
+    distancia: 3.4,     // metres entre la càmera i la persona
+    alcada: 0.3,        // metres que la càmera queda per sobre del cap
+    costat: 0.45,       // metres que es desplaça cap a la dreta, perquè la persona no tapi el davant
+  },
+
+  // Com es mou la persona
+  persona: {
+    atzar: 1,           // quant canvia cada passa respecte de l'anterior (0: sempre igual, 2: molt)
+    mirades: 1,         // cada quant gira el cap per mirar al voltant (0: mai, 2: el doble)
+  },
+
+  // Minuts de cada bosc
+  minuts: {
+    planer: 10,
+    mosaic: 12,
+    turons: 13,
+  },
+};

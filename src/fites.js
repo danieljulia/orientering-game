@@ -1,0 +1,10 @@
+// Fites: estaca amb la llanterna blanca i taronja i la pinça electrònica a dalt
+import*as THREE from'three';import{mat}from'./llum.js';import{Inst}from'./arbres.js';import{alt}from'./mon.js';
+const TA=[1,.23,.015],BL=[.86,.86,.82],FU=[.40,.27,.15],BA=[.03,.10,.42];
+function geo(){const P=[],N=[],C=[],V=THREE.Vector3,tri=(a,b,c,k,tr=0)=>{const n=new V().subVectors(b,a).cross(new V().subVectors(c,a)).normalize();for(const p of[a,b,c]){P.push(p.x,p.y,p.z);N.push(n.x,n.y,n.z);C.push(...k,tr)}},v=(x,y,z)=>new V(x,y,z);
+ const prisma=(n,r,y0,y1,k)=>{for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,p=v(Math.cos(a)*r,y0,Math.sin(a)*r),q=v(Math.cos(b)*r,y0,Math.sin(b)*r),s=v(q.x,y1,q.z),t=v(p.x,y1,p.z);tri(p,s,q,k);tri(p,t,s,k);tri(v(0,y1,0),s,t,k)}};
+ prisma(8,.017,-.3,1.12,FU);prisma(12,.055,1.12,1.18,BA);prisma(12,.030,1.18,1.195,[.85,.1,.06]);
+ const R=.215,y0=.66,y1=1.03;for(let i=0;i<3;i++){const a=i*2.0944,b=(i+1)*2.0944,p=v(Math.cos(a)*R,y0,Math.sin(a)*R),q=v(Math.cos(b)*R,y0,Math.sin(b)*R),s=v(q.x,y1,q.z),t=v(p.x,y1,p.z);tri(p,s,q,TA,1);tri(p,t,s,BL,1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,4));return g}
+export function fesFites(sc){const m=mat({side:THREE.DoubleSide,vs:`attribute vec4 iA,iB,aC;varying vec3 vP,vN;varying vec4 vC;void main(){vec3 p=position,N=normal;p.xz+=vent(iA.xz)*.05*aC.a*(1.03-p.y);p*=iA.w;float c=cos(iB.x),s=sin(iB.x);mat2 G=mat2(c,s,-s,c);p.xz=G*p.xz;N.xz=G*N.xz;vP=p+iA.xyz;vN=N;vC=aC;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,fs:`varying vec3 vP,vN;varying vec4 vC;void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 c=vC.rgb*(.93+.14*texture2D(uN,vP.xy*3.).g);gl_FragColor=vec4(llum(c,N,vP,.95,.9*vC.a,.12*(1.-vC.a),20.)+aeri(c*.10*vC.a,length(uCam-vP)),1.);}`,ombra:'void main(){}'});
+ const I=new Inst(sc,[geo()],[m],16);return{posa(es){I.buida();for(const[,x,z]of es.fites)I.posa(x,alt(x,z),z,1,(x*7+z)%6.28,1,0,0);const[a,b]=es.sortida;I.posa(a,alt(a,b),b,1.9,.6,1,0,0);I.fi()}}}

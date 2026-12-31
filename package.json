@@ -1,0 +1,16 @@
+{
+  "name": "orientacio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototip de joc d'orientació al bosc",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "escenaris": "node eines/tria.mjs",
+    "moviments": "node eines/moviments.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

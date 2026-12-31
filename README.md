@@ -1,0 +1,29 @@
+# Orientació al bosc (prototip)
+
+Joc d'orientació d'un sol jugador al navegador: mapa, brúixola, 10 fites amb punts i temps límit. El bosc ve del motor de `~/tmp/cacador-de-bolets/joc` (commit de la v20), copiat aquí; els canvis no tornen enrere.
+
+- `npm run build` crea `dist/` (`index.html` i `joc.js`).
+- `src/config.js` té els ajustos (velocitats, energia, efecte de córrer, xocs, salt i minuts). El joc el llegeix en obrir-se: n'hi ha prou de desar i recarregar. `dist/config.js` hi és un enllaç; per publicar `dist/` cal copiar-hi l'arxiu de debò (`cp -RL` o `tar -h`).
+- `npm run escenaris` torna a triar els escenaris i sobreescriu `src/escenaris.js`.
+- `?escenari=planer`, `mosaic` o `turons` obre un escenari concret.
+- `?persones` és una prova: posa tres persones al corriol de la sortida. Sense això no se'n carrega cap.
+
+## Com està fet
+
+- `src/mon.js`: el terreny, calculat només amb la llavor i la posició. S'hi han afegit roques grosses, barraques i murs.
+- `src/terreny.js`: corbes de nivell, turons, clots i llocs on posar fites. Sense gràfics, també funciona amb Node.
+- `src/mapa.js`: dibuix del mapa i finestra per moure'l.
+- `src/fites.js`: model de les fites.
+- `src/xoc.js`: el cop i la queixa quan es topa amb un arbre o una roca, i la respiració quan es cansa, fets amb codi.
+- `src/persona.js`: mostra les persones de `persones/*.glb` amb la llum del joc i barreja quiet, caminar, trotar i córrer segons la velocitat. Els moviments són gravacions reals (`eines/moviments.mjs`, `npm run moviments`); a sobre hi afegeix la inclinació, la mirada, el cansament i una gambada més llarga en córrer de pressa.
+- `src/persona.js` també fa el cos del jugador en tercera persona (tecla V o menú de pausa; ajustos a `camera` i `persona` de `config.js`).
+- `src/main.js`: partida, moviment i pantalles.
+- `eines/tria.mjs`: prova 260 llavors, hi posa sortida i fites i calcula els punts segons la distància a la sortida, la distància als corriols i el tipus de lloc.
+
+## Per al multijugador
+
+Un escenari és `{llavor, minuts, sortida, fites}`. El servidor només hauria de saber l'escenari, el rellotge, la posició i l'angle de cada jugador i les fites marcades.
+
+Els altres jugadors es veuran amb els models de `persones/` (decidit el 31-12-2026): `new Persona(escena, await model('corredor'))` i, a cada imatge, `mou(dt, x, y, z, angle, velocitat)`.
+
+Crèdits dels sons a `sons/CREDITS.md` i de les textures a `tex/CREDITS.md`.
