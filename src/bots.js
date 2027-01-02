@@ -1,6 +1,6 @@
 // Rivals virtuals: trien fites, busquen camí, es cansen, xoquen i s'equivoquen. Aquí no hi ha res de gràfics: també corre amb node
 // (eines/bots.mjs) per ajustar els nivells. Les velocitats i l'energia són les mateixes que les de qui juga
-import{T,GENT}from'./t.js';import{macro,cami,bio,camp,vora,fondaria,distMur,roques,blocs,barraques,cella,TC,noise,clamp,lerp,sm,LLACS}from'./mon.js';import{M}from'./terreny.js';import{punts,multa,lloc,ABAST,MARGE}from'./normes.js';
+import{T,GENT}from'./t.js';import{macro,cami,bio,camp,vora,fondaria,distMur,roques,blocs,barraques,cella,TC,LLOCS,rodones,noise,clamp,lerp,sm,LLACS}from'./mon.js';import{M}from'./terreny.js';import{punts,multa,lloc,ABAST,MARGE}from'./normes.js';
 export const NIVELLS=[['facil',T('Principiants')],['mitja',T('Bons')],['dificil',T('Experts')]];
 // ritme: part de la velocitat màxima. llegir: segons mirant el mapa a cada fita. perd: probabilitat de no trobar la fita a la primera, i radi: a
 // quants metres va a parar. vista: quant té en compte el terreny en triar camí. marge: part del temps que es guarda. onada: quant es desvia
@@ -19,7 +19,7 @@ export class Camins{constructor(es,niv){this.es=es;this.vi=N[niv].vista;this.F={
  treballa(ms){const a=performance.now();while(!this.llest&&performance.now()-a<ms)if(this.g.next().done)this.llest=true;return this.llest}
  *fes(){const C=this.c=new Float32Array(NN),H=new Float32Array(NN),vi=this.vi;for(let j=0;j<n;j++){for(let i=0;i<n;i++){const k=j*n+i,x=cx(k),z=cz(k);H[k]=macro(x,z);let s=sol(x,z,.04);const v=LLACS().length?vora(x,z):99;if(v<1.5)s*=v<-.8?0:.7;C[k]=s>0?1/lerp(.9,s,vi):0}if(j%6==5)yield}
   const posa=(x,z,r,f)=>{for(let b=-r;b<=r;b+=P/2)for(let a=-r;a<=r;a+=P/2){const k=cel(x+a,z+b);if(Math.hypot(cx(k)-x,cz(k)-z)<=r)f(k)}};
-  for(const t of blocs(0,0,LG*1.5))posa(t.x,t.z,t.s*1.15+.6,k=>C[k]=0);for(const t of barraques(0,0,LG*1.5))posa(t.x,t.z,3,k=>C[k]=0);yield;
+  for(const t of blocs(0,0,LG*1.5))posa(t.x,t.z,t.s*1.15+.6,k=>C[k]=0);for(const t of barraques(0,0,LG*1.5))posa(t.x,t.z,3,k=>C[k]=0);for(const o of LLOCS())for(const[x,z,r]of rodones(o))posa(x,z,r+.4,k=>C[k]=0);yield;
   for(let j=0;j<n;j++){for(let i=0;i<n;i++){const k=j*n+i;if(C[k]&&distMur(cx(k),cz(k))<2.2)C[k]*=1+.35*vi}if(j%6==5)yield}
   for(const[c,x,z]of[...this.es.fites,['s',...this.es.sortida]]){this.F[c]=this.camp(x,z,C,H);yield}}
  camp(x,z,C,H){const D=new Float32Array(NN).fill(1e9),S=new Int32Array(NN).fill(-1),K=[],V=[],k0=cel(x,z);const puja=(k,v)=>{let i=K.length;K.push(k);V.push(v);while(i){const p=i-1>>1;if(V[p]<=v)break;K[i]=K[p];V[i]=V[p];i=p}K[i]=k;V[i]=v},treu=()=>{const k=K[0],uk=K.pop(),uv=V.pop(),L=K.length;if(L){let i=0;for(;;){let c=2*i+1;if(c>=L)break;if(c+1<L&&V[c+1]<V[c])c++;if(V[c]>=uv)break;K[i]=K[c];V[i]=V[c];i=c}K[i]=uk;V[i]=uv}return k};
@@ -32,7 +32,7 @@ export class Camins{constructor(es,niv){this.es=es;this.vi=N[niv].vista;this.F={
  cap(c,x,z,pas){const f=this.F[c];let k=this.lliure(f,x,z);for(let i=0;i<pas&&f.S[k]>=0;i++)k=f.S[k];return[cx(k),cz(k)]}}
 // obstacles d'una cel·la d'arbres: rodones [x, z, radi, matèria] i troncs a terra [x, z, dx, dz, mig llarg]
 let OB=new Map();export const oblidaBosc=()=>{OB=new Map()};
-function obstacles(i,j){const k=i+','+j;let o=OB.get(k);if(o)return o;const c=cella(i,j),R=[],T=[],x=(i+.5)*TC,z=(j+.5)*TC;for(const t of c.A)R.push([t.x,t.z,t.R+.24,t.j?'prim':'tronc']);for(const q of c.Q)R.push([q.x,q.z,q.R*.95+.12,'pedra']);for(const t of blocs(x,z,TC*.72))R.push([t.x,t.z,t.s*1.1+.2,'pedra']);for(const t of barraques(x,z,TC*.72+3))R.push([t.x,t.z,2.55,'pedra']);
+function obstacles(i,j){const k=i+','+j;let o=OB.get(k);if(o)return o;const c=cella(i,j),R=[],T=[],x=(i+.5)*TC,z=(j+.5)*TC;for(const t of c.A)R.push([t.x,t.z,t.R+.24,t.j?'prim':'tronc']);for(const q of c.Q)R.push([q.x,q.z,q.R*.95+.12,'pedra']);for(const t of blocs(x,z,TC*.72))R.push([t.x,t.z,t.s*1.1+.2,'pedra']);for(const t of barraques(x,z,TC*.72+3))R.push([t.x,t.z,2.55,'pedra']);for(const t of LLOCS())for(const[a,b,r]of rodones(t))if(Math.hypot(a-x,b-z)<TC*.72+r)R.push([a,b,r,'tronc']);
  for(const t of c.T)if(t.m<6)T.push([t.x,t.z,Math.cos(t.a),Math.sin(t.a),t.L/2]);else if(t.m==9)R.push([t.x,t.z,.45,'tronc']);o={R,T};OB.set(k,o);return o}
 export class Bot{constructor(i,niv,es,cam,V,EN,XO,aj,rnd=Math.random){const n0=N[niv],e=ESTILS[i%ESTILS.length],g=this.niv={...n0};g.ritme*=e.ritme*(.9+.2*rnd())*aj.velocitat;g.marge+=e.marge;g.perd*=(e.perd||1)*aj.errors;g.baix=e.baix<0?0:g.baix+.22*rnd();g.alt=Math.min(1,g.alt-.15+.3*rnd());this.lateral=(rnd()-.5)*9;this.valor=e.valor;Object.assign(this,{i,es,cam,V,EN,XO,rnd,t:0,fetes:{},ordre:[],rastre:[],m:0,temps:0,plega:false,en:1,cansat:false,recupera:false,atur:0,len:0,h:0,vh:0,vx:0,vz:0,obj:null,punt:null,cua:[],pausa:rnd()*1.2*n0.llegir[0]*.6,tx:-9,xoc:0,enc:0,mira:0,lat:0,sem:rnd()*999});
   [this.x,this.z]=lloc(es,i+2);this.cara=Math.atan2(es.sortida[0]-this.x,es.sortida[1]-this.z);this.gust={};for(const f of es.fites)this.gust[f[0]]=.6+.8*rnd();this.rastre.push([Math.round(this.x),Math.round(this.z),0])}

@@ -85,6 +85,10 @@ corriol, el més ràpid | sendero, lo más rápido | path, the fastest | stig, s
 mur de pedra, s’hi passa a poc a poc | muro de piedra, se cruza despacio | stone wall, slow to cross | stenmur, tar tid att korsa
 roca grossa | roca grande | boulder | stor sten
 barraca | cabaña de piedra | stone hut | stenkoja
+rierol, amb un pont al corriol | arroyo, con un puente en el sendero | stream, with a bridge on the path | bäck, med en bro på stigen
+cabana | cabaña de madera | log cabin | timmerstuga
+mirador: s’hi pot pujar | mirador: se puede subir | lookout tower: you can climb it | utsiktstorn: man kan gå upp
+arbre enorme caigut | árbol enorme caído | giant fallen tree | jättestort fallet träd
 línies del nord: el nord és a dalt | líneas del norte: el norte está arriba | north lines: north is up | nordlinjer: norr är uppåt
 sortida i arribada | salida y llegada | start and finish | start och mål
 fita: la primera xifra diu els punts | baliza: la primera cifra dice los puntos | control: the first digit tells the points | kontroll: första siffran visar poängen
@@ -108,6 +112,11 @@ Vista: tercera persona (V) | Vista: tercera persona (V) | View: third person (V)
 Primera persona | Primera persona | First person | Förstaperson
 Tercera persona | Tercera persona | Third person | Tredjeperson
 Mapa amb el teu recorregut en blau | Mapa con tu recorrido en azul | Map with your route in blue | Karta med din väg i blått
+Vola sobre el bosc | Vuela sobre el bosque | Fly over the forest | Flyg över skogen
+Preparant el vol… {0} % | Preparando el vuelo… {0} % | Preparing the flight… {0}% | Förbereder flygturen… {0} %
+No s’ha pogut preparar el vol | No se ha podido preparar el vuelo | Could not prepare the flight | Flygturen kunde inte förberedas
+Tanca el vol | Cierra el vuelo | Close the flight | Stäng flygturen
+El bosc vist des de dalt, amb tots els corredors | El bosque visto desde arriba, con todos los corredores | The forest from above, with all the runners | Skogen uppifrån, med alla löpare
 Torna a veure la cursa | Vuelve a ver la carrera | Watch the race again | Se loppet igen
 Velocitat | Velocidad | Speed | Hastighet
 Moment de la cursa | Momento de la carrera | Moment of the race | Tidpunkt i loppet

@@ -20,7 +20,10 @@ export class Repeticio{
  i(P,t){let a=0,b=P.length-1;while(a<b){const m=a+b+1>>1;P[m][2]<=t?a=m:b=m-1}return a}
  text(){$('rpt').value=this.t;$('rph').textContent=T`${mmss(this.t)} de ${mmss(this.fi)}`;$('rpt').setAttribute('aria-valuetext',mmss(this.t));const u=this.F.filter(e=>e.t<=this.t).pop(),ar=this.C.filter(c=>c.temps&&c.temps<=this.t).sort((a,b)=>b.temps-a.temps)[0];
   $('rpq').textContent=ar&&(!u||ar.temps>=u.t)?(ar.jo?T`${mmss(ar.temps)}  Tu arribes a la sortida`:T`${mmss(ar.temps)}  ${ar.nom} arriba a la sortida`):u?(u.c.jo?T`${mmss(u.t)}  Tu marques la ${u.f[0]}`:T`${mmss(u.t)}  ${u.c.nom} marca la ${u.f[0]}`):T('Sortida')}
- pinta(){const f=$('fm'),x=f.getContext('2d');this.text();if(this.t>=this.fi&&!this.va||!this.base){if(f.width!=this.sencer.width)f.width=f.height=this.sencer.width;x.drawImage(this.sencer,0,0);return}
+ // on és cadascú ara mateix: [C corredor, x, z, i últim punt, p punts, fet si ja ha acabat]
+ ara(){const t=this.t;return this.C.map(C=>{const{P,fetes}=C,i=this.i(P,t),a=P[i],b=P[i+1],k=b&&t>a[2]?(t-a[2])/(b[2]-a[2]||1):0;let p=0;for(const[q,,,v]of this.es.fites)if(fetes[q]<=t)p+=v;return{C,i,p,x:a[0]+(b?(b[0]-a[0])*k:0),z:a[1]+(b?(b[1]-a[1])*k:0),fet:!b}})}
+ // vol: en la repetició volant el mapa no es veu, i no cal pintar-lo
+ pinta(){const f=$('fm'),x=f.getContext('2d');this.text();if(this.vol)return;if(this.t>=this.fi&&!this.va||!this.base){if(f.width!=this.sencer.width)f.width=f.height=this.sencer.width;x.drawImage(this.sencer,0,0);return}
   const W=this.W,e=W/(2*M),X=v=>(v+M)*e,t=this.t,G=innerWidth<760?2:1.35;if(f.width!=W)f.width=f.height=W;x.drawImage(this.base,0,0);x.lineJoin=x.lineCap='round';const N=[];
   for(const{P,c,nom,jo,fetes}of this.C){const i=this.i(P,t),a=P[i],b=P[i+1],k=b&&t>a[2]?(t-a[2])/(b[2]-a[2]||1):0,px=X(a[0]+(b?(b[0]-a[0])*k:0)),pz=X(a[1]+(b?(b[1]-a[1])*k:0));
    const tr=(j,am,co,al)=>{x.globalAlpha=al;x.strokeStyle=co;x.lineWidth=am*e*G;x.beginPath();for(;j<=i;j++)x.lineTo(X(P[j][0]),X(P[j][1]));x.lineTo(px,pz);x.stroke()};tr(0,1.4,c,.45);const j=this.i(P,Math.max(0,t-CUA));tr(j,3.6,'#1c1c1c',.8);tr(j,2.4,c,1);x.globalAlpha=1;

@@ -1,5 +1,5 @@
 // Mapa d'orientació: es dibuixa sencer un sol cop per escenari. Nord a dalt (-z). No diu mai on ets
-import{macro,camiF,bio,bedollar,roques,barraques,murs,blocs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
+import{macro,camiF,bio,bedollar,roques,barraques,murs,blocs,LLACS,vora,LLOCS,RIERA,enMon}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
 export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf',aigua:'#6fc3ea',bedoll:'#4f9a4a'};
 const cam=(x,P,pt)=>{x.moveTo(...pt(P[0]));for(let i=1;i<P.length-1;i++){const a=pt(P[i]),b=pt(P[i+1]);x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.lineTo(...pt(P[P.length-1]))};
 export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),pt=p=>[(p[0]+M)*e,(p[1]+M)*e];
@@ -13,6 +13,8 @@ export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d')
  // corbes de nivell, amb la mestra cada cinc i una marca cap avall a les tancades que són clots
  const g=graella(macro,3);let a=1e9,b=-1e9;for(const h of g.d){if(h<a)a=h;if(h>b)b=h}x.strokeStyle=COL.corba;for(let h=Math.ceil(a/EQ);h*EQ<b;h++){const L=isolinies(g,h*EQ+.001);x.lineWidth=(h%5?.62:1.15)*e;x.beginPath();for(const P of L)if(!P.tancada||P.length>7)cam(x,P,pt);x.stroke()}
  x.lineWidth=.62*e;for(const c of cims(-1)){let r=1;const h0=Math.ceil(macro(c.x,c.z)/EQ)*EQ;for(const s of[-1,1]){for(r=1;r<40&&macro(c.x+s*r,c.z)<h0;r+=.5);if(r<40){const p=pt([c.x+s*r,c.z]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]-s*3.4*e,p[1]);x.stroke()}}}
+ // rierol: una línia blava, més prima on neix
+ {const R=RIERA();if(R){x.strokeStyle='#2f93cf';for(const[a,b,w]of[[0,40,1],[38,R.P.length,1.5]]){x.lineWidth=w*e;x.beginPath();cam(x,R.P.slice(a,b).filter((_,i,L)=>i%4==0||i==L.length-1),pt);x.stroke()}}}
  // llacs: tapen les corbes de dins
  for(const l of LLACS()){x.fillStyle=COL.aigua;x.strokeStyle=COL.negre;x.lineWidth=.6*e;x.beginPath();const m=l.r-1,g={n:m*2+1,pas:1,m,d:new Float32Array((m*2+1)**2)};for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++)g.d[(j+m)*g.n+i+m]=vora(l.x+i,l.z+j,l);for(const P of isolinies(g,.001))cam(x,P.map(p=>[p[0]+l.x,p[1]+l.z]),pt);x.fill('evenodd');x.stroke()}
  // corriols
@@ -22,7 +24,13 @@ export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d')
  // roques grosses i barraques
  x.fillStyle=COL.negre;for(const t of roques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.beginPath();x.arc(X,Y,(1.5+.35*(t.s-2))*e,0,7);x.fill()}
  for(const t of blocs(0,0,M*1.5))if(t.s>.95){const[X,Y]=pt([t.x,t.z]);x.beginPath();x.arc(X,Y,(.9+.42*t.s)*e,0,7);x.fill()}
- for(const t of barraques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.lineWidth=1.1*e;x.strokeStyle=COL.negre;x.fillStyle='#fff';x.beginPath();x.arc(X,Y,2.7*e,0,7);x.fill();x.stroke();x.beginPath();x.fillStyle=COL.negre;x.arc(X,Y,.8*e,0,7);x.fill()}}
+ for(const t of barraques(0,0,M*1.5)){const[X,Y]=pt([t.x,t.z]);x.lineWidth=1.1*e;x.strokeStyle=COL.negre;x.fillStyle='#fff';x.beginPath();x.arc(X,Y,2.7*e,0,7);x.fill();x.stroke();x.beginPath();x.fillStyle=COL.negre;x.arc(X,Y,.8*e,0,7);x.fill()}
+ // llocs: pont, cabana, mirador i arbre enorme caigut
+ for(const o of LLOCS()){const L=(k,w,...P)=>{x.strokeStyle=k;x.lineWidth=w*e;x.beginPath();for(const[u,v]of P){const[X,Y]=pt(enMon(o,u,v));x.lineTo(X,Y)}x.stroke()};const[X,Y]=pt([o.x,o.z]);x.lineCap='butt';x.lineJoin='miter';
+  if(o.tipus=='pont')for(const s of[-1,1])L(COL.negre,1.1,[-5,s*3.6],[-3.4,s*2.2],[3.4,s*2.2],[5,s*3.6]);
+  else if(o.tipus=='cabana'){x.fillStyle=COL.negre;x.beginPath();for(const[u,v]of[[-3.4,-2.8],[3.4,-2.8],[3.4,2.8],[-3.4,2.8]])x.lineTo(...pt(enMon(o,u,v)));x.fill()}
+  else if(o.tipus=='mirador'){x.fillStyle='#fffefa';x.beginPath();x.arc(X,Y,4.6*e,0,7);x.fill();x.strokeStyle=COL.negre;x.lineWidth=1.3*e;x.beginPath();x.moveTo(X,Y+4.2*e);x.lineTo(X,Y-3.4*e);x.moveTo(X-3.4*e,Y-3.4*e);x.lineTo(X+3.4*e,Y-3.4*e);x.moveTo(X-2.6*e,Y+4.2*e);x.lineTo(X+2.6*e,Y+4.2*e);x.stroke()}
+  else{L('#fffefa',3.6,[-12,0],[11,0]);L(COL.negre,1.9,[-11,0],[10.5,0]);L(COL.negre,1.7,[-11,-4],[-11,4])}x.lineJoin=x.lineCap='round'}}
 // sobreimpressió: sortida, fites i, al final, el recorregut
 const GR=Math.min(innerWidth,innerHeight)<600?1.55:1; // al telèfon, números més grossos
 export function pintaTraç(cv,W,es,fetes,rastre,altres=[],meu='#0b63c4'){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),X=v=>(v+M)*e;x.lineJoin='round';x.lineCap='round';

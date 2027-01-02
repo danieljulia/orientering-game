@@ -42,6 +42,8 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/musica.js`: la música de l'inici, sintetitzada amb codi. El volum i els pips del compte enrere són a `so`, a `config.js`.
 - `src/portada-ca.jpg` (i `-es`, `-en`, `-sv`) i `src/icona.png`: imatges per als enllaços compartits i per a la pantalla d'inici del mòbil.
 - `src/repeticio.js`: la repetició al mapa, amb tots els corredors alhora, a la pantalla de resultats.
+- `src/vol.js`: el vol sobre el bosc, amb els traços de tots els corredors. Fa servir els mateixos temps i controls que `src/repeticio.js`; els arbres hi són imatges planes fetes a partir dels models (`impostors`, a `src/arbres.js`).
+- `src/llocs.js`: models del pont, el mirador, la cabana i l'arbre gegant caigut. On van, i per on passa el rierol, ho decideix `LLOCS` i `RIERA` a `src/mon.js`, només amb la llavor; surten al mapa i els rivals virtuals els esquiven.
 - `src/estacions.js`: primavera, estiu, tardor i hivern. Es tria al menú (o surt a l'atzar); a la cursa del dia i a les curses amb altres surt de la data o de l'hora de sortida, igual per a tothom. A l'hivern els llacs són gelats i s'hi passa per sobre, i neva en lloc de ploure (`neu` de `config.js`). Per provar-les: `?estacio=hivern`, i `&temps=neu` perquè nevi.
 - `src/petjades.js`: les petjades a la neu, de tothom i de tota la partida. Quan neva es van tapant (`tapa`, a `neu` de `config.js`).
 - `src/temps.js`: la pluja (la mateixa del Caçador de bolets). Plou en una de cada deu partides; es canvia a `pluja` de `config.js`, i `?temps=pluja` a l'adreça la força per provar-la.
