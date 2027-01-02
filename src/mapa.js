@@ -1,10 +1,12 @@
 // Mapa d'orientació: es dibuixa sencer un sol cop per escenari. Nord a dalt (-z). No diu mai on ets
-import{macro,camiF,bio,roques,barraques,murs,blocs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
-export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf',aigua:'#6fc3ea'};
+import{macro,camiF,bio,bedollar,roques,barraques,murs,blocs,LLACS,vora}from'./mon.js';import{M,EQ,graella,isolinies,cims}from'./terreny.js';
+export const COL={bosc:'#fffefa',obert:'#ffd070',semi:'#ffe9b5',verd:'#bfe5ae',corba:'#b8692a',negre:'#1c1c1c',gris:'#6d6d6d',mag:'#b0128f',nord:'#5aa7cf',aigua:'#6fc3ea',bedoll:'#4f9a4a'};
 const cam=(x,P,pt)=>{x.moveTo(...pt(P[0]));for(let i=1;i<P.length-1;i++){const a=pt(P[i]),b=pt(P[i+1]);x.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}x.lineTo(...pt(P[P.length-1]))};
 export function pintaBase(cv,W){cv.width=cv.height=W;const x=cv.getContext('2d'),e=W/(2*M),pt=p=>[(p[0]+M)*e,(p[1]+M)*e];
  // vegetació
  const n=640,o=document.createElement('canvas');o.width=o.height=n;const y=o.getContext('2d'),im=y.createImageData(n,n),rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),B=rgb(COL.bosc),O=rgb(COL.obert),S=rgb(COL.semi),V=rgb(COL.verd);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const b=bio((i+.5)/n*2*M-M,(j+.5)/n*2*M-M),c=b[3]>.5?(b[4]>.5?S:O):b[2]>.4?V:B,k=(j*n+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}y.putImageData(im,0,0);x.imageSmoothingQuality='high';x.drawImage(o,0,0,W,W);
+ // bosc de bedolls: punts verds sobre el color que hi toqui
+ x.fillStyle=COL.bedoll;for(let j=0,z=-M+3;z<M;z+=5.2,j++)for(let u=-M+(j%2?3:6);u<M;u+=6)if(bedollar(u,z)>.5&&bio(u,z)[3]<=.5){x.beginPath();x.arc((u+M)*e,(z+M)*e,.95*e,0,7);x.fill()}
  x.lineJoin=x.lineCap='round';
  // línies de nord
  x.strokeStyle=COL.nord;x.lineWidth=.45*e;x.globalAlpha=.75;x.beginPath();for(let q=-M+40;q<M;q+=80){const X=(q+M)*e;x.moveTo(X,0);x.lineTo(X,W)}x.stroke();x.globalAlpha=1;

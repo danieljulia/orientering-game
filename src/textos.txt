@@ -75,6 +75,7 @@ Mapa d’orientació amb les fites | Mapa de orientación con las balizas | Orie
 Llegenda | Leyenda | Legend | Teckenförklaring
 bosc obert, s’hi corre bé | bosque abierto, se corre bien | open forest, good running | öppen skog, lättlöpt
 roureda espessa, frena | robledal espeso, frena | thick oak wood, slows you down | tät ekskog, bromsar
+bosc de bedolls, de troncs blancs | bosque de abedules, de troncos blancos | birch wood, with white trunks | björkskog, med vita stammar
 clariana | claro | clearing | glänta
 prat d’herba alta, frena una mica | prado de hierba alta, frena un poco | tall grass, slows you a little | äng med högt gräs, bromsar lite
 corbes de nivell: juntes, fa pujada | curvas de nivel: juntas, hay cuesta | contour lines: close together, it’s steep | höjdkurvor: tätt ihop är det brant
