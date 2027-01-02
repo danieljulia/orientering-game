@@ -26,6 +26,9 @@ El bosc fa servir el motor del [Caçador de bolets](https://github.com/danieljul
 - `src/estols.js`: tudons que s'aixequen al teu pas i tudons o grives que creuen el bosc, tots en un sol dibuix.
 - `src/fauna.js` i `src/animals.js`: esquirols, un gaig i mallerengues, del Caçador de bolets. Són només decoració: fugen de qui juga, no passen pel servidor i desapareixen si l'ordinador va just.
 - Fora del mapa el bosc continua: a partir d'un marge (`limits` de `config.js`) surt un avís amb la direcció i els metres per tornar-hi.
+- El bosc té zones de bedolls (`bedollar`) i zones d'arbres vells, més alts i gruixuts (`vell`), a `src/mon.js`; els arbres es modelen a `src/arbres.js`.
+- Només es dibuixen els arbres que la càmera veu (`triaVista`) i només fan ombra els que són a prop (`triaOmbres`).
+- Els sons gravats no van dins de `joc.js`: es baixen a part (`dist/sons/`) quan el joc ja ha arrencat. La barra de càrrega de l'inici és a `src/index.html`.
 - Els blocs erràtics (roques grans amb molsa) es col·loquen a `src/mon.js` (`blocs`) i es modelen a `src/arbres.js`.
 - `src/textos.txt`: tots els textos, una línia per text en català, castellà, anglès i suec. El català fa de clau. `npm run textos` avisa si en falta cap.
 - Cada idioma té la seva adreça: `/ca/`, `/es/`, `/en/` i `/sv/`. `build.mjs` en fa les pàgines ja traduïdes a partir de `src/index.html`, amb els metatags. L'arrel (`/`) porta a l'idioma triat o al del navegador i conserva els paràmetres de l'enllaç.

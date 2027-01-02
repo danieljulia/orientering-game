@@ -17,7 +17,7 @@ const POS={
   if(o>.5){const k=a.plega,w=a.ala*2*PI,u=c_(w)*(g?.85:.95)*(1-k),d=c_(w-.9)*(g?.55:.6)*(1-k);const sw=.25*Math.max(0,s_(w))*(1-k)+k*1.25;P(a,4,-(u*.9+.12),sw*.8,0);P(a,6,u*.9+.12,-sw*.8,0);P(a,5,-d,sw*.9,0);P(a,7,d,-sw*.9,0);P(a,1,0,0,-a.puja*.5);P(a,2,0,0,-a.fre*.5);P(a,8,0,0,-1.25+a.fre*1.5);P(a,0,0,0,a.fre*.65);return}
   const i=a.ajup||0,b=(g?.42:.50)-i*.75;P(a,0,0,0,b);P(a,8,0,0,-b);P(a,2,0,0,(g?-.10:-.06)+(a.tic>0?s_(a.tic*22)*.16:0));P(a,1,(a.incl||0),a.mira,-b*.75+(a.crit>0?.25:0)+i*-.35);P(a,9,0,0,a.crit>0?-.30-.15*s_(t*26):0)}};
 const MA={mallerenga:{hab:b=>Math.max(b[2],.50*b[1],.36*b[0])*(1-sm(.45,.9,b[3])),arb:'APR',h:[1,3.3],terra:.6,penja:.05,n:[2,4]}};
-const menaArb=t=>t.a<4||t.a==7||t.a==8?'A':t.a<7||t.a==16||t.a==17?'P':t.a==9?'':'R';
+const menaArb=t=>t.a<4||t.a==20||t.a==7||t.a==8?'A':t.a<7||t.a==21||t.a==16||t.a==17?'P':t.a==9?'':'R';
 export function fesFauna(sc,arb){let so=null;const L=[],F=arb.forma,N={esquirol:TACT?2:3,gaig:TACT?1:2,mallerenga:MA.mallerenga.n[TACT?0:1]},espera={esquirol:0,gaig:0,mallerenga:0};let ex=1e9,ez=0,per=1,cfx=0,cfz=-1;const calma=0;
  // ombra suau a terra, desplaçada segons el sol
  const og=new THREE.PlaneGeometry(2,2,8,8).rotateX(-PI/2),NO=10,oA=new THREE.InstancedBufferAttribute(new Float32Array(NO*4),4),oB=new THREE.InstancedBufferAttribute(new Float32Array(NO*2),2);oA.setUsage(THREE.DynamicDrawUsage);const oi=new THREE.InstancedBufferGeometry();oi.index=og.index;oi.setAttribute('position',og.attributes.position);oi.setAttribute('iA',oA);oi.setAttribute('iB',oB);

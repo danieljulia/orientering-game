@@ -9,19 +9,19 @@ varying vec3 vP,vN;varying vec2 vT;varying vec4 vL;uniform float ca;void main(){
 #include <skinbase_vertex>
 mat4 B=bindMatrixInverse*(boneMatX*skinWeight.x+boneMatY*skinWeight.y+boneMatZ*skinWeight.z+boneMatW*skinWeight.w)*bindMatrix;vec3 o=position;if(ca>0.&&o.z<0.)o.z-=.07*smoothstep(ca-.24,ca-.38,o.y);vec4 q=modelMatrix*B*vec4(o,1.);vP=q.xyz;vN=mat3(modelMatrix)*mat3(B)*normal;vT=uv;gl_Position=projectionMatrix*viewMatrix*q;}`;
 // l'alfa negativa diu al desenfocament (post.js) que això és una persona
-const FS=`uniform sampler2D tC,tN;uniform vec3 col;uniform vec4 pr;uniform float tall,lo;varying vec3 vP,vN;varying vec2 vT;varying vec4 vL;
+const FS=`uniform sampler2D tC,tN;uniform vec3 col;uniform vec4 pr;uniform float tall,lo,pell;varying vec3 vP,vN;varying vec2 vT;varying vec4 vL;
 // logo del joc (logo.svg): petit al pit i gros a l'esquena. lo: alçada del coll de la dessuadora
 uniform sampler2D tL;vec3 logo(vec3 c,vec2 p,float m){vec4 l=texture2D(tL,p/m*.5+.5);return max(abs(p.x),abs(p.y))<m?mix(c,l.rgb,l.a):c;}
 void main(){vec4 t=texture2D(tC,vT);if(tall>0.){t.a=(t.a-tall)/max(fwidth(t.a),.0001)+.5;if(t.a<.04)discard;}else t.a=1.;vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
  if(pr.w>0.){vec3 n=texture2D(tN,vT).xyz*2.-1.;vec3 a=dFdx(vP),b=dFdy(vP);vec2 u=dFdx(vT),w=dFdy(vT);vec3 p=cross(b,N),q=cross(N,a),T=p*u.x+q*w.x,B=p*u.y+q*w.y;float m=max(dot(T,T),dot(B,B));if(m>0.)N=normalize(N*n.z+(T*n.x+B*n.y)*pr.w*inversesqrt(m));}
- vec3 K=t.rgb*col;if(lo>0.){if(vL.w<-.25)K=logo(K,vec2(-vL.x,vL.y-lo+.435),.09);else if(vL.w>.25)K=logo(K,vec2(vL.x-.088,vL.y-lo+.235),.046);}
+ vec3 K=t.rgb*col;if(pell*uEs.z>0.){float q=abs(vL.x);if(vL.y<.75&&q<.3||q>.372)K=vec3(.022,.024,.032);}if(lo>0.){if(vL.w<-.25)K=logo(K,vec2(-vL.x,vL.y-lo+.435),.09);else if(vL.w>.25)K=logo(K,vec2(vL.x-.088,vL.y-lo+.235),.046);}
  gl_FragColor=vec4(llum(K,N,vP,.92,pr.x,pr.y,pr.z),tall>0.?t.a:-8.);}`;
 const LOGO=new THREE.Texture(new Image(256,256));LOGO.colorSpace=THREE.SRGBColorSpace;LOGO.anisotropy=8;LOGO.image.onload=()=>LOGO.needsUpdate=true;LOGO.image.src='data:image/svg+xml,'+encodeURIComponent(SVG);
 // translucidesa, brillantor i duresa de cada mena de material
 const PROP=n=>/Skin/.test(n)?[.35,.22,14]:/Eye$|Iris/.test(n)?[0,.6,90]:/Hair/.test(n)?[.4,.035,10]:/shoes/.test(n)?[0,.3,18]:[.12,.05,8];
 // color: el de la samarreta, si en porta un de propi
 const fets=new Map();
-function vesteix(m,color,coll){const roba=/hoodie/.test(m.name);if(!roba)color=null;const cl=m.uuid+(color||'');let q=fets.get(cl);if(!q){const tall=m.alphaTest||0;q=mat({vs:VS,fs:FS,side:THREE.DoubleSide,a2c:tall>0,ombra:'void main(){}',uni:{tC:{value:m.map},tN:{value:m.normalMap},col:{value:color?new THREE.Color(color):m.color},tall:{value:tall},lo:{value:roba?coll:0},ca:{value:/Hair/.test(m.name)?coll:0},tL:{value:LOGO},pr:{value:new THREE.Vector4(...PROP(m.name),m.normalMap?m.normalScale.x:0)}}});if(m.map)m.map.anisotropy=8;fets.set(cl,q)}return q}
+function vesteix(m,color,coll){const roba=/hoodie/.test(m.name);if(!roba)color=null;const cl=m.uuid+(color||'');let q=fets.get(cl);if(!q){const tall=m.alphaTest||0;q=mat({vs:VS,fs:FS,side:THREE.DoubleSide,a2c:tall>0,ombra:'void main(){}',uni:{tC:{value:m.map},tN:{value:m.normalMap},col:{value:color?new THREE.Color(color):m.color},tall:{value:tall},lo:{value:roba?coll:0},pell:{value:/Skin/.test(m.name)?1:0},ca:{value:/Hair/.test(m.name)?coll:0},tL:{value:LOGO},pr:{value:new THREE.Vector4(...PROP(m.name),m.normalMap?m.normalScale.x:0)}}});if(m.map)m.map.anisotropy=8;fets.set(cl,q)}return q}
 // moviments gravats d'una persona (persones/<model>.json, fets amb eines/moviments.mjs). De l'editor només queda el de quiet
 function clips(J){return Object.entries(J).map(([n,c])=>{const N=c.p.length/3,t=Float32Array.from({length:N},(_,i)=>i/(N-1)*c.d);return new THREE.AnimationClip(n,c.d,[...Object.entries(c.q).map(([b,q])=>new THREE.QuaternionKeyframeTrack(b+'.quaternion',t,q)),new THREE.VectorKeyframeTrack('pelvis.position',t,c.p)])})}
 // color de la dessuadora quan es juga sol
